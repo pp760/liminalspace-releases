@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLIM reference – Liminal Space Docs</title>
+<meta name="description" content="All commands, functions and properties – generated from the tool itself.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM reference</div><h1>SLIM reference</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-slim-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#k-commands">Commands</a><a href="#k-functions">Functions</a><a href="#k-properties">Properties</a><a href="#k-events">Events</a><a href="#k-words">Words</a><a href="#k-test-commands">Test commands</a><a href="#k-structures">Structures</a></nav><div class="ref"><p>Every entry below is the built-in help of this version – the same text the app shows when you type <code>explain &lt;word&gt;</code> in the Script Console.</p>
+<h2 id="k-commands">Commands</h2><p class="see"><a href="#w-put">put</a> · <a href="#w-set">set</a> · <a href="#w-go">go</a> · <a href="#w-send">send</a> · <a href="#w-dispatch">dispatch</a> · <a href="#w-notify">notify</a> · <a href="#w-answer">answer</a> · <a href="#w-wait">wait</a> · <a href="#w-refresh">refresh</a> · <a href="#w-show">show</a> · <a href="#w-hide">hide</a> · <a href="#w-move">move</a> · <a href="#w-pulse">pulse</a> · <a href="#w-println">println</a> · <a href="#w-beep">beep</a> · <a href="#w-export">export</a> · <a href="#w-export-as-zip">export as zip</a> · <a href="#w-focus">focus</a> · <a href="#w-sql">sql</a> · <a href="#w-new-card">new card</a> · <a href="#w-expand-node">expand node</a> · <a href="#w-explain">explain</a> · <a href="#w-ask">ask</a></p>
+<h3 id="w-put">put<small>command</small></h3>
+<pre class="syntax"><code>put &lt;value&gt; into &lt;target&gt;
+put &lt;value&gt; after &lt;target&gt;
+put &lt;value&gt; before &lt;target&gt;
+put &lt;value&gt;</code></pre>
+<p>Stores a value in a variable, a field, a chunk (line 2 of …) or another container. after/before append instead of replacing. Without a target (as in HyperCard) it writes the value to the console, like println.</p>
+<div class="label">Example</div><pre><code>put "Hello" into field "Greeting"</code></pre>
+<p class="see">See also: <a href="#w-set">set</a>, <a href="#w-the-value">the value</a></p>
+<h3 id="w-set">set<small>command</small></h3>
+<pre class="syntax"><code>set the &lt;property&gt; of &lt;object&gt; to &lt;value&gt;</code></pre>
+<p>Changes a property of an object, exactly like a change in the Programmer Mode. An unknown property is an error that lists the possible ones.</p>
+<div class="label">Example</div><pre><code>set the visible of button "Save" to false</code></pre>
+<p class="see">See also: <a href="#w-show">show</a>, <a href="#w-hide">hide</a>, <a href="#w-put">put</a></p>
+<h3 id="w-go">go<small>command</small></h3>
+<pre class="syntax"><code>go to card &lt;name&gt;
+go to next|previous|first|last card
+go to card &lt;name&gt; record id &lt;id&gt;
+go to record &lt;name&gt; of card &lt;name&gt;
+go to record id &lt;id&gt; of card id &lt;id&gt;
+go to record &lt;n&gt;|&lt;name&gt;
+go back
+go home</code></pre>
+<p>Opens another Card (and, for a Card with records, a record). go back returns along the history. go home opens the home card of the stack (its table of contents); without a home card nothing happens - a notice in the log, the result is "no home card".</p>
+<div class="label">Example</div><pre><code>go to card "Overview"</code></pre>
+<ul class="notes"><li>The home card is reached by itself only at start and when the user goes back with no previous card - never on other card changes.</li></ul>
+<p class="see">See also: <a href="#w-opencard">openCard</a>, <a href="#w-backkey">backKey</a>, <a href="#w-homecard">homeCard</a></p>
+<h3 id="w-send">send<small>command</small></h3>
+<pre class="syntax"><code>send &lt;message&gt; [with &lt;args&gt;] to &lt;object&gt;
+send &lt;message&gt; to &lt;object&gt; in &lt;n&gt; milliseconds
+send &lt;object&gt; to back|backward</code></pre>
+<p>Sends a message to an object: its command or on handler of that name runs; without one the message travels on (HyperView → Card → Stack). With in … milliseconds it is delivered later and the script goes on at once - the way to do something after a delay.</p>
+<div class="label">Example</div><pre><code>send "tick" to this card in 1000 milliseconds</code></pre>
+<ul class="notes"><li>The delay of send counts in milliseconds only (not seconds).</li><li>A message sent with in … milliseconds is a pending message (German interface: geplante Nachricht; the Processes page lists it). It belongs to the Card the script ran on and is dropped quietly when that Card is left - normal, no entry in the log.</li><li>If no script on the way handles the message, that is a runtime error (no handler for …) - for an optional notification use dispatch.</li><li>Your own commands can only be called with send or dispatch; your own functions directly: total().</li></ul>
+<p class="see">See also: <a href="#w-dispatch">dispatch</a>, <a href="#w-wait">wait</a>, <a href="#w-command">command</a>, <a href="#w-notify">notify</a></p>
+<h3 id="w-dispatch">dispatch<small>command</small></h3>
+<pre class="syntax"><code>dispatch &lt;message&gt; [with &lt;args&gt;] to &lt;object&gt;</code></pre>
+<p>Like send, but no error when nobody handles the message - for extension points (a component reports something, the instance may react). Afterwards it is handled, unhandled or passed, and the result is the return value.</p>
+<div class="label">Example</div><pre><code>dispatch "valueChanged" to this card</code></pre>
+<p class="see">See also: <a href="#w-send">send</a>, <a href="#w-it">it</a></p>
+<h3 id="w-notify">notify<small>command</small></h3>
+<pre class="syntax"><code>notify &lt;text&gt;
+notify &lt;text&gt; to card &lt;name&gt; [record id &lt;id&gt;] [with &lt;key&gt;]</code></pre>
+<p>Shows a short message to the user (top right) and goes on at once. With to card, a click on the message opens that Card; with with, the Card gets openNotification text, key.</p>
+<div class="label">Example</div><pre><code>notify "Order saved" to card "Orders"</code></pre>
+<ul class="notes"><li>notify does not wait and is no delay - to do something later use send … in … milliseconds; to wait for an answer use answer.</li></ul>
+<p class="see">See also: <a href="#w-answer">answer</a>, <a href="#w-send">send</a>, <a href="#w-opennotification">openNotification</a></p>
+<h3 id="w-answer">answer<small>command</small></h3>
+<pre class="syntax"><code>answer &lt;text&gt; [with &lt;button&gt; [or &lt;button&gt; [or &lt;button&gt;]]]</code></pre>
+<p>A dialog with up to three buttons; the script waits. The label of the clicked button is in it.</p>
+<div class="label">Example</div><pre><code>answer "Save changes?" with "Cancel" or "Save"</code></pre>
+<ul class="notes"><li>The answer is in it, not in the result.</li></ul>
+<p class="see">See also: <a href="#w-notify">notify</a>, <a href="#w-it">it</a>, <a href="#w-ask">ask</a></p>
+<h3 id="w-wait">wait<small>command</small></h3>
+<pre class="syntax"><code>wait &lt;n&gt; [milliseconds|seconds|ticks]</code></pre>
+<p>Pauses this script; the user interface stays responsive.</p>
+<div class="label">Example</div><pre><code>wait 2 seconds</code></pre>
+<ul class="notes"><li>wait holds up the script. To carry on now and act later, use send … in … milliseconds.</li></ul>
+<p class="see">See also: <a href="#w-send">send</a>, <a href="#w-refresh">refresh</a></p>
+<h3 id="w-refresh">refresh<small>command</small></h3>
+<pre class="syntax"><code>refresh</code></pre>
+<p>Draws the screen once now, so changes made so far become visible while the script goes on.</p>
+<div class="label">Example</div><pre><code>refresh</code></pre>
+<p class="see">See also: <a href="#w-wait">wait</a></p>
+<h3 id="w-show">show<small>command</small></h3>
+<pre class="syntax"><code>show &lt;object&gt;</code></pre>
+<p>Makes a hidden object visible again.</p>
+<div class="label">Example</div><pre><code>show button "Next"</code></pre>
+<p class="see">See also: <a href="#w-hide">hide</a>, <a href="#w-set">set</a></p>
+<h3 id="w-hide">hide<small>command</small></h3>
+<pre class="syntax"><code>hide &lt;object&gt;</code></pre>
+<p>Hides an object; it still exists and keeps its content.</p>
+<div class="label">Example</div><pre><code>hide field "Hint"</code></pre>
+<p class="see">See also: <a href="#w-show">show</a></p>
+<h3 id="w-move">move<small>command</small></h3>
+<pre class="syntax"><code>move &lt;object&gt; to &lt;"x,y"&gt; in &lt;n&gt; milliseconds [without waiting]
+move &lt;object&gt; along &lt;path&gt; in &lt;n&gt; milliseconds [without waiting]</code></pre>
+<p>Moves an object in a given time, straight or along a path (one point "x,y" per line).</p>
+<div class="label">Example</div><pre><code>move button "Ball" to "300,40" in 500 milliseconds</code></pre>
+<p class="see">See also: <a href="#w-set">set</a></p>
+<h3 id="w-pulse">pulse<small>command</small></h3>
+<pre class="syntax"><code>pulse &lt;object&gt; [by &lt;factor&gt;] [in &lt;n&gt; milliseconds] [without waiting]
+pulse hyperview &lt;name&gt;|this card [at &lt;"x,y"&gt;|&lt;object&gt;] [by &lt;factor&gt;] [in &lt;n&gt; milliseconds] [without waiting]</code></pre>
+<p>A short visual signal of attention. A field, button, list or tree grows briefly around its centre and returns (default 1.08 in 300 ms); a hyperview or this card pulses with its camera (default 1.3 in 600 ms). Position, size and data stay.</p>
+<div class="label">Example</div><pre><code>on mouseEnter
+  pulse the target
+end mouseEnter</code></pre>
+<ul class="notes"><li>The object may be any object reference: field "x", button "x" of hyperview "h", me, the target.</li><li>at belongs to a camera (hyperview, this card) - an object always pulses around its own centre.</li><li>A new pulse replaces a running one; leaving the card ends it.</li></ul>
+<p class="see">See also: <a href="#w-move">move</a>, <a href="#w-beep">beep</a></p>
+<h3 id="w-println">println<small>command</small></h3>
+<pre class="syntax"><code>println &lt;value&gt;</code></pre>
+<p>Writes a line to the Script Console (without a user interface: to the standard output).</p>
+<div class="label">Example</div><pre><code>println the date</code></pre>
+<p class="see">See also: <a href="#w-explain">explain</a></p>
+<h3 id="w-beep">beep<small>command</small></h3>
+<pre class="syntax"><code>beep</code></pre>
+<p>Plays the system sound.</p>
+<div class="label">Example</div><pre><code>beep</code></pre>
+<h3 id="w-export">export<small>command</small></h3>
+<pre class="syntax"><code>export &lt;text&gt; as text to file [&lt;file name&gt;]
+export &lt;text&gt; as text to clipboard
+export the drawing of &lt;button&gt; as png|svg to file|clipboard</code></pre>
+<p>Hands a text the script built (CSV, a report …) to the user: as a file or in the clipboard. On the desktop a save dialog opens in Documents\Liminal Space\Export and then offers to open that folder; on the tablet Android's Share opens (mail, messenger, files). the result is the file name, cancel when the user cancelled the dialog (desktop), empty for the clipboard.</p>
+<div class="label">Example</div><pre><code>export csvText as text to file "Test run " &amp; the isoDate &amp; ".csv"</code></pre>
+<ul class="notes"><li>A .csv file gets UTF-8 with BOM and CRLF line endings, so that Excel shows umlauts; build the fields with csvField (separator ;).</li><li>Without a file name: export.txt; a name without an ending gets .txt.</li><li>Not without a user interface (command line, tests): a runtime error - test the text the script builds, not the export; catch it with try … on error where a button should still work.</li><li>The tablet cannot tell which app the user chose or whether they shared at all.</li></ul>
+<p class="see">See also: <a href="#w-csvfield">csvField</a>, <a href="#w-try">try</a>, <a href="#w-zipentry">zipEntry</a></p>
+<h3 id="w-export-as-zip">export as zip<small>command</small></h3>
+<pre class="syntax"><code>export &lt;zip&gt; as zip to file [&lt;file name&gt;]</code></pre>
+<p>Hands a ZIP file to the user: &lt;zip&gt; has one line per file, made with zipEntry(name, content). On the desktop the file goes straight into Documents\Liminal Space\Export (an existing name gets (2), (3) …) and a dialog offers to open the folder; on the tablet Android's Share opens. the result is the file name.</p>
+<div class="label">Example</div><pre><code>put zipEntry("testrun.csv", csv) &amp; cr &amp; zipEntry("pictures/W-23_1.png", png, "base64") into z
+export z as zip to file "test.zip"</code></pre>
+<ul class="notes"><li>A name without .zip gets .zip. Folders inside the zip with / (pictures/W-23_1.png).</li><li>Not without a user interface (command line, tests): a runtime error - test the zip text with zipNames and zipSize instead.</li></ul>
+<p class="see">See also: <a href="#w-zipentry">zipEntry</a>, <a href="#w-zipnames">zipNames</a>, <a href="#w-zipsize">zipSize</a>, <a href="#w-export">export</a></p>
+<h3 id="w-focus">focus<small>command</small></h3>
+<pre class="syntax"><code>focus &lt;object&gt;
+focus first|last|next|previous</code></pre>
+<p>Moves the keyboard focus.</p>
+<div class="label">Example</div><pre><code>focus field "Name"</code></pre>
+<h3 id="w-sql">sql<small>command</small></h3>
+<pre class="syntax"><code>sql &lt;statement&gt; [using &lt;connection&gt;] [with &lt;value&gt;, …]
+put sql &lt;query&gt; [using &lt;connection&gt;] [with &lt;value&gt;, …] into &lt;target&gt;</code></pre>
+<p>Runs one SQL statement on the Stack's data store, or with using on a named data connection (e.g. an ERP). As an expression it returns the rows as CSV with a header line.</p>
+<div class="label">Example</div><pre><code>put sql "select name from customer where id = ?" with 7 into x</code></pre>
+<ul class="notes"><li>Always pass values as ? with with - never glue them into the text.</li><li>using comes before with.</li></ul>
+<p class="see">See also: <a href="#w-sqltables">sqlTables</a>, <a href="#w-csvitem">csvItem</a></p>
+<h3 id="w-new-card">new card<small>command</small></h3>
+<pre class="syntax"><code>new card like card &lt;template&gt; [named &lt;name&gt;]
+new card like this card</code></pre>
+<p>Creates a new Card from a template Card (its own layout copy, its own empty data) and opens it; it is its id.</p>
+<div class="label">Example</div><pre><code>new card like card "Template" named "Copy"</code></pre>
+<h3 id="w-expand-node">expand node<small>command</small></h3>
+<pre class="syntax"><code>expand node &lt;path&gt; of tree &lt;name&gt;
+collapse node &lt;path&gt; of tree &lt;name&gt;</code></pre>
+<p>Opens or closes a node of a Tree, like the user (but without nodeExpanded/nodeCollapsed). The path may use positions (from 0) or keys [nr=…].</p>
+<div class="label">Example</div><pre><code>expand node "/machines/0" of tree "Plant"</code></pre>
+<ul class="notes"><li>The path may also be a variable: expand node p of tree "Plant" (from Build 329b).</li></ul>
+<p class="see">See also: <a href="#w-jsonpaths">jsonPaths</a>, <a href="#w-nodeexpanded">nodeExpanded</a></p>
+<h3 id="w-explain">explain<small>command</small></h3>
+<pre class="syntax"><code>explain
+explain &lt;word&gt;</code></pre>
+<p>Explains a command, function, property or event of SLIM - and the functions of the Stack's plugins. Without a word: the list of topics.</p>
+<div class="label">Example</div><pre><code>explain notify</code></pre>
+<p class="see">See also: <a href="#w-println">println</a></p>
+<h3 id="w-ask">ask<small>command</small></h3>
+<pre class="syntax"><code>(not built yet)</code></pre>
+<p>A dialog with an input line is planned, not built yet.</p>
+<ul class="notes"><li>For a choice use answer; for input, a field on the Card.</li></ul>
+<p class="see">See also: <a href="#w-answer">answer</a></p>
+<h2 id="k-functions">Functions</h2><p class="see"><a href="#w-length">length</a> · <a href="#w-offset">offset</a> · <a href="#w-replace">replace</a> · <a href="#w-substring">substring</a> · <a href="#w-item">item</a> · <a href="#w-csvitem">csvItem</a> · <a href="#w-round">round</a> · <a href="#w-random">random</a> · <a href="#w-format">format</a> · <a href="#w-value">value</a> · <a href="#w-dateadd">dateAdd</a> · <a href="#w-keydown">keyDown</a> · <a href="#w-jsonget">jsonGet</a> · <a href="#w-jsoncount">jsonCount</a> · <a href="#w-jsonpaths">jsonPaths</a> · <a href="#w-jsonpretty">jsonPretty</a> · <a href="#w-drawingtag">drawingTag</a> · <a href="#w-drawingshapes">drawingShapes</a> · <a href="#w-plugininfo">pluginInfo</a> · <a href="#w-sqltables">sqlTables</a> · <a href="#w-sin">sin</a> · <a href="#w-sindeg">sinDeg</a> · <a href="#w-sqrt">sqrt</a> · <a href="#w-pi">pi</a> · <a href="#w-lower">lower</a> · <a href="#w-chop">chop</a> · <a href="#w-charat">charAt</a> · <a href="#w-itemcount">itemCount</a> · <a href="#w-lineoffset">lineOffset</a> · <a href="#w-csvquote">csvQuote</a> · <a href="#w-textwidth">textWidth</a> · <a href="#w-swingpath">swingPath</a> · <a href="#w-baseconvert">baseConvert</a> · <a href="#w-sqlschema">sqlSchema</a> · <a href="#w-tableabout">tableAbout</a> · <a href="#w-targetof">targetOf</a> · <a href="#w-recordsof">recordsOf</a> · <a href="#w-cardsofgroup">cardsOfGroup</a> · <a href="#w-zipentry">zipEntry</a> · <a href="#w-zipnames">zipNames</a> · <a href="#w-zipsize">zipSize</a> · <a href="#w-errorlog">errorLog</a> · <a href="#w-csvfield">csvField</a> · <a href="#w-picturesize">pictureSize</a> · <a href="#w-resourcenames">resourceNames</a></p>
+<h3 id="w-length">length<small>function</small></h3>
+<pre class="syntax"><code>length(&lt;text&gt;)</code></pre>
+<p>The number of characters.</p>
+<div class="label">Example</div><pre><code>put length("abc") into n</code></pre>
+<h3 id="w-offset">offset<small>function</small></h3>
+<pre class="syntax"><code>offset(&lt;part&gt;, &lt;text&gt;)</code></pre>
+<p>Position of the first occurrence (from 1), 0 if there is none.</p>
+<div class="label">Example</div><pre><code>put offset(",", "a,b") into p</code></pre>
+<h3 id="w-replace">replace<small>function</small></h3>
+<pre class="syntax"><code>replace(&lt;text&gt;, &lt;old&gt;, &lt;new&gt;)</code></pre>
+<p>Every occurrence of old replaced by new (case matters).</p>
+<div class="label">Example</div><pre><code>put replace(t, ";", ",") into t</code></pre>
+<h3 id="w-substring">substring<small>function</small></h3>
+<pre class="syntax"><code>substring(&lt;text&gt;, &lt;from&gt; [, &lt;to&gt;])</code></pre>
+<p>The characters from … to (from 1, inclusive; without to up to the end).</p>
+<div class="label">Example</div><pre><code>put substring("Liminal", 1, 3) into s</code></pre>
+<h3 id="w-item">item<small>function</small></h3>
+<pre class="syntax"><code>item(&lt;text&gt;, &lt;delimiter&gt;, &lt;n&gt;)
+item &lt;n&gt; of &lt;text&gt;</code></pre>
+<p>The n-th item (from 1). The function trims and takes any delimiter; the chunk item n of always splits at commas.</p>
+<div class="label">Example</div><pre><code>put item("a; b; c", ";", 2) into x</code></pre>
+<p class="see">See also: <a href="#w-csvitem">csvItem</a></p>
+<h3 id="w-csvitem">csvItem<small>function</small></h3>
+<pre class="syntax"><code>csvItem(&lt;line&gt;, &lt;n&gt; [, &lt;delimiter&gt;])</code></pre>
+<p>The n-th field of a CSV line, respecting quotes ("10,5" stays one field).</p>
+<div class="label">Example</div><pre><code>put csvItem(line 2 of x, 3) into price</code></pre>
+<p class="see">See also: <a href="#w-sql">sql</a></p>
+<h3 id="w-round">round<small>function</small></h3>
+<pre class="syntax"><code>round(&lt;x&gt;)
+floor(&lt;x&gt;)
+ceil(&lt;x&gt;)</code></pre>
+<p>Rounds to a whole number.</p>
+<div class="label">Example</div><pre><code>put round(2.5) into n</code></pre>
+<h3 id="w-random">random<small>function</small></h3>
+<pre class="syntax"><code>random(&lt;n&gt;)</code></pre>
+<p>A whole number from 1 to n.</p>
+<div class="label">Example</div><pre><code>put random(6) into dice</code></pre>
+<h3 id="w-format">format<small>function</small></h3>
+<pre class="syntax"><code>format(&lt;number&gt;, &lt;decimals&gt; [, "de"|"en"])</code></pre>
+<p>A number for people, with thousands separators - for display only.</p>
+<div class="label">Example</div><pre><code>put format(9512.4, 2) into field "Total"</code></pre>
+<h3 id="w-value">value<small>function</small></h3>
+<pre class="syntax"><code>value(&lt;text&gt;)</code></pre>
+<p>Evaluates a text as a SLIM expression, with the caller's variables.</p>
+<div class="label">Example</div><pre><code>put value("x * 2") into y</code></pre>
+<h3 id="w-dateadd">dateAdd<small>function</small></h3>
+<pre class="syntax"><code>dateAdd(&lt;date&gt;, &lt;days&gt;)</code></pre>
+<p>A date plus (or minus) days.</p>
+<div class="label">Example</div><pre><code>put dateAdd(the isoDate, 14) into due</code></pre>
+<p class="see">See also: <a href="#w-the-date">the date</a></p>
+<h3 id="w-keydown">keyDown<small>function</small></h3>
+<pre class="syntax"><code>keyDown(&lt;key&gt;, …)</code></pre>
+<p>True if all named keys are held down right now.</p>
+<div class="label">Example</div><pre><code>if keyDown("Shift") then beep</code></pre>
+<h3 id="w-jsonget">jsonGet<small>function</small></h3>
+<pre class="syntax"><code>jsonGet(&lt;json&gt; [, &lt;path&gt;])</code></pre>
+<p>One value from a JSON text. The path is a JSON Pointer (/machines/0/name); positions count from 0; [nr=M-01] picks by key; without a path (or "") the whole document. An object or array comes back as JSON text.</p>
+<div class="label">Example</div><pre><code>put jsonGet(doc, "/machines/0/name") into n</code></pre>
+<ul class="notes"><li>Positions count from 0 as in JSON, not from 1 as in SLIM - use jsonPaths() in loops.</li></ul>
+<p class="see">See also: <a href="#w-jsoncount">jsonCount</a>, <a href="#w-jsonpaths">jsonPaths</a>, <a href="#w-jsonpretty">jsonPretty</a></p>
+<h3 id="w-jsoncount">jsonCount<small>function</small></h3>
+<pre class="syntax"><code>jsonCount(&lt;json&gt; [, &lt;path&gt;])</code></pre>
+<p>Number of elements of an array or fields of an object, 0 otherwise; without a path the top level of the document.</p>
+<div class="label">Example</div><pre><code>put jsonCount(doc, "/machines") into n</code></pre>
+<p class="see">See also: <a href="#w-jsonget">jsonGet</a>, <a href="#w-jsonpaths">jsonPaths</a></p>
+<h3 id="w-jsonpaths">jsonPaths<small>function</small></h3>
+<pre class="syntax"><code>jsonPaths(&lt;json&gt; [, &lt;path&gt;])</code></pre>
+<p>The paths of the children, one per line - the loop over elements without counting positions.</p>
+<div class="label">Example</div><pre><code>repeat for each line p in jsonPaths(doc, "/machines")
+  println jsonGet(doc, p &amp; "/name")
+end repeat</code></pre>
+<p class="see">See also: <a href="#w-jsonget">jsonGet</a>, <a href="#w-repeat">repeat</a></p>
+<h3 id="w-jsonpretty">jsonPretty<small>function</small></h3>
+<pre class="syntax"><code>jsonPretty(&lt;json&gt;)
+jsonCompact(&lt;json&gt;)</code></pre>
+<p>The JSON indented for reading, or on one line for storing and sending.</p>
+<div class="label">Example</div><pre><code>put jsonPretty(pluginInfo()) into field "JSON"</code></pre>
+<p class="see">See also: <a href="#w-jsonget">jsonGet</a></p>
+<h3 id="w-drawingtag">drawingTag<small>function</small></h3>
+<pre class="syntax"><code>drawingTag(&lt;button&gt;, &lt;x&gt;, &lt;y&gt; [, &lt;hyperview&gt;])
+drawingTagNear(&lt;button&gt;, &lt;x&gt;, &lt;y&gt;, &lt;radius&gt; [, &lt;hyperview&gt;])</code></pre>
+<p>The tag of the frontmost drawn shape at a point of a button's drawing; drawingTagNear also takes the nearest tagged shape up to radius points away - for clicks that miss a small target.</p>
+<div class="label">Example</div><pre><code>put drawingTagNear("Board", item 1 of the clickLoc, item 2 of the clickLoc, 12) into cell</code></pre>
+<p class="see">See also: <a href="#w-the-clicktag">the clickTag</a>, <a href="#w-drawingshapes">drawingShapes</a></p>
+<h3 id="w-drawingshapes">drawingShapes<small>function</small></h3>
+<pre class="syntax"><code>drawingShapes(&lt;button&gt; [, &lt;tag&gt; [, &lt;hyperview&gt;]])</code></pre>
+<p>The tagged shapes of a drawing as CSV (tag, kind, stroke, fill, width, tip, text) - to check a drawing in a test.</p>
+<div class="label">Example</div><pre><code>put drawingShapes("Board", "goal") into s</code></pre>
+<p class="see">See also: <a href="#w-drawingtag">drawingTag</a></p>
+<h3 id="w-plugininfo">pluginInfo<small>function</small></h3>
+<pre class="syntax"><code>pluginInfo()</code></pre>
+<p>The plugins of this Stack as JSON: for each its functions (signature, parameters with format, limits and meaning, result), events, tables and problems.</p>
+<div class="label">Example</div><pre><code>put pluginInfo() into field "Plugins"</code></pre>
+<p class="see">See also: <a href="#w-explain">explain</a>, <a href="#w-jsonget">jsonGet</a></p>
+<h3 id="w-sqltables">sqlTables<small>function</small></h3>
+<pre class="syntax"><code>sqlTables([&lt;connection&gt;])
+sqlColumns(&lt;table&gt;)</code></pre>
+<p>The tables of the data store (or of a data connection), and the columns of a table.</p>
+<div class="label">Example</div><pre><code>println sqlTables()</code></pre>
+<p class="see">See also: <a href="#w-sql">sql</a></p>
+<h3 id="w-sin">sin<small>function</small></h3>
+<pre class="syntax"><code>sin(&lt;x&gt;)
+cos(&lt;x&gt;)
+tan(&lt;x&gt;)
+asin(&lt;x&gt;)
+acos(&lt;x&gt;)
+atan(&lt;x&gt;)</code></pre>
+<p>Trigonometry in radians.</p>
+<div class="label">Example</div><pre><code>put sin(pi() / 2) into y</code></pre>
+<ul class="notes"><li>For degrees use sinDeg/cosDeg.</li></ul>
+<p class="see">See also: <a href="#w-sindeg">sinDeg</a>, <a href="#w-pi">pi</a></p>
+<h3 id="w-sindeg">sinDeg<small>function</small></h3>
+<pre class="syntax"><code>sinDeg(&lt;degrees&gt;)
+cosDeg(&lt;degrees&gt;)</code></pre>
+<p>Sine and cosine of an angle in degrees, without rounding residue (sinDeg(30) is exactly 0.5).</p>
+<div class="label">Example</div><pre><code>put cosDeg(60) into x</code></pre>
+<p class="see">See also: <a href="#w-sin">sin</a></p>
+<h3 id="w-sqrt">sqrt<small>function</small></h3>
+<pre class="syntax"><code>sqrt(&lt;x&gt;)
+abs(&lt;x&gt;)
+exp(&lt;x&gt;)
+log(&lt;x&gt;)
+ln(&lt;x&gt;)</code></pre>
+<p>Square root, absolute value, e to the power, base-10 and natural logarithm. A result outside the domain (sqrt(-1)) is an error.</p>
+<div class="label">Example</div><pre><code>put sqrt(16) into r</code></pre>
+<h3 id="w-pi">pi<small>function</small></h3>
+<pre class="syntax"><code>pi()
+e()</code></pre>
+<p>The constants π and e - with brackets, so a variable called pi or e stays possible.</p>
+<div class="label">Example</div><pre><code>put 2 * pi() * r into u</code></pre>
+<h3 id="w-lower">lower<small>function</small></h3>
+<pre class="syntax"><code>lower(&lt;text&gt;)
+upper(&lt;text&gt;)</code></pre>
+<p>The text in lower or upper case.</p>
+<div class="label">Example</div><pre><code>put upper("abc") into s</code></pre>
+<h3 id="w-chop">chop<small>function</small></h3>
+<pre class="syntax"><code>chop(&lt;text&gt;)</code></pre>
+<p>The text without its last character (empty stays empty) - for a Backspace button.</p>
+<div class="label">Example</div><pre><code>put chop(the value of field "Display") into field "Display"</code></pre>
+<h3 id="w-charat">charAt<small>function</small></h3>
+<pre class="syntax"><code>charAt(&lt;text&gt;, &lt;n&gt;)</code></pre>
+<p>The character at position n (from 1).</p>
+<div class="label">Example</div><pre><code>put charAt("abc", 2) into c</code></pre>
+<p class="see">See also: <a href="#w-substring">substring</a></p>
+<h3 id="w-itemcount">itemCount<small>function</small></h3>
+<pre class="syntax"><code>itemCount(&lt;text&gt;, &lt;delimiter&gt;)</code></pre>
+<p>How many items the text has at this delimiter.</p>
+<div class="label">Example</div><pre><code>put itemCount("a;b;c", ";") into n</code></pre>
+<p class="see">See also: <a href="#w-item">item</a></p>
+<h3 id="w-lineoffset">lineOffset<small>function</small></h3>
+<pre class="syntax"><code>lineOffset(&lt;line&gt;, &lt;text&gt;)</code></pre>
+<p>Number of the first line that is exactly this text, 0 if none - a lookup in a text table.</p>
+<div class="label">Example</div><pre><code>put lineOffset("Berlin", cities) into n</code></pre>
+<p class="see">See also: <a href="#w-offset">offset</a></p>
+<h3 id="w-csvquote">csvQuote<small>function</small></h3>
+<pre class="syntax"><code>csvQuote(&lt;text&gt;)</code></pre>
+<p>The text as a CSV field, quoted only when needed - the counterpart of csvItem.</p>
+<div class="label">Example</div><pre><code>put csvQuote(name) &amp; "," &amp; qty into line1</code></pre>
+<p class="see">See also: <a href="#w-csvitem">csvItem</a></p>
+<h3 id="w-textwidth">textWidth<small>function</small></h3>
+<pre class="syntax"><code>textWidth(&lt;text&gt;, &lt;size&gt; [, "bold"|"italic"])</code></pre>
+<p>The width of a text in points - close to the screen, not exact.</p>
+<div class="label">Example</div><pre><code>put textWidth("Total", 13) into w</code></pre>
+<h3 id="w-swingpath">swingPath<small>function</small></h3>
+<pre class="syntax"><code>swingPath(&lt;from&gt;, &lt;to&gt;, &lt;swing&gt; [, &lt;steps&gt;])
+arcPath(&lt;centre&gt;, &lt;radius&gt;, &lt;fromAngle&gt;, &lt;toAngle&gt; [, &lt;steps&gt;])</code></pre>
+<p>Paths for move … along: half a sine wave from one point to another, or points on a circular arc (0 degrees at the top, clockwise).</p>
+<div class="label">Example</div><pre><code>move button "Ball" along swingPath("10,10", "200,10", 30) in 400 milliseconds</code></pre>
+<p class="see">See also: <a href="#w-move">move</a></p>
+<h3 id="w-baseconvert">baseConvert<small>function</small></h3>
+<pre class="syntax"><code>baseConvert(&lt;number&gt;, &lt;fromBase&gt;, &lt;toBase&gt;)</code></pre>
+<p>Converts between bases 2 to 36 ("0x" is accepted).</p>
+<div class="label">Example</div><pre><code>put baseConvert("1F", 16, 10) into n</code></pre>
+<h3 id="w-sqlschema">sqlSchema<small>function</small></h3>
+<pre class="syntax"><code>sqlSchema(&lt;table&gt;)
+sqlForeignKeys(&lt;table&gt;)</code></pre>
+<p>The structure of a table: columns with type, primary key, not null, default - and its foreign keys.</p>
+<div class="label">Example</div><pre><code>println sqlSchema("customer")</code></pre>
+<p class="see">See also: <a href="#w-sqltables">sqlTables</a>, <a href="#w-tableabout">tableAbout</a></p>
+<h3 id="w-tableabout">tableAbout<small>function</small></h3>
+<pre class="syntax"><code>tableAbout(&lt;table&gt;, &lt;connection&gt;)
+columnAbout(&lt;table&gt;, &lt;column&gt;, &lt;connection&gt;)</code></pre>
+<p>The meaning of a table or column, as recorded in the Stack.</p>
+<div class="label">Example</div><pre><code>println tableAbout("customer", "ERP")</code></pre>
+<p class="see">See also: <a href="#w-sqlschema">sqlSchema</a></p>
+<h3 id="w-targetof">targetOf<small>function</small></h3>
+<pre class="syntax"><code>targetOf(&lt;target&gt;)</code></pre>
+<p>The card and record a target names, as written in appMenu: "&lt;card id&gt;,&lt;record id&gt;" (record id empty for a plain card); empty if there is no such card or record. Targets: a card name, id &lt;id&gt;, card &lt;name&gt;, card id &lt;id&gt;, record &lt;name&gt; of card &lt;name&gt;, record id &lt;id&gt; of card id &lt;id&gt; (quotes around names are optional).</p>
+<div class="label">Example</div><pre><code>put targetOf("record Stack of card Documentation") into t</code></pre>
+<ul class="notes"><li>item 1 of the result is the card id, item 2 the record id - go to card id (item 1 of t) record id (item 2 of t).</li></ul>
+<p class="see">See also: <a href="#w-record">record</a>, <a href="#w-go">go</a></p>
+<h3 id="w-recordsof">recordsOf<small>function</small></h3>
+<pre class="syntax"><code>recordsOf(&lt;card&gt; [, &lt;field&gt;])
+recordValue(&lt;card&gt;, &lt;record id&gt;, &lt;field&gt;)</code></pre>
+<p>Reads the records of a Card without going there: the ids of all records (or one field of each), one line per record - or one field of one record.</p>
+<div class="label">Example</div><pre><code>put recordsOf("Customers", "Name") into names</code></pre>
+<ul class="notes"><li>A normal Card has exactly one record.</li></ul>
+<p class="see">See also: <a href="#w-cardsofgroup">cardsOfGroup</a></p>
+<h3 id="w-cardsofgroup">cardsOfGroup<small>function</small></h3>
+<pre class="syntax"><code>cardsOfGroup(&lt;group&gt; [, "id"])</code></pre>
+<p>The Cards of a group, one name per line in Stack order - with "id" their ids.</p>
+<div class="label">Example</div><pre><code>put cardsOfGroup("Puzzles") into names</code></pre>
+<p class="see">See also: <a href="#w-recordsof">recordsOf</a></p>
+<h3 id="w-zipentry">zipEntry<small>function</small></h3>
+<pre class="syntax"><code>zipEntry(&lt;name&gt;, &lt;text&gt;)
+zipEntry(&lt;name&gt;, &lt;base64&gt;, "base64")</code></pre>
+<p>One file for export … as zip, as one line (name, tab, Base64). Text is written like export … as text (UTF-8, CRLF, .csv with BOM); with "base64" the content is already Base64 - e.g. a picture from the data store.</p>
+<div class="label">Example</div><pre><code>put zipEntry("README.txt", "What is in this file") &amp; cr after z</code></pre>
+<p class="see">See also: <a href="#w-export-as-zip">export as zip</a>, <a href="#w-zipnames">zipNames</a>, <a href="#w-zipsize">zipSize</a></p>
+<h3 id="w-zipnames">zipNames<small>function</small></h3>
+<pre class="syntax"><code>zipNames(&lt;zip&gt;)</code></pre>
+<p>The file names in a zip text (from zipEntry), one per line - to check a zip in a test.</p>
+<div class="label">Example</div><pre><code>expect zipNames(z) contains "testrun.csv"</code></pre>
+<p class="see">See also: <a href="#w-zipentry">zipEntry</a>, <a href="#w-zipsize">zipSize</a></p>
+<h3 id="w-zipsize">zipSize<small>function</small></h3>
+<pre class="syntax"><code>zipSize(&lt;zip&gt;)</code></pre>
+<p>The size of all files in a zip text in bytes, before packing - for a preview (the zip itself is a bit smaller).</p>
+<div class="label">Example</div><pre><code>put round(zipSize(z) / 1024) &amp; " KB" into field "Size"</code></pre>
+<p class="see">See also: <a href="#w-zipentry">zipEntry</a>, <a href="#w-zipnames">zipNames</a></p>
+<h3 id="w-errorlog">errorLog<small>function</small></h3>
+<pre class="syntax"><code>errorLog()
+errorLog(&lt;since&gt;)</code></pre>
+<p>The errors (not the notices) from this Stack's log as CSV with a header line: Time;Card;Object;Handler;Line;Message, oldest first. since = YYYY-MM-DD hh:mm[:ss] (e.g. the start of a test run): only errors from then on.</p>
+<div class="label">Example</div><pre><code>put errorLog(the value of field "Lauf") into e</code></pre>
+<ul class="notes"><li>In runs without a user interface there is no log: only the header line.</li><li>The log keeps the last 200 entries per Stack.</li></ul>
+<p class="see">See also: <a href="#w-try">try</a></p>
+<h3 id="w-csvfield">csvField<small>function</small></h3>
+<pre class="syntax"><code>csvField(&lt;value&gt; [, &lt;separator&gt;])</code></pre>
+<p>The value as a CSV field for the separator (default ;), quoted only when needed.</p>
+<div class="label">Example</div><pre><code>put csvField(name) &amp; ";" &amp; qty into line1</code></pre>
+<p class="see">See also: <a href="#w-csvquote">csvQuote</a>, <a href="#w-csvitem">csvItem</a></p>
+<h3 id="w-picturesize">pictureSize<small>function</small></h3>
+<pre class="syntax"><code>pictureSize(&lt;picture&gt;)</code></pre>
+<p>The size of a picture resource in pixels, as "width,height".</p>
+<div class="label">Example</div><pre><code>put item 1 of pictureSize("Map") into w</code></pre>
+<h3 id="w-resourcenames">resourceNames<small>function</small></h3>
+<pre class="syntax"><code>resourceNames([&lt;type&gt; [, "card"|"stack" [, &lt;group&gt;]]])</code></pre>
+<p>The names of the resources, one per line: all, or only image, csv or text; of the Stack (default) or of the active Card.</p>
+<div class="label">Example</div><pre><code>put resourceNames("image") into pictures</code></pre>
+<ul class="notes"><li>In a test run the card's test resources come first.</li></ul>
+<h2 id="k-properties">Properties</h2><p class="see"><a href="#w-the-value">the value</a> · <a href="#w-visible">visible</a> · <a href="#w-columns">columns</a> · <a href="#w-script">script</a> · <a href="#w-showntext">shownText</a> · <a href="#w-textfont">textFont</a> · <a href="#w-homecard">homeCard</a> · <a href="#w-about">about</a> · <a href="#w-preview">preview</a> · <a href="#w-alignment">alignment</a> · <a href="#w-fillswindow">fillsWindow</a> · <a href="#w-anchors">anchors</a> · <a href="#w-version">version</a> · <a href="#w-systeminfo">systemInfo</a> · <a href="#w-windowsize">windowSize</a> · <a href="#w-textsize">textSize</a></p>
+<h3 id="w-the-value">the value<small>property</small></h3>
+<pre class="syntax"><code>the value of &lt;object&gt;</code></pre>
+<p>The content of a field, the selection of a List (its value column), the path of the selected node of a Tree.</p>
+<div class="label">Example</div><pre><code>put the value of tree "Plant" into p</code></pre>
+<p class="see">See also: <a href="#w-put">put</a>, <a href="#w-selectionchanged">selectionChanged</a></p>
+<h3 id="w-visible">visible<small>property</small></h3>
+<pre class="syntax"><code>the visible of &lt;object&gt;
+set the visible of &lt;object&gt; to true|false</code></pre>
+<p>Whether an object is shown.</p>
+<div class="label">Example</div><pre><code>set the visible of field "Hint" to false</code></pre>
+<p class="see">See also: <a href="#w-show">show</a>, <a href="#w-hide">hide</a></p>
+<h3 id="w-columns">columns<small>property</small></h3>
+<pre class="syntax"><code>the columns of list &lt;name&gt;
+set the columns of list &lt;name&gt; to "a,b,c"</code></pre>
+<p>The column names of a script List. Reading gives one name per line; setting takes them separated by commas.</p>
+<div class="label">Example</div><pre><code>put line 1 of the columns of list "Fruit" into firstColumn</code></pre>
+<ul class="notes"><li>item 1 of the columns is the whole first line only if there is one column - use line n of.</li></ul>
+<h3 id="w-script">script<small>property</small></h3>
+<pre class="syntax"><code>the script of &lt;object&gt;
+the script of the target
+the script of this card | card &lt;name&gt; | card id &lt;id&gt;
+the script of this stack</code></pre>
+<p>The script text of an object (button, field, List, Tree, HyperView - also &lt;object&gt; of hyperview &lt;name&gt;), of a card or of the stack, unchanged with its line breaks; empty if it has none. Read-only: scripts are changed in Programmer Mode in the Script Editor, never by a script.</p>
+<div class="label">Example</div><pre><code>on mouseUp
+  put the script of the target into field "Code"
+end mouseUp</code></pre>
+<ul class="notes"><li>set the script of … is always a runtime error, in every mode (also in Programmer Mode and in a test): the script is read-only.</li><li>the script of the target is empty when the message went to the card itself (no object).</li><li>Later, a protected stack may not allow reading scripts (protection level, not yet built).</li></ul>
+<p class="see">See also: <a href="#w-the-target">the target</a>, <a href="#w-me">me</a></p>
+<h3 id="w-showntext">shownText<small>property</small></h3>
+<pre class="syntax"><code>the shownText of field &lt;name&gt;</code></pre>
+<p>The text you see in a field: in a locked field without the formatting marks (## ** * - ` ```), every link only with its shown text, only the sections of the current platform (@desktop/@tablet); otherwise the text itself. Read-only - the value of field stays the raw text. For tests and textWidth.</p>
+<div class="label">Example</div><pre><code>put the shownText of field "Help" into t</code></pre>
+<p class="see">See also: <a href="#w-link">link</a>, <a href="#w-formatting">formatting</a>, <a href="#w-value">value</a></p>
+<h3 id="w-textfont">textFont<small>property</small></h3>
+<pre class="syntax"><code>the textFont of field &lt;name&gt;
+set the textFont of field &lt;name&gt; to monospace|default</code></pre>
+<p>Font of a field: default or monospace (fixed width, e.g. to show code).</p>
+<div class="label">Example</div><pre><code>set the textFont of field "Code" to "monospace"</code></pre>
+<p class="see">See also: <a href="#w-textsize">textSize</a>, <a href="#w-script">script</a></p>
+<h3 id="w-homecard">homeCard<small>property</small></h3>
+<pre class="syntax"><code>the homeCard of this stack
+set the homeCard of this stack to &lt;card name or id&gt;</code></pre>
+<p>Id of the stack's home card (its table of contents), empty = none. The app starts on it and Back leads to it when there is no previous card; go home and ⌂ Home in the menu ≡ open it. Setting it needs programmer rights (the userLevel 5); empty removes it.</p>
+<div class="label">Example</div><pre><code>go to card id the homeCard of this stack</code></pre>
+<ul class="notes"><li>Read it as an id: go to card id the homeCard of this stack - or simply go home.</li></ul>
+<p class="see">See also: <a href="#w-go">go</a>, <a href="#w-backkey">backKey</a></p>
+<h3 id="w-about">about<small>property</small></h3>
+<pre class="syntax"><code>the about of &lt;object&gt; | this card | this stack
+the about of card &lt;name&gt; | card id &lt;id&gt;
+the name | description | group | id of card &lt;name&gt; | card id &lt;id&gt;
+set the about of &lt;object&gt; | this card | this stack to &lt;text&gt;</code></pre>
+<p>The meaning of an object, a card or the stack, written by people ("As … I do …, so that …"). Of another card of the stack also its name, description, group and id can be read - e.g. for the tiles of an overview card.</p>
+<div class="label">Example</div><pre><code>put the about of card id "card-a0c1582b" into field "Text"</code></pre>
+<ul class="notes"><li>Another card is read-only: set the about of card … is a runtime error - a script sets only the about of this card, an object or the stack.</li><li>An unknown card is a runtime error (no card … in this stack).</li></ul>
+<p class="see">See also: <a href="#w-preview">preview</a>, <a href="#w-script">script</a></p>
+<h3 id="w-preview">preview<small>property</small></h3>
+<pre class="syntax"><code>the preview of button &lt;name&gt;
+set the preview of button &lt;name&gt; to card id &lt;id&gt;
+set the preview of button &lt;name&gt; to card &lt;name&gt;
+set the preview of button &lt;name&gt; to record id &lt;id&gt; of card id &lt;id&gt;
+the previewRecord of button &lt;name&gt;
+set the preview of button &lt;name&gt; to empty</code></pre>
+<p>Shows a preview of a card in a button, always whole (fitted, with a small margin): the picture the app took when the card was last left (the whole card, a cache per stack, not a resource), else the picture the stack brought along when it was built, else a schematic tile with the card's name (a record: its title) and the start of its about. Reading it gives the card id; empty removes the preview.</p>
+<div class="label">Example</div><pre><code>set the preview of button "Kachel" to card id the homeCard of this stack</code></pre>
+<ul class="notes"><li>The picture is taken when a card is left (not in Programmer Mode while editing) - it shows the card as it was then.</li><li>Without the app (command line, tests) there are no pictures: the property can be set and read, nothing else happens.</li><li>Belongs to the template: in a hyperview set it on the shown card.</li></ul>
+<p class="see">See also: <a href="#w-homecard">homeCard</a>, <a href="#w-go">go</a></p>
+<h3 id="w-alignment">alignment<small>property</small></h3>
+<pre class="syntax"><code>the alignment of this card
+set the alignment of this card to center|topLeft</code></pre>
+<p>Where the card stands when the window is larger than the card: center (default, also for every card without a stored value) or topLeft. A card without its own size centers the area of its visible objects. If the window is smaller than the card, it scrolls (tablet: fits) as before.</p>
+<div class="label">Example</div><pre><code>set the alignment of this card to "topLeft"</code></pre>
+<ul class="notes"><li>Only the picture moves: coordinates in scripts, the clickLoc, the mouseLoc, drawings and tests stay card coordinates.</li><li>A card that fills the window (fillsWindow) has nothing to center.</li></ul>
+<p class="see">See also: <a href="#w-fillswindow">fillsWindow</a>, <a href="#w-anchors">anchors</a></p>
+<h3 id="w-fillswindow">fillsWindow<small>property</small></h3>
+<pre class="syntax"><code>the fillsWindow of this card
+set the fillsWindow of this card to true|false
+the width | height of this card
+the designWidth | designHeight of this card</code></pre>
+<p>The card is as large as the window offers, at least its design size (width × height of the card). Its objects follow their anchors; when the shown size changes, the card gets resizeCard. Then the width and height of this card are the SHOWN size, designWidth and designHeight the design size.</p>
+<div class="label">Example</div><pre><code>put the width of this card into w</code></pre>
+<ul class="notes"><li>Set the design size with set the width of this card - it is the minimum; a smaller window scrolls (tablet: fits) as before.</li><li>openCard already sees the shown size.</li></ul>
+<p class="see">See also: <a href="#w-anchors">anchors</a>, <a href="#w-resizecard">resizeCard</a>, <a href="#w-alignment">alignment</a>, <a href="#w-windowsize">windowSize</a></p>
+<h3 id="w-anchors">anchors<small>property</small></h3>
+<pre class="syntax"><code>the anchors of &lt;object&gt;
+set the anchors of &lt;object&gt; to "left,top,right,bottom"
+set the anchors of &lt;object&gt; to none</code></pre>
+<p>Which edges of the card an object keeps its distance to, when a card that fills the window is larger than its design size: left,top (default) stays where it is; right without left moves with the right edge; left,right grows with the card; neither left nor right stays at the same relative place (its middle); top/bottom the same vertically. none = relative on both axes.</p>
+<div class="label">Example</div><pre><code>set the anchors of field "Text" to "left,top,right,bottom"</code></pre>
+<ul class="notes"><li>Anchors work only on a card with fillsWindow; elsewhere they are kept but do nothing.</li><li>The stored rect stays the design rect; the rect, left, width … of the object give the SHOWN place. Setting them sets the design place.</li><li>Not inside a hyperview instance (yet) - the hyperview itself can have anchors.</li></ul>
+<p class="see">See also: <a href="#w-fillswindow">fillsWindow</a>, <a href="#w-resizecard">resizeCard</a></p>
+<h3 id="w-version">version<small>property</small></h3>
+<pre class="syntax"><code>the version
+the platform
+the systemVersion
+the id | version | name of this stack</code></pre>
+<p>Where a script runs - the same values as About › Details: the version of Liminal Space (1.0.&lt;build&gt;, e.g. 1.0.355 - the last part is the build), the platform (windows, macos, linux, android), the operating system as it reports itself, and the stack's identifier (e.g. pp760/demo) and version (e.g. 1.0.0).</p>
+<div class="label">Example</div><pre><code>put the version &amp; " · " &amp; the platform &amp; " · " &amp; the id of this stack &amp; " " &amp; the version of this stack into field "Info"</code></pre>
+<ul class="notes"><li>The build is the last part of the version: replace(the version, ".", ",") then item 3.</li><li>A stack of your own (not obtained) has a local id (a UUID) and an empty version.</li><li>Without a user interface and in tests the platform is the real one; set the platform to "android" simulates the tablet in a test.</li></ul>
+<p class="see">See also: <a href="#w-homecard">homeCard</a></p>
+<h3 id="w-systeminfo">systemInfo<small>property</small></h3>
+<pre class="syntax"><code>the systemInfo</code></pre>
+<p>The test environment, one line per value (Name: value): operating system, screens with pixels and scaling (desktop), device and screen with dpi (tablet), memory, processor cores, Java runtime (desktop), the window size and the system language. Never the computer name, the user name, file paths, serial numbers or IP addresses.</p>
+<div class="label">Example</div><pre><code>put the systemInfo into field "System"</code></pre>
+<ul class="notes"><li>Without a user interface there is no screen: Screen: none (no user interface).</li><li>For a test report, let the user see the values before they are sent.</li></ul>
+<p class="see">See also: <a href="#w-version">version</a>, <a href="#w-windowsize">windowSize</a></p>
+<h3 id="w-windowsize">windowSize<small>property</small></h3>
+<pre class="syntax"><code>the windowSize
+set the windowSize to "&lt;width&gt;,&lt;height&gt;"   (only in a test)</code></pre>
+<p>Size of the window area for the card in points (without a user interface: 1400,900). In a test, setting it simulates another window: a card that fills the window gets its new size and resizeCard.</p>
+<div class="label">Example</div><pre><code>set the windowSize to "1600,900"</code></pre>
+<ul class="notes"><li>Outside a test it can't be set - it is the size of the window.</li></ul>
+<p class="see">See also: <a href="#w-fillswindow">fillsWindow</a>, <a href="#w-resizecard">resizeCard</a></p>
+<h3 id="w-textsize">textSize<small>property</small></h3>
+<pre class="syntax"><code>set the textSize of &lt;object&gt; to &lt;points&gt;</code></pre>
+<p>Font size of a button, field, List or Tree in points. Default: 13; a List 14 as dropdown, 12 as table.</p>
+<div class="label">Example</div><pre><code>set the textSize of field "Title" to 18</code></pre>
+<h2 id="k-events">Events</h2><p class="see"><a href="#w-mouseup">mouseUp</a> · <a href="#w-mousedown">mouseDown</a> · <a href="#w-mouseenter">mouseEnter</a> · <a href="#w-mousewithin">mouseWithin</a> · <a href="#w-mouseleave">mouseLeave</a> · <a href="#w-openfield">openField</a> · <a href="#w-closefield">closeField</a> · <a href="#w-exitfield">exitField</a> · <a href="#w-focusgained">focusGained</a> · <a href="#w-focuslost">focusLost</a> · <a href="#w-menupick">menuPick</a> · <a href="#w-linkclicked">linkClicked</a> · <a href="#w-selectionchanged">selectionChanged</a> · <a href="#w-nodeexpanded">nodeExpanded</a> · <a href="#w-nodecollapsed">nodeCollapsed</a> · <a href="#w-mousedoubleup">mouseDoubleUp</a> · <a href="#w-opencard">openCard</a> · <a href="#w-closecard">closeCard</a> · <a href="#w-newcard">newCard</a> · <a href="#w-deletecard">deleteCard</a> · <a href="#w-opennotification">openNotification</a> · <a href="#w-backkey">backKey</a> · <a href="#w-resizecard">resizeCard</a> · <a href="#w-cardpicturetaken">cardPictureTaken</a> · <a href="#w-cardpicturecancel">cardPictureCancel</a> · <a href="#w-cardpicturenote">cardPictureNote</a> · <a href="#w-openrecord">openRecord</a> · <a href="#w-closerecord">closeRecord</a> · <a href="#w-newrecord">newRecord</a> · <a href="#w-deleterecord">deleteRecord</a> · <a href="#w-openhyperview">openHyperView</a> · <a href="#w-closehyperview">closeHyperView</a> · <a href="#w-openstack">openStack</a> · <a href="#w-closestack">closeStack</a> · <a href="#w-appmenupick">appMenuPick</a></p>
+<h3 id="w-mouseup">mouseUp<small>event</small></h3>
+<pre class="syntax"><code>on mouseUp
+  …
+end mouseUp</code></pre>
+<p>The mouse button was released over the object - the click. Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on mouseUp
+  -- your reaction
+end mouseUp</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mousedown">mouseDown<small>event</small></h3>
+<pre class="syntax"><code>on mouseDown
+  …
+end mouseDown</code></pre>
+<p>The mouse button was pressed over the object. Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on mouseDown
+  -- your reaction
+end mouseDown</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mouseenter">mouseEnter<small>event</small></h3>
+<pre class="syntax"><code>on mouseEnter
+  …
+end mouseEnter</code></pre>
+<p>The mouse moved onto the object. Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on mouseEnter
+  -- your reaction
+end mouseEnter</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mousewithin">mouseWithin<small>event</small></h3>
+<pre class="syntax"><code>on mouseWithin
+  …
+end mouseWithin</code></pre>
+<p>The mouse moves over the object (repeatedly). Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on mouseWithin
+  -- your reaction
+end mouseWithin</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mouseleave">mouseLeave<small>event</small></h3>
+<pre class="syntax"><code>on mouseLeave
+  …
+end mouseLeave</code></pre>
+<p>The mouse left the object. Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on mouseLeave
+  -- your reaction
+end mouseLeave</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-openfield">openField<small>event</small></h3>
+<pre class="syntax"><code>on openField
+  …
+end openField</code></pre>
+<p>The field got the focus; editing begins. Sent by: Field.</p>
+<div class="label">Example</div><pre><code>on openField
+  -- your reaction
+end openField</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-closefield">closeField<small>event</small></h3>
+<pre class="syntax"><code>on closeField
+  …
+end closeField</code></pre>
+<p>The field lost the focus and its content was changed. Sent by: Field.</p>
+<div class="label">Example</div><pre><code>on closeField
+  -- your reaction
+end closeField</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-exitfield">exitField<small>event</small></h3>
+<pre class="syntax"><code>on exitField
+  …
+end exitField</code></pre>
+<p>The field lost the focus; its content is unchanged. Sent by: Field.</p>
+<div class="label">Example</div><pre><code>on exitField
+  -- your reaction
+end exitField</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-focusgained">focusGained<small>event</small></h3>
+<pre class="syntax"><code>on focusGained
+  …
+end focusGained</code></pre>
+<p>The object got the keyboard focus. Sent by: Field, List, Tree.</p>
+<div class="label">Example</div><pre><code>on focusGained
+  -- your reaction
+end focusGained</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-focuslost">focusLost<small>event</small></h3>
+<pre class="syntax"><code>on focusLost
+  …
+end focusLost</code></pre>
+<p>The object lost the keyboard focus. Sent by: Field, List, Tree.</p>
+<div class="label">Example</div><pre><code>on focusLost
+  -- your reaction
+end focusLost</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-menupick">menuPick<small>event</small></h3>
+<pre class="syntax"><code>on menuPick
+  …
+end menuPick</code></pre>
+<p>The user picked an entry of the context menu (right click); parameter: the command. Sent by: Button, Field, List, Tree, HyperView.</p>
+<div class="label">Example</div><pre><code>on menuPick
+  -- your reaction
+end menuPick</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-linkclicked">linkClicked<small>event</small></h3>
+<pre class="syntax"><code>on linkClicked
+  …
+end linkClicked</code></pre>
+<p>The user clicked a link in a locked field; parameters: the object reference (as written) and the shown text. Without a handler, or with pass, the link is followed (go to the card, highlight the object). Handle it to prevent or change that. Sent by: Field.</p>
+<div class="label">Example</div><pre><code>on linkClicked
+  -- your reaction
+end linkClicked</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-selectionchanged">selectionChanged<small>event</small></h3>
+<pre class="syntax"><code>on selectionChanged
+  …
+end selectionChanged</code></pre>
+<p>The user changed the selection (not when a script does). For a Tree, the value is the path of the selected node. Sent by: List, Tree.</p>
+<div class="label">Example</div><pre><code>on selectionChanged
+  -- your reaction
+end selectionChanged</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-nodeexpanded">nodeExpanded<small>event</small></h3>
+<pre class="syntax"><code>on nodeExpanded
+  …
+end nodeExpanded</code></pre>
+<p>The user opened a node of the Tree (not when a script does); parameter: its path. Sent by: Tree.</p>
+<div class="label">Example</div><pre><code>on nodeExpanded
+  -- your reaction
+end nodeExpanded</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-nodecollapsed">nodeCollapsed<small>event</small></h3>
+<pre class="syntax"><code>on nodeCollapsed
+  …
+end nodeCollapsed</code></pre>
+<p>The user closed a node of the Tree (not when a script does); parameter: its path. Sent by: Tree.</p>
+<div class="label">Example</div><pre><code>on nodeCollapsed
+  -- your reaction
+end nodeCollapsed</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mousedoubleup">mouseDoubleUp<small>event</small></h3>
+<pre class="syntax"><code>on mouseDoubleUp
+  …
+end mouseDoubleUp</code></pre>
+<p>Double click: on a Button the second click (instead of mouseUp), on a table a row (already selected). Sent by: List, Button.</p>
+<div class="label">Example</div><pre><code>on mouseDoubleUp
+  -- your reaction
+end mouseDoubleUp</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-opencard">openCard<small>event</small></h3>
+<pre class="syntax"><code>on openCard
+  …
+end openCard</code></pre>
+<p>The Card is opened (shown). Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on openCard
+  -- your reaction
+end openCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-closecard">closeCard<small>event</small></h3>
+<pre class="syntax"><code>on closeCard
+  …
+end closeCard</code></pre>
+<p>The Card is left. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on closeCard
+  -- your reaction
+end closeCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-newcard">newCard<small>event</small></h3>
+<pre class="syntax"><code>on newCard
+  …
+end newCard</code></pre>
+<p>The Card was just created. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on newCard
+  -- your reaction
+end newCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-deletecard">deleteCard<small>event</small></h3>
+<pre class="syntax"><code>on deleteCard
+  …
+end deleteCard</code></pre>
+<p>The Card is being deleted. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on deleteCard
+  -- your reaction
+end deleteCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-opennotification">openNotification<small>event</small></h3>
+<pre class="syntax"><code>on openNotification
+  …
+end openNotification</code></pre>
+<p>A message (notify … with key) was clicked; parameters: text and key - show what it is about. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on openNotification
+  -- your reaction
+end openNotification</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-backkey">backKey<small>event</small></h3>
+<pre class="syntax"><code>on backKey
+  …
+end backKey</code></pre>
+<p>The user pressed Back (←). Without pass the Card stays; with pass it goes back. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on backKey
+  -- your reaction
+end backKey</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-resizecard">resizeCard<small>event</small></h3>
+<pre class="syntax"><code>on resizeCard
+  …
+end resizeCard</code></pre>
+<p>A Card that fills the window got a new shown size (window resized, full screen, tablet turned) - at most once per change. Lay out again here (e.g. tiles); the width and height of this card are the new size. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on resizeCard
+  -- your reaction
+end resizeCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-cardpicturetaken">cardPictureTaken<small>event</small></h3>
+<pre class="syntax"><code>on cardPictureTaken
+  …
+end cardPictureTaken</code></pre>
+<p>The user chose menu ≡ › Card zum Testlauf (Add Card to test run; desktop also Ctrl+Shift+S): a picture of the Card on the screen. Parameters: the picture as PNG in Base64 (longest side at most 1600 px), a small preview in Base64 (160 px) and the Card's name. It comes by dispatch (Card → Stack → modules; the Testerfassung module takes it). Answer with return: line 1 added or noRun, line 2 the text for the user (e.g. Picture added to W-23), line 3 an id for the picture, line 4 the question for a sentence. Nobody handling it: the app says "Start a test run first". Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on cardPictureTaken
+  -- your reaction
+end cardPictureTaken</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-cardpicturecancel">cardPictureCancel<small>event</small></h3>
+<pre class="syntax"><code>on cardPictureCancel
+  …
+end cardPictureCancel</code></pre>
+<p>After cardPictureTaken the user pressed Cancel: drop the picture. Parameter: the id from your answer (line 3). Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on cardPictureCancel
+  -- your reaction
+end cardPictureCancel</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-cardpicturenote">cardPictureNote<small>event</small></h3>
+<pre class="syntax"><code>on cardPictureNote
+  …
+end cardPictureNote</code></pre>
+<p>After cardPictureTaken the user typed a sentence about the picture. Parameters: the id from your answer (line 3) and the sentence. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on cardPictureNote
+  -- your reaction
+end cardPictureNote</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-openrecord">openRecord<small>event</small></h3>
+<pre class="syntax"><code>on openRecord
+  …
+end openRecord</code></pre>
+<p>A record of the Card is shown. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on openRecord
+  -- your reaction
+end openRecord</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-closerecord">closeRecord<small>event</small></h3>
+<pre class="syntax"><code>on closeRecord
+  …
+end closeRecord</code></pre>
+<p>A record of the Card is left. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on closeRecord
+  -- your reaction
+end closeRecord</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-newrecord">newRecord<small>event</small></h3>
+<pre class="syntax"><code>on newRecord
+  …
+end newRecord</code></pre>
+<p>A record was just created. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on newRecord
+  -- your reaction
+end newRecord</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-deleterecord">deleteRecord<small>event</small></h3>
+<pre class="syntax"><code>on deleteRecord
+  …
+end deleteRecord</code></pre>
+<p>A record is being deleted. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on deleteRecord
+  -- your reaction
+end deleteRecord</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-openhyperview">openHyperView<small>event</small></h3>
+<pre class="syntax"><code>on openHyperView
+  …
+end openHyperView</code></pre>
+<p>A HyperView (instance) is shown for the first time; me is the HyperView. Sent by: HyperView, Card.</p>
+<div class="label">Example</div><pre><code>on openHyperView
+  -- your reaction
+end openHyperView</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-closehyperview">closeHyperView<small>event</small></h3>
+<pre class="syntax"><code>on closeHyperView
+  …
+end closeHyperView</code></pre>
+<p>A HyperView (instance) goes away. Sent by: HyperView, Card.</p>
+<div class="label">Example</div><pre><code>on closeHyperView
+  -- your reaction
+end closeHyperView</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-openstack">openStack<small>event</small></h3>
+<pre class="syntax"><code>on openStack
+  …
+end openStack</code></pre>
+<p>The Stack is opened. Sent by: Stack.</p>
+<div class="label">Example</div><pre><code>on openStack
+  -- your reaction
+end openStack</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-closestack">closeStack<small>event</small></h3>
+<pre class="syntax"><code>on closeStack
+  …
+end closeStack</code></pre>
+<p>The Stack is closed. Sent by: Stack.</p>
+<div class="label">Example</div><pre><code>on closeStack
+  -- your reaction
+end closeStack</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-appmenupick">appMenuPick<small>event</small></h3>
+<pre class="syntax"><code>on appMenuPick
+  …
+end appMenuPick</code></pre>
+<p>The user picked an entry of the app menu; parameter: the entry. Sent by: Stack.</p>
+<div class="label">Example</div><pre><code>on appMenuPick
+  -- your reaction
+end appMenuPick</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h2 id="k-words">Words</h2><p class="see"><a href="#w-it">it</a> · <a href="#w-the-result">the result</a> · <a href="#w-me">me</a> · <a href="#w-the-target">the target</a> · <a href="#w-the-date">the date</a> · <a href="#w-the-clicktag">the clickTag</a> · <a href="#w-data-image">data:image</a> · <a href="#w-global">global</a></p>
+<h3 id="w-it">it<small>word</small></h3>
+<pre class="syntax"><code>it</code></pre>
+<p>Set by some commands: the label of the button clicked in an answer dialog, the id of the Card made by new card like …, handled/unhandled/passed after dispatch.</p>
+<div class="label">Example</div><pre><code>answer "Go on?" with "No" or "Yes"
+if it = "Yes" then go to next card</code></pre>
+<p class="see">See also: <a href="#w-answer">answer</a>, <a href="#w-dispatch">dispatch</a>, <a href="#w-new-card">new card</a>, <a href="#w-the-result">the result</a></p>
+<h3 id="w-the-result">the result<small>word</small></h3>
+<pre class="syntax"><code>the result</code></pre>
+<p>The value of the last function or command call, or the reason why the last url request failed.</p>
+<div class="label">Example</div><pre><code>println the result</code></pre>
+<p class="see">See also: <a href="#w-return">return</a>, <a href="#w-it">it</a></p>
+<h3 id="w-me">me<small>word</small></h3>
+<pre class="syntax"><code>me</code></pre>
+<p>The object whose script is running (for a HyperView: that instance).</p>
+<div class="label">Example</div><pre><code>hide me</code></pre>
+<p class="see">See also: <a href="#w-the-target">the target</a></p>
+<h3 id="w-the-target">the target<small>word</small></h3>
+<pre class="syntax"><code>the target</code></pre>
+<p>The object that first got the current event - useful in a Card script handling clicks of many buttons.</p>
+<div class="label">Example</div><pre><code>on mouseUp
+  println the name of the target
+end mouseUp</code></pre>
+<p class="see">See also: <a href="#w-me">me</a></p>
+<h3 id="w-the-date">the date<small>word</small></h3>
+<pre class="syntax"><code>the date
+the isoDate
+the time
+the seconds
+the milliseconds</code></pre>
+<p>Today's date (dd.mm.yyyy), as yyyy-mm-dd (isoDate), the time, and counters for measuring time.</p>
+<div class="label">Example</div><pre><code>put the isoDate into field "Day"</code></pre>
+<p class="see">See also: <a href="#w-dateadd">dateAdd</a></p>
+<h3 id="w-the-clicktag">the clickTag<small>word</small></h3>
+<pre class="syntax"><code>the clickTag
+the clickLoc
+the mouseLoc</code></pre>
+<p>Where the mouse is or was on an object: the tag of the drawn shape last pressed, the point last pressed ("x,y" in points within the object) and, during a mouse event such as mouseWithin, the current point.</p>
+<div class="label">Example</div><pre><code>on mouseUp
+  put the clickTag into cell
+end mouseUp</code></pre>
+<ul class="notes"><li>the mouseLoc is empty outside a mouse event. A finger has no hover - on a tablet, mouseWithin does not come.</li></ul>
+<p class="see">See also: <a href="#w-drawingtag">drawingTag</a>, <a href="#w-mousewithin">mouseWithin</a></p>
+<h3 id="w-data-image">data:image<small>word</small></h3>
+<pre class="syntax"><code>picture &lt;x&gt;, &lt;y&gt;, &lt;w&gt;, &lt;h&gt;, "data:image/png;base64,&lt;Base64&gt;"   (in a drawing)</code></pre>
+<p>A picture in a drawing can also be a data: address instead of the name of a picture resource - for small pictures a script keeps in the data store (e.g. the previews of the pictures of a test run). No resource is written.</p>
+<div class="label">Example</div><pre><code>put "picture 0, 0, 80, 50, " &amp; quote &amp; "data:image/png;base64," &amp; thumb &amp; quote into d
+set the drawing of button "Pictures" to d</code></pre>
+<ul class="notes"><li>Keep them small (a few KB): the drawing holds the whole text. Clear such a drawing in closeCard if it should not be saved.</li></ul>
+<p class="see">See also: <a href="#w-drawingshapes">drawingShapes</a></p>
+<h3 id="w-global">global<small>word</small></h3>
+<pre class="syntax"><code>(not in SLIM)</code></pre>
+<p>SLIM has no global variables on purpose - they hide side effects.</p>
+<ul class="notes"><li>For a value kept between handlers of one script: local. For data shared between objects: a field, the card's data or the data store.</li></ul>
+<p class="see">See also: <a href="#w-local">local</a></p>
+<h2 id="k-test-commands">Test commands</h2><p class="see"><a href="#w-click">click</a> · <a href="#w-type">type</a> · <a href="#w-choose">choose</a> · <a href="#w-expect">expect</a></p>
+<h3 id="w-click">click<small>test command</small></h3>
+<pre class="syntax"><code>click &lt;object&gt; [at "x,y"]
+doubleclick &lt;object&gt;
+click link &lt;shown text&gt; of field &lt;name&gt; [of hyperview &lt;name&gt;]</code></pre>
+<p>In a test: clicks an object like the user (mouseDown, mouseUp …). click link clicks a link in a locked field like the user (mouseDown, then linkClicked; without a handler the link is followed).</p>
+<div class="label">Example</div><pre><code>click button "Save"</code></pre>
+<ul class="notes"><li>click link fails if the field has no link with this shown text - the message lists the links it has.</li></ul>
+<p class="see">See also: <a href="#w-expect">expect</a>, <a href="#w-type">type</a>, <a href="#w-choose">choose</a>, <a href="#w-link">link</a></p>
+<h3 id="w-type">type<small>test command</small></h3>
+<pre class="syntax"><code>type &lt;text&gt; into &lt;field&gt;</code></pre>
+<p>In a test: types text into a field like the user.</p>
+<div class="label">Example</div><pre><code>type "Miller" into field "Name"</code></pre>
+<p class="see">See also: <a href="#w-click">click</a>, <a href="#w-expect">expect</a></p>
+<h3 id="w-choose">choose<small>test command</small></h3>
+<pre class="syntax"><code>choose &lt;value&gt; in &lt;list&gt; [adding]
+choose &lt;path or shown text&gt; in tree &lt;name&gt;</code></pre>
+<p>In a test: selects a line of a List or a node of a Tree like the user (selectionChanged follows). In a Tree only visible nodes can be chosen.</p>
+<div class="label">Example</div><pre><code>choose "Berlin" in list "Cities"</code></pre>
+<p class="see">See also: <a href="#w-expand-node">expand node</a>, <a href="#w-expect">expect</a></p>
+<h3 id="w-expect">expect<small>test command</small></h3>
+<pre class="syntax"><code>expect &lt;condition&gt; [else &lt;message&gt;]</code></pre>
+<p>In a test: the test fails if the condition is false.</p>
+<div class="label">Example</div><pre><code>expect the value of field "Sum" = 42 else "wrong sum"</code></pre>
+<ul class="notes"><li>Never expect a fixed duration (a test also runs slowly with the ghost mouse) - check the form instead.</li></ul>
+<p class="see">See also: <a href="#w-click">click</a>, <a href="#w-type">type</a></p>
+<h2 id="k-structures">Structures</h2><p class="see"><a href="#w-on">on</a> · <a href="#w-function">function</a> · <a href="#w-command">command</a> · <a href="#w-if">if</a> · <a href="#w-switch">switch</a> · <a href="#w-repeat">repeat</a> · <a href="#w-exit">exit</a> · <a href="#w-next">next</a> · <a href="#w-return">return</a> · <a href="#w-pass">pass</a> · <a href="#w-local">local</a> · <a href="#w-try">try</a> · <a href="#w-console">console</a> · <a href="#w-link">link</a> · <a href="#w-record">record</a> · <a href="#w-formatting">formatting</a></p>
+<h3 id="w-on">on<small>structure</small></h3>
+<pre class="syntax"><code>on &lt;event&gt; [param, …]
+  …
+end &lt;event&gt;</code></pre>
+<p>An event handler: runs when the event reaches this script (from the user, the runtime or send). An event nobody handles travels on: object → HyperView → Card → Stack.</p>
+<div class="label">Example</div><pre><code>on mouseUp
+  put "clicked" into field "Status"
+end mouseUp</code></pre>
+<ul class="notes"><li>To let the next script in the path see the event too, write pass &lt;event&gt; at the end.</li></ul>
+<p class="see">See also: <a href="#w-pass">pass</a>, <a href="#w-function">function</a>, <a href="#w-command">command</a>, <a href="#w-send">send</a></p>
+<h3 id="w-function">function<small>structure</small></h3>
+<pre class="syntax"><code>function &lt;name&gt; param, …
+  …
+  return &lt;value&gt;
+end &lt;name&gt;</code></pre>
+<p>Your own function, called with brackets in any expression. It runs in the context of the script that defines it (sees that script's local variables).</p>
+<div class="label">Example</div><pre><code>function double x
+  return x * 2
+end double</code></pre>
+<ul class="notes"><li>Built-in functions (length, jsonGet, …) always win over your own of the same name.</li></ul>
+<p class="see">See also: <a href="#w-return">return</a>, <a href="#w-command">command</a>, <a href="#w-on">on</a></p>
+<h3 id="w-command">command<small>structure</small></h3>
+<pre class="syntax"><code>command &lt;name&gt; [param, …]
+  …
+end &lt;name&gt;</code></pre>
+<p>Your own command, invoked with send to the object whose script defines it.</p>
+<div class="label">Example</div><pre><code>command reset
+  put empty into field "Sum"
+end reset</code></pre>
+<p class="see">See also: <a href="#w-send">send</a>, <a href="#w-function">function</a></p>
+<h3 id="w-if">if<small>structure</small></h3>
+<pre class="syntax"><code>if &lt;condition&gt; then &lt;statement&gt;
+if &lt;condition&gt; then
+  …
+else if &lt;condition&gt; then
+  …
+else
+  …
+end if</code></pre>
+<p>Runs statements only when the condition is true.</p>
+<div class="label">Example</div><pre><code>if the value of field "Qty" &gt; 10 then
+  notify "Large order"
+else
+  put empty into field "Hint"
+end if</code></pre>
+<ul class="notes"><li>is alone is no comparison: write if x = empty (or &lt;&gt; empty), not if x is empty - that is a syntax error.</li><li>Empty counts as 0 only in arithmetic: &lt; or &gt; with an empty value is a runtime error, and empty = 0 is false. Set a default first: if x = empty then put 0 into x.</li><li>An else right after a one-line if … then … belongs to that inner if (HyperTalk rule) - silently wrong. Inside a multi-line if, write the inner if with end if.</li></ul>
+<p class="see">See also: <a href="#w-switch">switch</a>, <a href="#w-repeat">repeat</a></p>
+<h3 id="w-switch">switch<small>structure</small></h3>
+<pre class="syntax"><code>switch &lt;value&gt;
+case &lt;value&gt;[, &lt;value&gt; …]
+  …
+else
+  …
+end switch</code></pre>
+<p>Chooses one branch by value; no fall-through, several values per case.</p>
+<div class="label">Example</div><pre><code>switch x
+case 1, 2
+  put "small" into s
+else
+  put "big" into s
+end switch</code></pre>
+<p class="see">See also: <a href="#w-if">if</a></p>
+<h3 id="w-repeat">repeat<small>structure</small></h3>
+<pre class="syntax"><code>repeat &lt;n&gt; times
+repeat with &lt;var&gt; = &lt;from&gt; to &lt;to&gt;
+repeat with &lt;var&gt; = &lt;from&gt; down to &lt;to&gt;
+repeat while &lt;condition&gt;
+repeat until &lt;condition&gt;
+repeat for each line &lt;var&gt; in &lt;text&gt;
+repeat forever
+  …
+end repeat</code></pre>
+<p>A loop. Inside, exit repeat leaves it and next repeat starts the next round.</p>
+<div class="label">Example</div><pre><code>repeat with i = 1 to 3
+  put i after s
+end repeat</code></pre>
+<ul class="notes"><li>Positions in text count from 1; positions in a JSON path count from 0 - loop over jsonPaths() instead of computing "/list/" &amp; i.</li></ul>
+<p class="see">See also: <a href="#w-exit">exit</a>, <a href="#w-next">next</a>, <a href="#w-jsonpaths">jsonPaths</a></p>
+<h3 id="w-exit">exit<small>structure</small></h3>
+<pre class="syntax"><code>exit repeat
+exit &lt;handler&gt;</code></pre>
+<p>Leaves the current loop, or the whole handler.</p>
+<div class="label">Example</div><pre><code>repeat forever
+  exit repeat
+end repeat</code></pre>
+<p class="see">See also: <a href="#w-repeat">repeat</a>, <a href="#w-next">next</a>, <a href="#w-return">return</a></p>
+<h3 id="w-next">next<small>structure</small></h3>
+<pre class="syntax"><code>next repeat</code></pre>
+<p>Skips the rest of this round of the loop and starts the next one.</p>
+<div class="label">Example</div><pre><code>repeat with i = 1 to 5
+  if i = 3 then next repeat
+  put i after s
+end repeat</code></pre>
+<p class="see">See also: <a href="#w-repeat">repeat</a>, <a href="#w-exit">exit</a></p>
+<h3 id="w-return">return<small>structure</small></h3>
+<pre class="syntax"><code>return &lt;value&gt;</code></pre>
+<p>Ends a function and hands back its value (also available as the result).</p>
+<div class="label">Example</div><pre><code>function half x
+  return x / 2
+end half</code></pre>
+<p class="see">See also: <a href="#w-function">function</a>, <a href="#w-the-result">the result</a></p>
+<h3 id="w-pass">pass<small>structure</small></h3>
+<pre class="syntax"><code>pass &lt;event&gt;</code></pre>
+<p>Hands the event on to the next script in the message path, as if this handler did not exist.</p>
+<div class="label">Example</div><pre><code>on openCard
+  put the date into field "Today"
+  pass openCard
+end openCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a></p>
+<h3 id="w-local">local<small>structure</small></h3>
+<pre class="syntax"><code>local &lt;name&gt;[, &lt;name&gt; …]</code></pre>
+<p>Declares script-local variables at the top of a script (outside the handlers): they keep their value between handler calls while the Stack is open; not saved.</p>
+<div class="label">Example</div><pre><code>local counter, lastName</code></pre>
+<ul class="notes"><li>SLIM has no global variables. Data that must survive goes into a field, the card's data or the data store (sql).</li><li>local inside a handler is an error - it belongs at the top of the script. Set the start value in openCard.</li></ul>
+<p class="see">See also: <a href="#w-global">global</a>, <a href="#w-put">put</a></p>
+<h3 id="w-try">try<small>structure</small></h3>
+<pre class="syntax"><code>try
+  …
+on error
+  …
+end try</code></pre>
+<p>Catches a runtime error: if a statement fails, the on error part runs (the message is in the error) and the script goes on after end try.</p>
+<div class="label">Example</div><pre><code>try
+  put jsonGet(t, "/a") into x
+on error
+  notify "Not valid JSON"
+end try</code></pre>
+<h3 id="w-console">console<small>structure</small></h3>
+<pre class="syntax"><code>&lt;statement&gt;   (Enter runs it)
+&lt;statement&gt; ⇧Enter &lt;statement&gt; …   (a whole script, Enter runs it)</code></pre>
+<p>The Script Console (Programmer Mode, at the bottom or in its own window) runs what you type as a small program, like the body of a handler without an owner: me is the selected object (otherwise the active Card), this card the active Card. The input grows up to 8 lines, then scrolls. Enter runs the whole input, Shift+Enter starts a new line; pasted text keeps its line breaks, so you can try a whole script (repeat … end repeat, if … end if). ↑/↓ bring back earlier inputs - whole scripts; ↑ goes to the previous one only when the cursor is in the first line (↓: in the last line), otherwise it moves the cursor. The menu Befehle inserts its line at the cursor.</p>
+<div class="label">Example</div><pre><code>put 0 into n
+repeat 3 times
+  put n + 1 into n
+end repeat
+println n</code></pre>
+<ul class="notes"><li>An error in a script of several lines names its line: "Error in Zeile 5: …" - for an error inside a handler the script called (send), the line of the console that called it. A syntax error names its line itself ("on line 4").</li><li>A handler you type (on x … end x) is neither run nor callable - write the statements themselves, or send to an object whose script has the handler.</li></ul>
+<p class="see">See also: <a href="#w-println">println</a>, <a href="#w-explain">explain</a>, <a href="#w-send">send</a></p>
+<h3 id="w-link">link<small>structure</small></h3>
+<pre class="syntax"><code>[&lt;object reference&gt;, "&lt;shown text&gt;"]
+[card &lt;name&gt;, "…"]  [card id &lt;id&gt;, "…"]
+[field &lt;name&gt; of card &lt;name&gt;, "…"]  [button &lt;name&gt; of hyperview &lt;name&gt;, "…"]
+[url "mailto:&lt;address&gt;", "…"]</code></pre>
+<p>A link inside the text of a locked field (lockText): only the shown text appears, underlined in link colour. A click sends linkClicked (reference, shown text) to the field - field, card, stack. Without a handler, or with pass, the link is followed: go to the card (Back leads back), briefly highlight the object, a field to type into gets the focus. Names and ids are both allowed; an id may be written without quotes (card id card-5401cbeb).</p>
+<div class="label">Example</div><pre><code>put "See [card " &amp; quote &amp; "Fraktale" &amp; quote &amp; ", " &amp; quote &amp; "the fractals" &amp; quote &amp; "]." into field "Help"</code></pre>
+<ul class="notes"><li>Usually you just type the link into the field (Programmer Mode); a script writes the quotes with quote, as in the example.</li><li>It is a link only if the brackets hold exactly an object reference, a comma and a text in quotes - [1] or [see above] stay text.</li><li>In a field you type into, the brackets stay as they are (editable). the value of field is always the raw text with the brackets; the shownText of field is what you see.</li><li>A target that does not exist (card or object): a notice in the log, the card stays. The Card-Package check reports it as an error.</li><li>Names break when the target is renamed - the Card-Package check finds such links.</li><li>A mail link [url "mailto:tester@example.org", "write to us"] opens the mail program (desktop) or the mail app (tablet) with the address; the card stays. Only mailto: - no web pages. In a test, click link only notes it (nothing opens).</li></ul>
+<p class="see">See also: <a href="#w-linkclicked">linkClicked</a>, <a href="#w-showntext">shownText</a>, <a href="#w-click">click</a>, <a href="#w-go">go</a></p>
+<h3 id="w-record">record<small>structure</small></h3>
+<pre class="syntax"><code>record &lt;name&gt; of card &lt;name&gt;
+record id &lt;id&gt; of card id &lt;id&gt;
+go to record &lt;name&gt; of card &lt;name&gt;
+the name|id|about of record &lt;name&gt; of card &lt;name&gt;
+[record &lt;name&gt; of card &lt;name&gt;, "&lt;shown text&gt;"]</code></pre>
+<p>A record of a Card Index as a target - for go to, links, the Apps menu and tiles. A record has a name when its card names a field for it (recordNameField, Card › Properties › Card Index): the value of that field is the record's name. Without it, records have only their id (the recordId). recordAboutField names the field that describes a record (tile text; otherwise the about of the card). In appMenu write the target without quotes: record Stack of card Documentation.</p>
+<div class="label">Example</div><pre><code>go to record "Stack" of card "Documentation"</code></pre>
+<ul class="notes"><li>Several records with the same name: the first one counts - the Card-Package check reports it as a hint.</li><li>go to record "Stack" (without a card) means a record of the active card; go to record 3 is still the third record.</li><li>set the preview of button "K1" to record id rid of card id cid shows that record; the previewRecord of button is its id. The picture of a record is taken when the card is left with that record.</li><li>A link [record "Stack" of card "Documentation", "Stack"] goes to the card and the record; a record that does not exist is an error in the Card-Package check and the Stack build.</li></ul>
+<p class="see">See also: <a href="#w-go">go</a>, <a href="#w-targetof">targetOf</a>, <a href="#w-recordsof">recordsOf</a>, <a href="#w-link">link</a>, <a href="#w-preview">preview</a></p>
+<h3 id="w-formatting">formatting<small>structure</small></h3>
+<pre class="syntax"><code>## heading   ### smaller heading   (at the start of a line)
+**bold**   *italic*   `code`
+- point   (at the start of a line)
+```  (a line)  …  ```  (a line)
+@desktop   @tablet   (a line before a section)</code></pre>
+<p>Formatting inside the text of a locked field (lockText). The text stays plain text: a locked field shows it formatted, a field you type into shows it raw. ## starts a heading (bold, larger; ### a smaller one), **…** is bold, *…* italic, `…` code in a fixed-width font, - at the start of a line a bullet point whose wrapped lines are indented, a line ``` starts and ends a code block (lines unchanged, fixed-width font), an empty line a new paragraph. Links [object reference, "text"] work everywhere except in code. A line @desktop or @tablet makes the following section (up to the next heading) appear only on that platform; the line itself is never shown.</p>
+<div class="label">Example</div><pre><code>put "## Getting started" &amp; cr &amp; "Click **Start** or read the *notes*." &amp; cr &amp; "- first point" &amp; cr &amp; "- second point" into field "Help"</code></pre>
+<ul class="notes"><li>What is not recognised stays text: a * or ` without its partner (3 * 4), [1], a table. A * opens only before a letter and closes only after one - 3 * 4 * 5 stays as it is.</li><li>Font size: the field's textSize is the size of the text; headings are derived from it.</li><li>the value of field is the raw text with all marks; the shownText of field is what you see (without marks, only the sections of the current platform).</li><li>Not in this form: tables, colours, pictures, free font sizes, nested lists; not in lists, tooltips or about.</li><li>The Card-Package check reports a code block without its closing line ``` as a hint.</li><li>A backslash shows the next mark as a plain character: \* \` \# \- \[ \\ (the backslash itself disappears). Before other characters it stays (C:\Users). In code it has no effect.</li></ul>
+<p class="see">See also: <a href="#w-link">link</a>, <a href="#w-showntext">shownText</a>, <a href="#w-textfont">textFont</a></p>
+</div></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

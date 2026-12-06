@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper – Liminal Space Docs</title>
+<meta name="description" content="The idea, the architecture and where it is heading.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › Whitepaper</div><h1>Whitepaper</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-whitepaper.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#at-a-glance">At a glance</a><a href="#why-liminal-space">Why Liminal Space</a><a href="#the-principles">The principles</a><a href="#the-basic-concepts">The basic concepts</a><a href="#architecture-single-user">Architecture: single user</a><a href="#architecture-multi-user">Architecture: multi-user</a><a href="#communication-between-the-components">Communication between the components</a><a href="#plugins-connecting-your-own-logic">Plugins: connecting your own logic</a><a href="#ai-as-a-co-developer-and-test-mode">AI as a co-developer and Test Mode</a><a href="#delivery-from-a-change-to-an-installation-package">Delivery: from a change to an installation package</a><a href="#use-cases">Use cases</a><a href="#building-blocks-to-come">Building blocks to come</a><a href="#roadmap">Roadmap</a><a href="#join-in">Join in</a></nav><p>Author: Patrick Pracht · Version: 3 December 2026</p>
+<p><em>© 2026 Patrick Pracht. All rights reserved.</em></p>
+<p>*A tool that turns an idea into a custom application within hours – simple enough for beginners, open enough for developers, built for working
+with AI.*</p>
+<h2 id="at-a-glance">At a glance</h2>
+<p><strong>Liminal Space is a platform for small, tailor-made applications.</strong> An application consists of Cards with Fields, Buttons, Lists, tables and
+graphics. Its behaviour is described in a scripting language that reads like English. Development happens in the running system: every change is
+visible at once, without a compiler, a build or a restart.</p>
+<p>The idea comes from HyperCard, the tool with which, in the early 1990s, thousands of people without a degree in computer science built their own
+software. Liminal Space brings this simplicity into the present: with separate data storage, SQL and external systems, plugins in Java and Kotlin,
+automated tests, several platforms – and an AI that helps build applications without the result becoming a black box.</p>
+<p><strong>What is available today</strong></p>
+<div class="tablewrap"><table><thead><tr><th></th><th>Windows</th><th>Android</th></tr></thead><tbody><tr><td>Installation</td><td>MSI package</td><td>APK (tablet and smartphone)</td></tr><tr><td>Using applications (User Mode)</td><td>yes</td><td>yes</td></tr><tr><td>Building applications (Programmer Mode)</td><td>yes</td><td>planned</td></tr><tr><td>Included examples</td><td>demo Stack: EnergyManager, a spare parts store with an ordering process, a workflow with BPMN, a calculator, puzzles, learning Cards</td><td>tablet Stack with applications and puzzles</td></tr></tbody></table></div>
+<p>Every change to the source code goes through an automated pipeline on GitHub. It builds both installation packages, runs several hundred automated
+tests on the included applications and makes the latest green build available as a release.</p>
+<p><strong>Who this document is for:</strong> readers with a background in IT and software development who want to assess and try out Liminal Space – above all on
+Windows in Programmer Mode. It describes the basic concepts, the architecture, the fields of use and the road the platform takes next. Terms,
+language and details are in the documentation that comes with the application itself.</p>
+<h2 id="why-liminal-space">Why Liminal Space</h2>
+<h3 id="the-gap-between-a-spreadsheet-and-a-software-project">The gap between a spreadsheet and a software project</h3>
+<p>Almost every small and medium-sized company has tasks for which no suitable software exists. A step in the warehouse, the approval of an order, data
+from two systems that someone has to bring together and check. Such tasks are too small for a software project of their own and too important for
+a spreadsheet. So they stay with lists, e-mails and the knowledge of individual employees.</p>
+<p>The reason is effort. Whoever builds a small application professionally today needs a programming language, a UI framework, a database, build
+tools, version control, tests and a delivery for every platform. All this takes time before the first form stands, and it takes maintenance for as
+long as the application lives.</p>
+<p>Software vendors know the same gap from the other side: customers want adaptations to their processes but are hardly willing to pay for them. Every
+special solution has to be built, tested and maintained for years.</p>
+<p>A second gap lies in established business software. ERP, CRM or workflow systems cover the core business, but at the edges something is often
+missing: an automated step, a graphical evaluation, a report in the form the department needs. Adapting the package itself is expensive – or not
+possible at all.</p>
+<h3 id="what-has-changed">What has changed</h3>
+<p>AI can write software today. This lowers the threshold considerably – but only if the result stays readable, checkable and changeable for people.
+Generated code in a large framework helps a department little if nobody understands it afterwards. What is needed is a target system that is simple
+for people <strong>and</strong> for AI.</p>
+<h3 id="the-goals-of-liminal-space">The goals of Liminal Space</h3>
+<ul><li><strong>Lower the threshold to digitalisation drastically:</strong> fitting solutions on the right device, also for small companies.</li><li><strong>Make custom software affordable:</strong> hours to a few days instead of weeks, through a simple model and AI support.</li><li><strong>A generic platform:</strong> a few very flexible building blocks instead of a framework for every purpose.</li><li><strong>Applications that need frequent adaptation and care:</strong> changes made in conversation with the user, visible at once.</li><li><strong>Several platforms from one code base:</strong> Windows and Android today, more to follow.</li><li><strong>Access for beginners too:</strong> a language close to English.</li><li><strong>A bridge to existing software:</strong> plugins bring in logic from Java and Kotlin.</li><li><strong>AI as a co-developer, not as a runtime:</strong> the AI creates applications that run without AI.</li></ul>
+<h3 id="two-levels-of-use">Two levels of use</h3>
+<p><strong>Level 1 – out of the box: between a spreadsheet and a software project.</strong> With Cards, SLIM and its own data store, Liminal Space creates
+self-contained applications for tasks of low to medium complexity. This is what the model is made for, and here simplicity shows its full strength.
+Rebuilding a large fat client in SLIM is explicitly not the goal – whoever tries ends up with exactly the workarounds Liminal Space wants to avoid.</p>
+<p><strong>Level 2 – on top: as a building block on existing business software.</strong> Many established packages offer APIs or interfaces that can be reached
+from Java or Kotlin. A plugin turns such an interface into functions and events in SLIM. On this basis Liminal Space builds on-top scenarios that
+close gaps in the package – automated workflows, graphical evaluations, reports – without changing the package itself.</p>
+<p><strong>Divide and conquer.</strong> Both levels rest on the same principle: assess the complexity of the task honestly and solve each task with the right tool.
+Complex logic belongs in an object-oriented language – in a plugin, or in the system that already has it. SLIM connects this logic with the user
+interface, the data and the flow. That Liminal Space connects to an existing system only where an API or interface allows the bridge through a
+plugin is therefore not a limit of the model but a deliberate decision. Where this bridge exists, Liminal Space becomes the on-top building block
+that closes the gap.</p>
+<h2 id="the-principles">The principles</h2>
+<h3 id="simplicity-is-the-key">Simplicity is the key</h3>
+<p>In Liminal Space, simplicity is not a property of the surface but of the model. It comes from five places:</p>
+<ol><li><strong>What you see is the application.</strong> A Card is a screen, a Button is a button. There is no separate model, no configuration file and no code that first has to generate something before you can see it.</li><li><strong>A few objects that can do a lot.</strong> Card, Field, Button, List, Tree and HyperView cover almost everything. With one property a Field becomes a label, a Button a drawing area, a List a table with filter and sorting.</li><li><strong>A language you can read aloud.</strong> <code>put the date into field "Today"</code> needs no explanation.</li><li><strong>No build, no restart.</strong> Scripts run in the living system. You change a Card while the user sits next to you.</li><li><strong>The infrastructure is already there.</strong> Storage, database, tests and delivery come with the platform. A working prototype needs no project set-up.</li></ol>
+<p><strong>Example: Hello World in two minutes.</strong> A new Card, a Button "hello", a Field "world". The Script of the Button:</p>
+<pre><code>on mouseUp
+  send "hello" to field "world"
+end mouseUp</code></pre>
+<p>The Script of the Field:</p>
+<pre><code>on hello
+  put "received hello at " &amp; the time into field "world"
+end hello</code></pre>
+<p>Click – done. Two objects, two handlers, one message between them. Exactly this pattern – objects sending each other messages – also carries large
+applications.</p>
+<h3 id="the-system-explains-itself">The system explains itself</h3>
+<ul><li><strong>about:</strong> every object can say, in the words of its users, what it is there for. This text appears as a hint in the running system and feeds documentation and AI.</li><li><strong>@about in the Script:</strong> larger functions carry a short description of what and why; the tool reports where it is missing.</li><li><strong>Gherkin:</strong> the behaviour of a Card is described in natural language – as a scenario that is also the test.</li><li><strong>Readable code even without developer rights:</strong> depending on the protection level, a user of an application may look at its code, but never change it.</li></ul>
+<h3 id="the-system-tests-itself">The system tests itself</h3>
+<p>Cards and Stacks carry their own test Scripts. Test Mode replays a user's input and checks the results – visibly with a "ghost mouse" or without a
+user interface in the pipeline.</p>
+<h3 id="readable-for-people-readable-for-ai">Readable for people, readable for AI</h3>
+<p><strong>Code is data, and data is text wherever possible.</strong> Cards, Scripts, drawings and tests can be exported as text, compared, versioned – and read and
+written by an AI. The scripting language follows HyperTalk, the tests follow Gherkin: both formats that people understand without training.</p>
+<h3 id="the-runtime-stays-free-of-ai">The runtime stays free of AI</h3>
+<p>The AI builds applications; it does not run them. What a user works with runs deterministically, offline and without costs for AI calls. This makes
+applications testable and their behaviour predictable.</p>
+<h3 id="extensible-without-changing-the-core">Extensible without changing the core</h3>
+<p>What would be too much effort in the scripting language comes in as a plugin written in Java or Kotlin. The core knows only a narrow interface; the
+plugin brings its own libraries.</p>
+<h3 id="free-choice-of-device">Free choice of device</h3>
+<p>An application should run where its users work: at a Windows workplace, on an Android tablet in the warehouse, later on a Mac, an iPhone, a watch
+and in the browser.</p>
+<h2 id="the-basic-concepts">The basic concepts</h2>
+<h3 id="room-stack-card-app-container-apps-and-micro-apps">Room, Stack, Card – app container, apps and micro apps</h3>
+<p>Liminal Space arranges everything in nested levels. Anyone who knows modern mobile platforms will recognise the pattern: an installed host app that
+loads many small applications.</p>
+<div class="tablewrap"><table><thead><tr><th>Liminal Space</th><th>corresponds to</th><th>Task</th></tr></thead><tbody><tr><td><strong>Room</strong></td><td>app container (host app)</td><td>the installed application on a device: sign-in, rights, plugins, system services, management of the Stacks</td></tr><tr><td><strong>Lobby</strong></td><td>start screen of the container</td><td>a protected Stack that comes with the Room, used to open, install and update apps (planned)</td></tr><tr><td><strong>Stack</strong></td><td>app</td><td>a business application with Cards, Scripts, resources and its own database, installed and updated as one unit</td></tr><tr><td><strong>Card-Package</strong></td><td>micro app</td><td>a group of related Cards with a function of their own, delivered as text and taken into a Stack</td></tr><tr><td><strong>Card</strong></td><td>screen</td><td>a form or view; as a <strong>Card Index</strong> also one form with any number of Records</td></tr><tr><td><strong>HyperView</strong></td><td>component</td><td>a Card that appears inside another Card – as often as needed, with an interface of its own</td></tr><tr><td><strong>Objects</strong></td><td>controls</td><td>Field, Button, List/table, Tree; later light vector graphics</td></tr></tbody></table></div>
+<p>A user does not need to know these terms. They see apps such as "EnergyManager" or "Puzzles" in the menu. The terms are meant for those who build
+applications.</p>
+<h3 id="data-and-design-kept-apart">Data and design kept apart</h3>
+<p>Every Card consists of two parts that are stored separately: the <strong>layout</strong> (objects, positions, Scripts) and the <strong>Record</strong> (the values of the
+Fields). Two patterns follow from this that many tools do not combine:</p>
+<ul><li><strong>Many Records, one layout (Card Index):</strong> 1,000 orders share one form. A change to the design applies to all of them at once.</li><li><strong>One Card as a component (HyperView):</strong> a "car" is built once and appears twice in the garage, each instance with its own data.</li></ul>
+<h3 id="slim-the-scripting-language">SLIM – the scripting language</h3>
+<p>SLIM stands in the tradition of HyperTalk and LiveCode and is designed for clarity. Every object can carry a Script; Scripts consist of handlers
+that react to messages:</p>
+<pre><code>on mouseUp
+  put sql "select nr, name, stock from part where stock &lt; ?" with 10 into short
+  put the number of lines of short - 1 into field "Count"
+end mouseUp</code></pre>
+<p><strong>Messages travel upwards.</strong> A click first reaches the Button, then – if it does not react – the component, the Card, the Stack and its modules.
+Shared logic therefore lives once, on the level it belongs to. With <code>send</code> any object can be reached directly, with <code>dispatch</code> you create extension
+points that nobody has to handle.</p>
+<p>The language includes control structures, error handling with <code>try</code>, functions, processes with delayed messages, transactions on databases,
+network access to approved addresses, drawing commands in the spirit of LOGO and camera moves with zoom, flight and pulse.</p>
+<h3 id="three-modes-in-one-tool">Three modes in one tool</h3>
+<ul><li><strong>User Mode:</strong> use the application. Optionally without any tool bar ("Clean User Mode"), so that only the app is visible.</li><li><strong>Programmer Mode:</strong> build the application – with property sheets, a list of Cards, resources, a Script editor that understands the language (event suggestions, errors while typing, indentation), a console and an error log. Access is tied to a right; sign-in is by passkey.</li><li><strong>Test Mode:</strong> check the application automatically (see "AI as a co-developer and Test Mode").</li></ul>
+<p>All three modes are the same application. Switching takes one key press.</p>
+<h2 id="architecture-single-user">Architecture: single user</h2>
+<p>In single-user operation a Room has exactly one signed-in user, and all data lives on the device. This is how Liminal Space works today on Windows
+and Android – fully usable offline.</p>
+<p><img src="images/en_d1_room.png" alt="Single-user architecture: a Room with services, Stacks, runtime and tools" loading="lazy"></p>
+<h3 id="structure-shells-from-the-outside-in">Structure: shells from the outside in</h3>
+<p>The Room is built in shells: <strong>Room</strong>, <strong>Stack</strong>, <strong>Card</strong>. At start-up each shell brings up its services in a fixed order derived from their
+dependencies – the Room its settings, the sign-in and the list of Stacks; the Stack its file, resources, data store, data connections, plugins,
+modules and its Script; the Card its rendering and its events. On shutdown it goes in reverse order, each step with a time limit.</p>
+<p>A start log records which service began and which finished. If a start hangs, the application knows next time where – and offers a <strong>safe mode</strong>:
+open the Stack without plugins, modules and Scripts, undo the last delivery or restore a backup. An error in an optional service never brings the
+whole down, and an error during sign-in never leads to more rights.</p>
+<h3 id="security-in-the-core-design-in-stacks">Security in the core, design in Stacks</h3>
+<p>What protects lives in the compiled Kotlin part of the Room: sign-in, rights, network approvals, loading plugins. What designs lives in Stacks:
+forms, flows, menus. A Script can restrict rights but never extend them. Network access is only possible over HTTPS and only to addresses a person
+has approved in Programmer Mode; data connections are also entered by hand and addressed only by their name – no path, no password in the Script.</p>
+<h3 id="data-in-three-places">Data in three places</h3>
+<div class="tablewrap"><table><thead><tr><th>Place</th><th>Content</th><th>Example</th></tr></thead><tbody><tr><td><strong>Stack file</strong> (SQLite)</td><td>the app itself: Cards, layouts, Scripts, resources, tests</td><td>the "Order" form with its Script</td></tr><tr><td><strong>Data store</strong> (SQLite, one per Stack)</td><td>the app's own tables, SQL from SLIM</td><td>yield series of a solar system</td></tr><tr><td><strong>Data connection</strong></td><td>tables of an external system, read-only or written with transactions</td><td>parts stock in the ERP</td></tr></tbody></table></div>
+<p>The Records of a Card – the values in its Fields – are stored by the platform automatically. Whoever knows nothing about databases needs to know
+nothing about them; whoever knows SQL gets it.</p>
+<h3 id="runtime">Runtime</h3>
+<p>The <strong>SLIM interpreter</strong> parses Scripts once and keeps them in memory. Each run of a handler is a <strong>process</strong> with a home: when the user leaves the
+Card, its processes end quietly. Long runs work with delayed messages instead of loops, and an emergency stop halts everything. <strong>Rendering</strong> is done
+by Compose Multiplatform – the same code base draws on Windows and on Android.</p>
+<h3 id="platforms">Platforms</h3>
+<p>Liminal Space is written in Kotlin with Compose Multiplatform. Windows (JVM, delivered as an MSI) and Android (APK) run today; Programmer Mode is
+available on Windows for now. macOS and iOS are prepared in the pipeline; a watch app on Wear OS and a Room in the browser via WebAssembly are
+planned.</p>
+<h2 id="architecture-multi-user">Architecture: multi-user</h2>
+<p>Many applications get by with one device and one user. In companies, however, there is almost always data that several people use with different
+rights – and data that must not live on a single laptop. For this a <strong>service platform</strong> has been designed. It is the next large building block after
+the release to testers, the AI on the desktop and the Android integration.</p>
+<p><img src="images/en_d2_plattform.png" alt="Multi-user architecture: the service platform of a domain with Rooms" loading="lazy"></p>
+<h3 id="one-domain-one-server-many-rooms">One domain, one server, many Rooms</h3>
+<p>The platform is <strong>headless</strong>: it speaks web protocols (HTTPS, WebSocket) but has no user interface of its own. Every user interface is a Room – at the
+workplace, on the tablet, on the smartphone, later in the browser. Administration is a Room as well: the <strong>Machine Room</strong>, in which administrators
+manage Rooms, users and approvals. A server carries exactly one <strong>domain</strong>, for example that of a company.</p>
+<p>The platform offers:</p>
+<ul><li><strong>Identity and rights:</strong> Rooms join by invitation and sign in with the passkey of the domain. Roles apply to the Stack, rights per group of Cards.</li><li><strong>Central store:</strong> shared data, reached through a dedicated SQL tunnel instead of an open database connection – SQLite first, PostgreSQL later. External systems are reached only by the platform itself, through server plugins.</li><li><strong>Channels and mailboxes:</strong> messages between users, groups and roles, also to Rooms that are offline at the moment.</li><li><strong>Distribution service:</strong> deliver apps and micro apps signed, and release versions.</li><li><strong>Service SLIM:</strong> the same language without a user interface and concurrent – for background tasks and for computations a mobile device hands to the server.</li><li><strong>AI service:</strong> builds an app or micro app from a guided interview and delivers it to the inbox of the Room.</li><li><strong>Collaboration:</strong> several users on one shared canvas, each with a view of their own (see "Building blocks to come").</li></ul>
+<p><strong>Offline is part of it.</strong> A tablet in the warehouse or on a building site does not always have a network. The rule is simple: offline only new
+Records are created; existing ones are changed online. This avoids silent conflicts.</p>
+<p><strong>A Room without a domain stays fully usable.</strong> It only lacks what needs shared data. It gets updates from a public catalogue or as a file.</p>
+<h2 id="communication-between-the-components">Communication between the components</h2>
+<p><img src="images/en_d3_kommunikation.png" alt="Communication: messages, software distribution, users" loading="lazy"></p>
+<p><strong>Messages.</strong> The messaging that connects objects inside a Room continues across Room borders – with the same means. A Script sends to a user, a
+group or a role through a channel; the platform delivers at once or places the message in the mailbox. A group is a distribution list (everyone
+receives the message), a role is a pool (one person handles it). The sender learns whether the message was delivered and read. A message never
+leaves the Room by itself, only when it is explicitly addressed that way.</p>
+<p><strong>Software distribution.</strong> A Stack is a software unit with an id, a version and a publisher. An update is installed completely or not at all: a
+backup first, the user's data is kept, local changes are saved, and the whole delivery can be undone once. Checking, showing differences and undoing
+already exist today in the inbox of the Room – for Card-Packages delivered by Claude Code or a developer.</p>
+<p><strong>Users.</strong> Sign-in by passkey exists locally today. In the domain, an invitation by an administrator is added; every Room is registered once, and its
+key lives in the device's keystore. There are no self-managed passwords.</p>
+<h2 id="plugins-connecting-your-own-logic">Plugins: connecting your own logic</h2>
+<p>Not everything belongs in a scripting language. A workflow engine, a calculation core, the interface to an ERP or a library for a special file format
+are better kept in Java or Kotlin. Liminal Space therefore separates cleanly: **the logic lives in the plugin, the user interface and the flow in Cards
+and SLIM.**</p>
+<p><img src="images/en_d5_plugin.png" alt="Plugins: SLIM call, module contract, adapter JAR" loading="lazy"></p>
+<p><strong>How it works:</strong></p>
+<ol><li>A plugin is a JAR with a small manifest: name, version, the <strong>contract</strong> it fulfils (e.g. <code>workflow/1</code>) and the functions and events it offers to SLIM.</li><li>The plugin implements a single interface of the bridge API: one entry point that dispatches calls by name. Only text crosses the border – no object references, no shared classes.</li><li>The Room loads every plugin into its <strong>own ClassLoader</strong>. The core sees only the bridge API, the plugin sees its own libraries. Version conflicts between plugins and the core cannot arise this way.</li><li>In the Stack the plugin appears as a <strong>module</strong>. Its functions can be called from any Script; its events come back along the normal message path – to the open Card or, if it is not open at the moment, to the Stack, which keeps them for later.</li><li>The Stack only declares which contract it needs. Which plugin fulfils it is decided by the Room. If the engine is replaced, Cards and Scripts stay unchanged.</li></ol>
+<p><strong>A built example: a workflow engine as a plugin.</strong> The process "registering a solar system with the grid operator" is described in BPMN and runs in
+KStateMachine. Liminal Space provides the user interface: a Card Index with one Record per case, the allowed actions as a List, the history as a table.
+Deadlines trigger events; for a demonstration, time can be fast-forwarded.</p>
+<p><strong>For Java and Kotlin developers this means:</strong> business logic that already exists is made available once as a plugin. On top of it any number of
+Liminal Space apps can be built – in the running system, without an IDE and without changing the core. With the service platform, server plugins
+are added that do the same on the server side.</p>
+<p><strong>Security:</strong> only a person with the Programmer right installs plugins. Signature checks for plugins are planned. On Android, plugins are not loaded
+at run time but built into the app – as the store rules require.</p>
+<h2 id="ai-as-a-co-developer-and-test-mode">AI as a co-developer and Test Mode</h2>
+<h3 id="the-ai-builds-the-person-decides">The AI builds, the person decides</h3>
+<p>Liminal Space is designed from the ground up so that an AI can work in it. Everything that makes up an application is text. A command line tool
+(<code>lsc</code>) gives the AI access without having to operate the user interface:</p>
+<ul><li><strong>read:</strong> an overview of a Stack, export of single Cards, explanations of every function of the language;</li><li><strong>check:</strong> every Script against the real interpreter, every reference to objects, resources and Cards;</li><li><strong>run:</strong> a Card without a user interface, on a copy of the data;</li><li><strong>test:</strong> all test Scripts, with a report in JUnit format.</li></ul>
+<p>The AI – today Claude Code – delivers its work as a Card-Package to the <strong>inbox</strong> of the Room. There the person sees what would change: new and
+replaced Cards, every changed Script. Accepting makes a backup first; the whole delivery can be undone once. Most of the included applications were
+created this way, among them the EnergyManager and the spare parts store with its ordering process.</p>
+<p><strong>The division of work:</strong> a person describes what an application should do – in words and as Gherkin scenarios. The AI builds Cards, Scripts and tests
+and checks them itself. The person decides on the result. The tool makes sure that nothing of it happens in secret.</p>
+<h3 id="test-mode">Test Mode</h3>
+<p>Every Card can carry a <strong>test Script</strong>, together with its scenarios in Gherkin – that is, in natural language, from the user's point of view:</p>
+<pre><code>Scenario: precedence of operators
+  When I type "2 + 3 × 4" and press "="
+  Then the display shows "14"</code></pre>
+<p>The Gherkin names neither Buttons nor Fields nor sequences. The AI derives the way there from the Card and writes it as a SLIM test. Test commands
+such as <code>click</code>, <code>type</code>, <code>choose</code> and <code>expect</code> travel along the same message path as a real user. Each test first sets up the state it needs, like the
+Given of a scenario, and changes no data.</p>
+<p>In the Room a test runs visibly: a <strong>ghost mouse</strong> types the input, the current line is highlighted, results are saved. In the pipeline the same tests
+run without a user interface – across all included applications, every night.</p>
+<h3 id="the-next-step">The next step</h3>
+<p>Next comes an <strong>AI console in the desktop Room</strong>: describe applications and tests directly from within Liminal Space and have them built. In
+production the AI becomes a service of the service platform – with a guided interview that turns an idea into an app or a micro app. Results always
+arrive through the inbox; the Room itself stays free of AI.</p>
+<h2 id="delivery-from-a-change-to-an-installation-package">Delivery: from a change to an installation package</h2>
+<p>Liminal Space is delivered the way it is meant to deliver applications: built, tested and traceable automatically.</p>
+<h3 id="stacks-from-packages">Stacks from packages</h3>
+<p>The included Stacks are not made by hand but from <strong>Card-Packages</strong> in the repository. For each Stack there is a list from which <code>lsc build</code> builds a
+fresh Stack – with fixed ids, so that later updates find the users' data again. If ids collide, the build stops instead of quietly changing something.</p>
+<h3 id="the-pipeline">The pipeline</h3>
+<div class="tablewrap"><table><thead><tr><th>Trigger</th><th>What happens</th></tr></thead><tbody><tr><td>every change (push)</td><td>build and quick test runs</td></tr><tr><td>every night and on demand</td><td>build plugins from source; build three Stacks (demo, tablet, regression) from packages and check them with their Card-Tests – around 750 tests in all; signed APK; MSI with the demo Stack; release <code>latest</code> with the latest green build</td></tr><tr><td>version tag</td><td>a version release; the APK goes to the tester group, the MSI is offered to testers through personal download links</td></tr></tbody></table></div>
+<p>The signing key for Android lives only in a protected environment and is released only for the main branch and version tags. Private data never
+enters the pipeline. A local mirror always holds the same state.</p>
+<h3 id="installation">Installation</h3>
+<ul><li><strong>Windows:</strong> an MSI package with its own Java runtime and the demo Stack. An existing Stack of the user is never overwritten; through the menu the included Stack can be started fresh or an earlier state opened.</li><li><strong>Android:</strong> an APK for tablet and smartphone, distributed through Firebase App Distribution; in the long run through the Play Store.</li></ul>
+<p>After start-up the application explains itself: a home Card shows the included apps with a preview, and documentation inside the app describes menus,
+operation, concepts and architecture. Where code does the work, you can look at it – even without Programmer Mode.</p>
+<h3 id="the-test-programme">The test programme</h3>
+<p>Before publication, selected releases go to a small circle of testers, in two groups:</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Device and mode</th><th>Content</th><th>Language</th></tr></thead><tbody><tr><td>Users</td><td>Android, User Mode</td><td>tablet Stack with applications and puzzles</td><td>German</td></tr><tr><td>Developers</td><td>Windows, Programmer Mode</td><td>demo Stack and SLIM learning packages with exercises</td><td>English</td></tr></tbody></table></div>
+<p>The test plan and the test runs live as a Card Index inside the app itself: version and device are recorded automatically, for each test case there is
+a result, a time and a comment, and at the end "good, bad, wishes". The results can be exported and flow into the next release.</p>
+<h2 id="use-cases">Use cases</h2>
+<p>Liminal Space fits wherever a <strong>self-contained scenario</strong> is to be solved quickly and precisely: a step of a business process with its data, rules
+and users. The following roles show who this is for – and what the platform offers for it today or has planned.</p>
+<div class="tablewrap"><table><thead><tr><th>As a …</th><th>I want to …</th><th>Liminal Space offers</th><th>Status</th></tr></thead><tbody><tr><td>owner of a small company</td><td>software that fits my processes exactly, affordable and quickly available</td><td>apps from a few building blocks, built with AI support, changes within hours</td><td>today</td></tr><tr><td>product owner</td><td>develop in small steps close to the user until the solution fits</td><td>development in the running system, Gherkin as a shared language, deliveries visible and reversible</td><td>today</td></tr><tr><td>consultant or business analyst</td><td>quickly build a working prototype with the core of an MVP together with the customer, without infrastructure and team</td><td>storage, database, tests and delivery are already there; data connection to the customer's data</td><td>today</td></tr><tr><td>Java or Kotlin developer</td><td>provide my business logic as an interface and build apps on it, without an IDE</td><td>plugins with a contract, own ClassLoader, functions and events in SLIM</td><td>today (Windows)</td></tr><tr><td>Liminal Space programmer</td><td>define requirements and hand implementation, tests and documentation to an AI</td><td>Claude Code through <code>lsc</code> and the inbox; AI console in the Room</td><td>today / planned</td></tr><tr><td>user on a tablet</td><td>enter data, take photos and decide even offline – and synchronise later</td><td>Android Room with local data; media store, camera, synchronisation</td><td>partly / planned</td></tr><tr><td>user with a smartwatch</td><td>see notifications on the watch and make simple decisions there</td><td>a Card mirrored on the watch, answer to the smartphone</td><td>planned</td></tr><tr><td>mobile user</td><td>describe an idea for an app in an interview with an AI and receive it as a micro app to accept, reject or refine</td><td>AI service of the service platform, delivery to the inbox</td><td>planned</td></tr></tbody></table></div>
+<h3 id="what-has-already-been-built-with-it">What has already been built with it</h3>
+<ul><li><strong>EnergyManager:</strong> plans the energy budget of a house with a dynamic electricity tariff, solar system, battery storage and electric car – the daily course as a graphic, costs and amortisation, yield data live from a public web service.</li><li><strong>Spare parts store:</strong> shows parts from an external ERP system, books withdrawals as transactions, manages orders as cases in a Card Index and hands them to the ERP.</li><li><strong>Solar system registration:</strong> an approval process in BPMN, run by a workflow engine as a plugin, with deadlines and history.</li><li><strong>Calculator, puzzles, labyrinths:</strong> show that Liminal Space can do more than input forms – graphics, interaction and logic, secured by hundreds of automated tests.</li><li><strong>Learning Cards:</strong> SLIM to try out, with a code area and exercises.</li></ul>
+<h3 id="where-liminal-space-is-not-the-first-choice">Where Liminal Space is not the first choice</h3>
+<p>Large business platforms whose rules are spread across many modules, transactions and roles belong to classic development. It always remains possible
+to take <strong>one aspect</strong> out of such a system and serve it with Liminal Space – as the user interface for a workflow, as an evaluation, as mobile data
+entry.</p>
+<h2 id="building-blocks-to-come">Building blocks to come</h2>
+<ul><li><strong>Lobby and several apps:</strong> the Room becomes a full app container. A protected lobby that comes with it shows all installed apps, opens and switches them and installs updates. Several Stacks run side by side.</li><li><strong>Styling and theming:</strong> every object can already be designed individually today. Themes in the spirit of CSS are added, passing colour, borders, font and behaviour down to Room, Stack, Card and object – plus Card layouts per device, similar to media queries.</li><li><strong>Programmer Mode, refined:</strong> multiple selection and operations on many objects, groups, reworked property sheets – and Programmer Mode on the tablet.</li><li><strong>Media store:</strong> photos, documents and shared files per app, with camera, sharing and location on Android.</li><li><strong>Multi-user messaging:</strong> the same messages that connect objects today will then connect users and groups – built directly into every application. A messenger is the first reference app.</li><li><strong>Collaboration:</strong> several users work at the same time on one shared surface, similar to a whiteboard. It is based on lightweight vector objects without a Script of their own, which a group bundles, and on connections between objects.</li><li><strong>Flow container:</strong> graphically interactive documents and reports, composed of Cards and components and exportable as an Office document. Data from different areas thus ends up in one report.</li></ul>
+<h2 id="roadmap">Roadmap</h2>
+<p><img src="images/en_d4_roadmap.png" alt="Roadmap: reached and planned stages" loading="lazy"></p>
+<p>The order follows real dependencies: only when testers receive releases is an update worthwhile that keeps their data. Only with identified users and
+Rooms does a platform for shared data make sense. The AI on the desktop comes early because it offers the greatest lever for small companies.</p>
+<h2 id="join-in">Join in</h2>
+<p>Liminal Space is looking for people who try it out and report honestly what works and what does not:</p>
+<ul><li><strong>Developers and architects</strong> who build their own applications on Windows in Programmer Mode or work through the SLIM learning packages – and perhaps connect their own Java or Kotlin logic as a plugin.</li><li><strong>Users with an Android tablet or smartphone</strong> who use the included apps in everyday life.</li><li><strong>Companies and consultants</strong> with a concrete scenario that is too small for a software project and too important for a spreadsheet – as a pilot.</li></ul>
+<p><strong>Contact:</strong> <a href="https://liminal-space.pro">https://liminal-space.pro</a> · <a href="mailto:kontakt@liminal-space.pro">kontakt@liminal-space.pro</a></p>
+<p><em>© 2026 Patrick Pracht. All rights reserved. Liminal Space and SLIM are developed by Patrick Pracht. HyperCard is a trademark of Apple Inc.</em></p></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the test plan (Programmer Mode, English) – Liminal Space</title>
+<meta name="description" content="The test plan for testers on Windows (Programmer Mode, English).">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../testing/index.html" class="cur">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../testing/index.html" class="cur">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../testing/index.html">Testing</a> › Test plan</div><h1>Test plan</h1><div class="meta">Windows · Programmer Mode · English · Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-test-plan.pdf">PDF</a></div><p>This is the test plan that comes with Liminal Space as the Card Index “Testplan” – here to read before you start. In the app you tick off each step, set a status and add your notes.</p><nav class="toc" aria-label="Contents"><a href="#a-for-the-tester">For the tester</a><a href="#a-before-you-start">Before you start</a><a href="#a-a">A – First look (User Mode)</a><a href="#a-b">B – Look behind the Card (Programmer Mode)</a><a href="#a-c">C – Build something small</a><a href="#a-d">D – Tests built in (Test Mode)</a><a href="#a-e">E – Data in Cards</a><a href="#a-f">F – Start over safely</a><a href="#a-finally">Finally</a></nav><h2 id="a-for-the-tester">For the tester</h2>
+<div class="case" id="t-read-me"><h3><small>Read me</small>Read me first</h3>
+<div class="label">About this test</div><h4 id="what-this-is-about">What this is about</h4>
+<p>Liminal Space is a platform for small applications made of <strong>Cards</strong> – in the spirit of HyperCard. An application is a set of Cards with their <strong>Scripts</strong>; it is installed into the running program and needs no new build. We are looking for people who try it and tell us honestly what they think.</p>
+<p>We want to know two things: <strong>Do you understand the idea?</strong> And <strong>can you already do something useful with it?</strong> We do not want to know whether every pixel is right – the look and feel will be reworked. Please read <em>Status and Roadmap</em> on liminal-space.pro first (5 minutes).</p>
+<h4 id="how-this-test-plan-works">How this test plan works</h4>
+<p>Every test case has three parts:</p>
+<ul><li><strong>About this test</strong> – what the test is about, what you will learn, and where you start.</li><li><strong>Steps</strong> – numbered; do one after the other and tick each step when it is done.</li><li><strong>Expected result</strong> – what you should see at the end. If you see something else, that is exactly what we want to hear about.</li></ul>
+<p>Most test cases build on the previous ones. Sections <strong>A–C</strong> are the core (about 60 minutes); <strong>D–F</strong> go deeper (about 30 minutes). You can stop after any test case and continue later – the list on the left shows which test cases are done.</p>
+<h4 id="how-you-record-your-test">How you record your test</h4>
+<ol><li>Open the Card Test run (<em>Testdurchführung</em>) from the Home Card, group <em>Testing</em>, and press <strong>+ New run</strong>. Build, platform and Stack are filled in by themselves.</li><li>Enter your <strong>tester number</strong> from the mail with your download link (e.g. <code>T-007</code>). We do not store your name with the test.</li><li>For each test case, here on the test plan: <strong>▶ Start</strong>, do the steps, <strong>■ Stop</strong>, then choose <em>OK</em>, <em>not OK</em> or <em>skipped</em>. Write a comment whenever something surprised you, was unclear or did not work. <em>Test run</em> shows the state of every test case; tap one there to open it here.</li><li>Your own <strong>notes</strong> for a test case (for example where you stopped) stay with the test case and are not sent to us.</li><li>At the end answer three questions – <em>what was good, what was bad, what do you wish for</em> – and give us <strong>an idea for an app</strong> you would like to build. Then open Send and press <strong>Export ZIP</strong>: Liminal Space saves one ZIP file. Please mail it to <strong><a href="mailto:tester@liminal-space.pro">tester@liminal-space.pro</a></strong>.</li></ol>
+<h4 id="pictures-and-your-test-environment">Pictures and your test environment</h4>
+<ul><li><strong>Pictures:</strong> when something looks wrong, choose menu ≡ › <strong>Card zum Testlauf</strong> (Add Card to test run; on the desktop also <strong>Ctrl+Shift+S</strong>). Liminal Space takes a picture of the Card you see and adds it to the test case that is running – you can add one sentence. The pictures appear below the test case; tap one to delete it.</li><li><strong>Test environment:</strong> a new run notes your operating system, screen and scaling, memory, processor and window size – never your name, your computer's name, paths or addresses. You use devices we do not know; this is how we find problems with screens, scaling or speed.</li><li>Both are <strong>optional</strong>: on <em>Send</em> you see every value before it is exported, and you can untick system information, the error log and the pictures.</li></ul>
+<h4 id="hints-and-solutions">Hints and solutions</h4>
+<p>Some test cases have a <strong>hint</strong> or a <strong>solution</strong> below the text. Try first – the solution is there to compare, not to copy.</p>
+<h4 id="the-tool-interface-is-still-german">The tool interface is still German</h4>
+<p>The Stacks and this test plan are English; the property sheets and dialogs of Programmer Mode are German until the interface is reworked. Some demo Cards (calculator, puzzles, Learn SLIM) are German as well. The words for the main objects are the same in both languages: <strong>Room, Stack, Card, Field, Button, List, Tree, HyperView, Script, Card Index, Record.</strong></p>
+<h4 id="new-to-hypercard-style-thinking">New to HyperCard-style thinking?</h4>
+<p>Read the Glossary in the in-app Documentation (or <em>Concepts</em> on liminal-space.pro) first. The most important ideas: a <strong>Card</strong> is a screen; a <strong>Script</strong> belongs to an object and contains <strong>handlers</strong> (<code>on mouseUp … end mouseUp</code>); a click sends a <strong>message</strong> that travels along the <strong>message path</strong> (object → Card → Stack) until a handler takes it; a <strong>Card Index</strong> is one Card with many <strong>Records</strong>; new features arrive as <strong>Card-Packages</strong> through the <strong>inbox</strong>.</p>
+</div>
+<h2 id="a-before-you-start">Before you start</h2>
+<div class="case" id="t-w-00"><h3><small>W-00</small>Install Liminal Space</h3>
+<div class="label">About this test</div><p>You install Liminal Space from the package we sent you. The package is not yet signed with a certificate, so Windows will warn you once. Afterwards Liminal Space is installed and opens with the demo Stack. <em>Start:\</em> the downloaded file <code>LiminalSpace-&lt;version&gt;.msi</code>.</p>
+<div class="label">Steps</div><ol><li>Optional, recommended: open PowerShell in your download folder and type <code>Get-FileHash .\LiminalSpace-&lt;version&gt;.msi</code>. Compare the value with the SHA-256 in our mail.</li><li>Double-click the MSI file.</li><li>If Windows shows <em>Windows protected your PC</em>: click <strong>More info</strong>, then <strong>Run anyway</strong>.</li><li>Follow the installer to the end.</li><li>Start <strong>Liminal Space</strong> from the Start menu.</li></ol>
+<div class="label">Expected result</div><p>The checksum matches. The installation finishes without error. Liminal Space opens and shows the <strong>Home</strong> Card of the demo Stack – tiles grouped by topic.</p>
+</div>
+<h2 id="a-a">A – First look (User Mode)</h2>
+<div class="case" id="t-w-01"><h3><small>W-01</small>Home</h3>
+<div class="label">About this test</div><p>The Home Card is the entrance to everything a Stack offers. Each tile stands for an application; a tile explains itself when you rest the mouse on it. <em>Start:\</em> Home Card.</p>
+<div class="label">Steps</div><ol><li>Look at the tiles and their groups.</li><li>Rest the mouse on a tile without clicking and wait a moment.</li><li>Click a tile.</li><li>Come back with <strong>←</strong> (top left, next to ≡).</li></ol>
+<div class="label">Expected result</div><p>A tooltip explains the application. The click opens it; ← brings you back to Home.</p>
+</div>
+<div class="case" id="t-w-02"><h3><small>W-02</small>The menu ≡</h3>
+<div class="label">About this test</div><p>The menu ≡ (top left) is the second way to get anywhere. It shows only what this Stack offers on this device. <em>Start:\</em> any Card.</p>
+<div class="label">Steps</div><ol><li>Open <strong>≡</strong>.</li><li>Look at the entries: <strong>⌂ Home</strong> comes first; below the heading <strong>Apps</strong> you find the groups of applications.</li><li>Open a group with <strong>▸</strong> and choose an application.</li><li>Open ≡ again and choose <strong>⌂ Home</strong>.</li></ol>
+<div class="label">Expected result</div><p>The groups open and close; choosing an application opens its Card; ⌂ Home always brings you back to the Home Card.</p>
+</div>
+<div class="case" id="t-w-03"><h3><small>W-03</small>Documentation</h3>
+<div class="label">About this test</div><p>The Documentation is a single Card with several pages. Technically it is a <strong>Card Index</strong>: one layout, one Record per page. Blue words are links. <em>Start:\</em> Home Card.</p>
+<div class="label">Steps</div><ol><li>Open the Documentation from the Home Card.</li><li>Page forward and back with <strong>›</strong> and <strong>‹</strong>.</li><li>Click a blue link in the text.</li><li>Go back with <strong>←</strong>.</li><li>Open <strong>Glossary</strong>.</li></ol>
+<div class="label">Expected result</div><p>Each page has its own text, the Card stays the same. The link takes you to the page it names; ← returns to where you were. The Glossary explains the words of Liminal Space.</p>
+</div>
+<div class="case" id="t-w-04"><h3><small>W-04</small>What is this object for?</h3>
+<div class="label">About this test</div><p>Every object can carry a short explanation of what it is for (its <em>about</em>). You can make these explanations visible at any time. In the calculator, every key has one (the texts are still German). <em>Start:\</em> the calculator (<em>Rechner</em>), via ≡ › Apps.</p>
+<div class="label">Steps</div><ol><li>Open the calculator.</li><li>Hold down <strong>Ctrl</strong> and <strong>Shift</strong>.</li><li>While holding the keys, move the mouse slowly over several keys and over the display.</li><li>Release the keys and move the mouse once more.</li></ol>
+<div class="label">Expected result</div><p>A yellow note explains each object you point at. After you release the keys, the note disappears with the next mouse movement.</p>
+</div>
+<div class="case" id="t-w-05"><h3><small>W-05</small>Play a puzzle</h3>
+<div class="label">About this test</div><p>Puzzles show how much interaction is possible with Cards and Scripts alone – no compiled program code, no network, no AI. <em>Start:\</em> ≡ › Apps › puzzles (Wabenweg = honeycomb path, or Logikrätsel = logic puzzle).</p>
+<div class="label">Steps</div><ol><li>Open <em>Wabenweg</em> or <em>Logikrätsel</em>.</li><li>Solve a few steps.</li><li>Press <strong>Neues Rätsel</strong> (<em>new puzzle</em>).</li></ol>
+<div class="label">Expected result</div><p>The puzzle reacts to every click; a new puzzle appears.</p>
+</div>
+<div class="case" id="t-w-06"><h3><small>W-06</small>A business application</h3>
+<div class="label">About this test</div><p>The spare parts store (<em>Ersatzteillager</em>) is a small business application: order proposals, orders, an ABC analysis. It is made only of Cards and Scripts. <em>Start:\</em> ≡ › Apps › Ersatzteillager › <strong>Bestellvorschlag</strong> (order proposal).</p>
+<div class="label">Steps</div><ol><li>Open the order proposal.</li><li>Look around: which parts are proposed, why?</li><li>Open one or two other Cards of the group (e.g. orders, ABC analysis).</li></ol>
+<div class="label">Expected result</div><p>You can follow what the application does, even if the texts are German. Nothing was compiled for it – it is Cards and Scripts.</p>
+</div>
+<h2 id="a-b">B – Look behind the Card (Programmer Mode)</h2>
+<div class="case" id="t-w-10"><h3><small>W-10</small>Switch to Programmer Mode</h3>
+<div class="label">About this test</div><p>Programmer Mode opens the workshop: next to the Card you see panels for Room, Stack, Card and the objects on it (<em>Children</em>). After a fresh installation you are the first user of your Room and have the programmer right at once – no sign-in needed. <em>Start:\</em> any Card.</p>
+<div class="label">Steps</div><ol><li>Click <strong>Programmer Mode</strong> in the tool bar.</li><li>Look at the panels: Room, Stack, Card, Children (Children is active).</li><li>Click an object on the Card and look at its <em>Properties</em>.</li><li>Switch back with <strong>User Mode</strong> and again to Programmer Mode.</li></ol>
+<div class="label">Expected result</div><p>The panels appear and show the selected object. <em>If switching is refused:\</em> someone else already set up Liminal Space on this computer with another Windows account – please tell us in your comment.</p>
+</div>
+<div class="case" id="t-w-11"><h3><small>W-11</small>The Cards of the Stack</h3>
+<div class="label">About this test</div><p>A Stack is the application; its Cards are listed in Stack › <strong>Cards</strong>. You can filter the list and jump to a Card. <em>Start:\</em> Programmer Mode.</p>
+<div class="label">Steps</div><ol><li>Open the panel <strong>Stack</strong>, tab <strong>Cards</strong>.</li><li>Type part of a Card name into <strong>Filter</strong>.</li><li>Clear the filter, open <strong>Gruppe ▾</strong> (<em>group</em>) and choose a group.</li><li>Double-click a line.</li></ol>
+<div class="label">Expected result</div><p>The list narrows down as you type; choosing a group writes <code>gruppe:&lt;name&gt;</code> into the filter. The double-click goes to that Card.</p>
+</div>
+<div class="case" id="t-w-12"><h3><small>W-12</small>The elements of a Card</h3>
+<div class="label">About this test</div><p>Every Card lists its objects in Card › <strong>Elemente</strong> (<em>elements</em>): one line each, front-most first. <em>Start:\</em> Programmer Mode, the calculator Card.</p>
+<div class="label">Steps</div><ol><li>Open the panel <strong>Card</strong>, tab <strong>Elemente</strong>.</li><li>Type <code>Button</code> into the filter – this finds names <em>and</em> types.</li><li>Type <code>art:Field</code> – this finds only the type Field.</li><li>Tick <strong>nur mit Script</strong> (<em>with Script only</em>).</li><li>Double-click a line.</li></ol>
+<div class="label">Expected result</div><p>The list follows each filter. The double-click selects the object on the Card and switches to the panel <em>Children</em>.</p>
+</div>
+<div class="case" id="t-w-13"><h3><small>W-13</small>Where does a click go?</h3>
+<div class="label">About this test</div><p>The heart of HyperCard-style programming: a click sends the message <code>mouseUp</code> to the object. If the object has no handler for it, the message travels on – to the Card, then to the Stack. That way one handler can serve many objects. <em>Start:\</em> Programmer Mode, calculator.</p>
+<div class="label">Steps</div><ol><li>Select the key C of the calculator.</li><li>Look at its Script (panel Children › <strong>Script</strong>): it is empty.</li><li>Open the Card's Script (panel Card › <strong>Script</strong>).</li><li>Find the handler <code>on mouseUp</code> and the line <code>put the name of the target into k</code>.</li><li>Find <code>case "C"</code> in it.</li></ol>
+<div class="label">Expected result</div><p>The key has no Script; the Card's handler asks which object was clicked (<code>the target</code>) and decides what to do. One handler serves all 35 keys – this is the <strong>message path</strong>.</p>
+</div>
+<div class="case" id="t-w-14"><h3><small>W-14</small>The Script Console</h3>
+<div class="label">About this test</div><p>The Script Console at the bottom runs SLIM directly – one line or a whole Script. It is the quickest way to try something. <em>Start:\</em> Programmer Mode, any Card.</p>
+<div class="label">Steps</div><ol><li>Click into the Script Console at the bottom.</li><li>Type <code>put the number of cards</code> and press <strong>Enter</strong>.</li><li>Type <code>go to card "Home"</code> and press Enter.</li><li>Open the menu <strong>Befehle ▾</strong> (<em>commands</em>), choose a group (e.g. <em>Ausgabe</em> = output) and a command (e.g. <code>println</code>); complete it and press Enter.</li><li>Type two lines – use <strong>Shift+Enter</strong> for the line break – and press Enter.</li><li>Press <strong>↑</strong> to get your last Script back.</li></ol>
+<div class="label">Expected result</div><p>The console answers with a number; the second line takes you to Home; the command from the menu runs; both lines run together; ↑ brings back the whole Script.</p>
+</div>
+<div class="case" id="t-w-15"><h3><small>W-15</small>Learn SLIM</h3>
+<div class="label">About this test</div><p>Learning Cards explain SLIM with small examples you can run and read. They are still German and the group is still called <em>Lernkarten</em> (it will be renamed <em>Learn SLIM</em>). <em>Start:\</em> ≡ › Apps › Lernkarten.</p>
+<div class="label">Steps</div><ol><li>Open SLIM: repeat.</li><li>Click a few of the example buttons and watch the output.</li><li>Read the code of an example next to it.</li><li>Open SLIM: send and do the same.</li></ol>
+<div class="label">Expected result</div><p>Each example shows its code and its result; you can follow what the code does.</p>
+</div>
+<h2 id="a-c">C – Build something small</h2>
+<div class="case" id="t-w-20"><h3><small>W-20</small>A new Card</h3>
+<div class="label">About this test</div><p>You start your own small application with an empty Card. <em>Start:\</em> Programmer Mode.</p>
+<div class="label">Steps</div><ol><li>Click <strong>+ Card</strong> in the tool bar.</li><li>Open the panel <strong>Card</strong> › <strong>Properties</strong> › <strong>Identität</strong> (<em>identity</em>).</li><li>Enter a title, e.g. <code>My first Card</code>.</li><li>Check Stack › Cards: your Card is listed.</li></ol>
+<div class="label">Expected result</div><p>A new, empty Card with your title; it appears in the list of Cards.</p>
+</div>
+<div class="case" id="t-w-21"><h3><small>W-21</small>A Field and a Button</h3>
+<div class="label">About this test</div><p>Objects are added in the panel <strong>Children</strong>; the buttons <strong>+ Button</strong> and <strong>+ Field</strong> are always at the top. <em>Start:\</em> your new Card.</p>
+<div class="label">Steps</div><ol><li>In the panel <strong>Children</strong> click <strong>+ Button</strong>.</li><li>Click <strong>+ Field</strong>.</li><li>Drag both to a place you like.</li><li>Select the Button and set <strong>Properties › Identität › Name</strong> to <code>Hello</code>.</li><li>Set the Button's label (<em>Darstellung</em> › <em>Label</em>) to <code>Say hello</code>.</li></ol>
+<div class="label">Expected result</div><p>Both objects are on the Card, can be moved, and show their name and label.</p>
+</div>
+<div class="case" id="t-w-22"><h3><small>W-22</small>Your first Script</h3>
+<div class="label">About this test</div><p>You give the Button a Script: a handler that runs when someone clicks it. <em>Start:\</em> your Card with Button and Field.</p>
+<div class="label">Steps</div><ol><li>Select the Button, open <strong>Script</strong>.</li><li>Type:</li><li>```</li><li>on mouseUp</li><li>  put "Hello " &amp; the date into field 1</li><li>end mouseUp</li><li>```</li><li>Switch to <strong>User Mode</strong>.</li><li>Click the Button.</li></ol>
+<div class="label">Expected result</div><p>The Field shows <em>Hello</em> and today's date.</p>
+</div>
+<div class="case" id="t-w-23"><h3><small>W-23</small>An error on purpose</h3>
+<div class="label">About this test</div><p>Mistakes happen. Liminal Space reports them clearly and keeps running. <em>Start:\</em> your Card.</p>
+<div class="label">Steps</div><ol><li>Change the Script of your Button to <code>put "x" into field 99</code> inside <code>on mouseUp … end mouseUp</code>.</li><li>Switch to User Mode and click the Button.</li><li>Look at the status line and the tool bar.</li><li>Click the red chip <strong>⚠ 1 Fehler</strong> (*1 error<em>) to open the log (</em>Protokoll – Fehler und Hinweise*).</li></ol>
+<div class="label">Expected result</div><p>No dialog interrupts you. The status line names the error, a red chip appears in the tool bar, and the log names the Card, the object, the handler and the line. The application keeps running. <em>Afterwards:\</em> put your Script from W-22 back. In Programmer Mode, <strong>Als gesehen markieren</strong> (<em>mark as seen</em>) turns the chip grey – it then reads <strong>Protokoll</strong> (<em>log</em>) – and <strong>Protokoll leeren</strong> (<em>clear log</em>) empties the log; in User Mode you can only read it. The log keeps the last 200 entries.</p>
+</div>
+<div class="case" id="t-w-24"><h3><small>W-24</small>A Button with a picture</h3>
+<div class="label">About this test</div><p>A Button can look like anything: any picture can be its face. Pictures are <strong>resources</strong> of the Stack or of a single Card. <em>Start:\</em> your Card, a PNG or JPEG file on your computer (SVG cannot be imported yet).</p>
+<div class="label">Steps</div><ol><li>Open <strong>Stack › Ressourcen</strong> (<em>resources</em>), click <strong>Datei wählen…</strong> (<em>choose file</em>) and import your picture.</li><li>Select your Button, open <strong>Properties › Bild</strong> (<em>picture</em>) › <strong>wählen…</strong> and choose the picture (under <em>Stack</em>).</li><li>Try <strong>Einpassen</strong> (<em>fit</em>): <em>ganz, füllen, dehnen, original</em> (whole, fill, stretch, original).</li></ol>
+<div class="label">Expected result</div><p>The Button shows your picture; the four ways of fitting change how it fills the Button.</p>
+</div>
+<div class="case" id="t-w-25"><h3><small>W-25</small>Save</h3>
+<div class="label">About this test</div><p>Your work is stored in the Stack. The demo Stack does not save by itself, and Liminal Space does not ask when you close it – so save before you close. (A Stack can also save automatically: Stack › Properties › <em>Anwendung</em> › <em>Automatisch speichern</em>; then the status line shows <em>Automatisch gespeichert</em> every few seconds.) <em>Start:\</em> your Card.</p>
+<div class="label">Steps</div><ol><li>Click <strong>Speichern</strong> (<em>save</em>) in the tool bar.</li><li>Close Liminal Space.</li><li>Start it again and go to your Card.</li></ol>
+<div class="label">Expected result</div><p>Your Card, the Button with its picture and its Script are still there.</p>
+</div>
+<div class="case" id="t-w-26"><h3><small>W-26</small>Your own database: an address book</h3>
+<div class="label">About this test</div><p>With a <strong>Card Index</strong> you build a small database without setting up a database: one Card, one layout, any number of <strong>Records</strong>. Liminal Space stores the Records for you. You build an address book. <em>Start:\</em> Programmer Mode. <em>Hint and solution</em> below.</p>
+<div class="label">Steps</div><ol><li>Create a new Card with the title <code>Address DB</code>.</li><li>Add four Fields: Name, Street, City, Phone (give each Field this name).</li><li>Add six Buttons: First, Previous, Next, Last, New, Delete.</li><li>Give each Button one line of Script inside <code>on mouseUp … end mouseUp</code>, e.g. <code>go to next record</code>, <code>new record</code>.</li><li>Switch to User Mode, press <strong>New</strong> and enter an address; repeat for three addresses.</li><li>Page with First, Previous, Next, Last.</li></ol>
+<div class="label">Expected result</div><p>Each address is a Record of the same Card. Properties show <strong>Card Index: Record n von m</strong>. Delete removes the current Record.</p>
+</div>
+<div class="case" id="t-w-27"><h3><small>W-27</small>Links in text</h3>
+<div class="label">About this test</div><p>A link in a text jumps to a Card, a Record or an object. This is how the Documentation is connected. <em>Start:\</em> any Card of yours.</p>
+<div class="label">Steps</div><ol><li>Add a Field and type <code>See my address book.</code> (the Card must be called exactly like this).</li><li>Lock the Field (Properties › <em>Verhalten</em> › <strong>Lock Text</strong>).</li><li>Switch to User Mode and click the blue words.</li><li>Go back with ←.</li></ol>
+<div class="label">Expected result</div><p>In the locked Field the link is blue and underlined; the click opens your address book; ← returns.</p>
+</div>
+<div class="case" id="t-w-28"><h3><small>W-28</small>Draw with a Button (optional, for programmers)</h3>
+<div class="label">About this test</div><p>A Button can also be a drawing surface. You build a <strong>snake</strong> that follows your clicks: a dot in the middle is the head; each click draws a line from the head to the click and moves the head there; when there are more than 10 lines, the oldest disappears – like the path in Labyrinth. <em>Start:\</em> a new Card. <em>Hint and solution</em> below.</p>
+<div class="label">Steps</div><ol><li>Add a large Button <code>Canvas</code> and a Field <code>Points</code> (it keeps the points, one per line).</li><li>Write a handler <code>on mouseUp</code> for the Button: add <code>the clickLoc</code> as a new line to the Field; if there are more than 11 lines, delete the first.</li><li>Write a handler on the Card that draws all lines between the points and a dot at the last point (<code>draw on button "Canvas" … end draw</code>).</li><li>Click into the Button several times.</li><li>Save the drawing as SVG: Properties › <strong>Zeichnung</strong> › <strong>Speichern</strong> › <strong>SVG …</strong>.</li></ol>
+<div class="label">Expected result</div><p>The snake follows your clicks and is never longer than 10 lines; the SVG file opens in a browser.</p>
+</div>
+<h2 id="a-d">D – Tests built in (Test Mode)</h2>
+<div class="case" id="t-w-30"><h3><small>W-30</small>The tests of a Card</h3>
+<div class="label">About this test</div><p>Every Card can carry its own tests. They click, type and check like a person would – and run again after every change. <em>Start:\</em> Programmer Mode, the calculator.</p>
+<div class="label">Steps</div><ol><li>Open <strong>Card › Test ✓</strong>.</li><li>Click <strong>▶ Tests dieser Card</strong> (<em>tests of this Card</em>).</li><li>Watch the steps in the test console.</li></ol>
+<div class="label">Expected result</div><p>The test clicks through the calculator by itself; the result is <strong>bestanden</strong> (<em>passed</em>).</p>
+</div>
+<div class="case" id="t-w-31"><h3><small>W-31</small>Gherkin</h3>
+<div class="label">About this test</div><p>Gherkin describes in plain sentences how a Card should behave: <em>Given … When … Then …\</em>. The tests were written from these sentences. <em>Start:\</em> the calculator.</p>
+<div class="label">Steps</div><ol><li>Open <strong>Card › Gherkin ✓</strong>.</li><li>Read one scenario.</li><li>Compare it with what the test in W-30 did.</li></ol>
+<div class="label">Expected result</div><p>You can read what the Card should do without reading code, and find it again in the test.</p>
+</div>
+<div class="case" id="t-w-32"><h3><small>W-32</small>All tests of the Stack</h3>
+<div class="label">About this test</div><p>The whole demo Stack carries about 450 tests. You run all of them at once – this is how we make sure that a change does not break anything elsewhere. Without the moving test mouse it takes about 10 minutes; with it, much longer. <em>Start:\</em> Programmer Mode.</p>
+<div class="label">Steps</div><ol><li>Open <strong>Stack › Cards</strong>.</li><li>Click <strong>▶ Alle Tests des Stacks</strong> (<em>all tests of the Stack</em>).</li><li>In the test console that opens, choose <strong>ohne Maus</strong> (<em>without mouse</em>) next to <em>Maus:\</em>.</li><li>Wait until the run has finished; do not use Liminal Space meanwhile.</li><li>Note the time it took in your comment.</li></ol>
+<div class="label">Expected result</div><p>The tests run Card by Card; at the end a summary shows how many passed (all, apart from one or two that are skipped).</p>
+</div>
+<h2 id="a-e">E – Data in Cards</h2>
+<div class="case" id="t-w-40"><h3><small>W-40</small>A Card Index from the inside</h3>
+<div class="label">About this test</div><p>This test plan is itself a Card Index: one Card <em>Testplan</em>, one Record per test case. <em>Start:\</em> Programmer Mode, the Card Testplan.</p>
+<div class="label">Steps</div><ol><li>Page through a few test cases.</li><li>Look at Card › Properties: the line <strong>Card Index: Record n von m</strong>.</li><li>Look at the Card's elements: the same Fields show a different Record each time.</li></ol>
+<div class="label">Expected result</div><p>One layout for all test cases; only the Record changes.</p>
+</div>
+<div class="case" id="t-w-41"><h3><small>W-41</small>Your own Record</h3>
+<div class="label">About this test</div><p>Your test run is a Record too – of the Card <em>Test run</em>. <em>Start:\</em> the Card Test run.</p>
+<div class="label">Steps</div><ol><li>If you have not done so yet: press <strong>+ New run</strong>.</li><li>Look at the fields that were filled in by themselves.</li></ol>
+<div class="label">Expected result</div><p>Build, platform and Stack are filled in by the Card itself.</p>
+</div>
+<h2 id="a-f">F – Start over safely</h2>
+<div class="case" id="t-w-50"><h3><small>W-50</small>Reset the Stack</h3>
+<div class="label">About this test</div><p>If you have changed a lot, you can start again with the original demo Stack. Your previous Stack is kept and can be opened again. <strong>Export your test run first (W-90)!</strong> <em>Start:\</em> any Card.</p>
+<div class="label">Steps</div><ol><li>Export your test run (Send › Export) and keep the CSV file.</li><li>Open <strong>≡ › Stack zurücksetzen …</strong> (<em>reset Stack</em>) and confirm.</li><li>Liminal Space restarts with the original demo Stack.</li><li>Open <strong>≡ › Früheren Stand öffnen …</strong> (<em>open earlier state</em>) and look for your previous Stack.</li></ol>
+<div class="label">Expected result</div><p>The original Stack is back; your previous Stack is still there and can be opened.</p>
+</div>
+<h2 id="a-finally">Finally</h2>
+<div class="case" id="t-w-90"><h3><small>W-90</small>Send your feedback</h3>
+<div class="label">About this test</div><p>Your feedback is the reason for this test. <em>Start:\</em> the Card Send.</p>
+<div class="label">Steps</div><ol><li>In <em>Test run</em>, answer the three questions and add <strong>an idea for an app</strong>.</li><li>Open <strong>Send</strong> and press <strong>Export</strong>.</li><li>Mail the CSV file to <strong><a href="mailto:tester@liminal-space.pro">tester@liminal-space.pro</a></strong>.</li></ol>
+<div class="label">Expected result</div><p>A CSV file with one line per test case and your tester number – no name.</p>
+<p>Thank you!</p>
+</div></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

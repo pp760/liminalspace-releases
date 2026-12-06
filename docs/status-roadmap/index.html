@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status and roadmap – Liminal Space Docs</title>
+<meta name="description" content="What works today, what comes next, what comes later.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › Status and roadmap</div><h1>Status and roadmap</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-status-roadmap.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#in-short">In short</a><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a><a href="#ai-builds-it-does-not-run">AI builds – it does not run</a><a href="#where-liminal-space-stands-today">Where Liminal Space stands today</a><a href="#design-and-layout">Design and layout</a><a href="#what-comes-next">What comes next</a></nav><h2 id="in-short">In short</h2>
+<p>We believe the features that make up the core of Liminal Space now work and are <strong>ready for a first round of testing</strong>. The look and feel will
+still be reworked (see <em>Design and layout</em> below) – so the first tests focus on the <strong>core functions</strong>.</p>
+<p>What we want to learn from you: <strong>Do you understand the idea? Can you already do something useful with it?</strong> We will hold your feedback and your
+ideas for apps against our roadmap to see whether the direction is right or needs to change.</p>
+<h2 id="the-idea-in-one-paragraph">The idea in one paragraph</h2>
+<p>Liminal Space is a platform for applications made of <strong>Cards</strong>, in the spirit of HyperCard. An application – an <strong>app</strong> or a small <strong>micro app</strong> – is
+a set of Cards with their Scripts. It is <strong>installed on the fly</strong> into the running Liminal Space: no new build, no new installation of the
+program. A new feature is a <strong>Card-Package</strong>; you see what would change, you accept it, and it is there – from idea to installed feature can be
+a matter of hours. (Today on the desktop through the inbox; on Android a new version of a Stack still comes with the app package until the update
+mechanism is in place.)</p>
+<h2 id="ai-builds-it-does-not-run">AI builds – it does not run</h2>
+<p>Many tools tie their AI features to a <strong>subscription</strong>: the application keeps depending on the paid AI service, even when nothing is being built
+any more. Liminal Space separates the two:</p>
+<ul><li><strong>Building and maintaining</strong> an app can be done by you – or by an AI that writes Cards, Scripts and tests and delivers them as a Card-Package. A person always decides whether it is accepted.</li><li><strong>Running</strong> an app needs <strong>no AI at all</strong>: there are no AI agents in the runtime. Your apps work predictably, offline and without a subscription. You use AI when you want to change something – not every day.</li></ul>
+<h2 id="where-liminal-space-stands-today">Where Liminal Space stands today</h2>
+<p>The <strong>single-user</strong> version works on <strong>two platforms</strong>: Windows (desktop) and Android (tablet). Everything runs locally in a <strong>Room</strong> on the
+device; no server and no cloud account are needed.</p>
+<ul><li><strong>Room, Stack, Card</strong> – a Room holds Stacks; a Stack is an application made of Cards, each with Fields, Buttons, Lists, Trees and HyperViews (a Card shown inside another Card). A <strong>Card Index</strong> is one Card with many <strong>Records</strong>: one layout, any number of data sets.</li><li><strong>SLIM</strong>, the scripting language – readable, English-like, with messages that travel from an object to its Card, the Stack and its modules. The SLIM reference on this site is generated from the tool itself.</li><li><strong>User Mode and Programmer Mode</strong> – users work with the application; programmers change it in the same window: properties, Script editor, console. Programmer Mode is protected by a passkey (Windows Hello). On the tablet, applications run in User Mode.</li><li><strong>Test Mode</strong> – every Card can carry its own tests (Card-Tests, Gherkin scenarios); they run on the desktop, on the command line and in the build pipeline.</li><li><strong>Card-Packages and the inbox</strong> – see what a package would change, accept or reject it; one acceptance can be undone.</li><li><strong>Plugins</strong> – Java/Kotlin extensions appear in SLIM as functions and events, for example a workflow engine for business processes.</li><li><strong>Self-explaining Stacks</strong> – a home Card, a menu, links in text and an in-app documentation with glossary.</li><li><strong>Build pipeline</strong> – every change is built and tested automatically; installable packages for Android and Windows come out of it.</li></ul>
+<h2 id="design-and-layout">Design and layout</h2>
+<p>Today the elements on a Card look like a <strong>conventional user interface</strong>. Only the <strong>Button</strong> already shows its full potential: any graphic as its
+face, and drawings can be exported as SVG. The coming <strong>design and layout project</strong> gives you control over the look and feel of your apps
+with a few clicks – themes for colours, borders, fonts and behaviour, layouts per device, and a reworked tool interface with several languages.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<div class="tablewrap"><table><thead><tr><th>Next</th><th></th></tr></thead><tbody><tr><td><strong>Testing with users</strong></td><td>first rounds with invited testers on Windows and Android; feedback through the test Cards inside the app</td></tr><tr><td><strong>AI console on the desktop</strong></td><td>describe a change in plain language; the result arrives as a Card-Package in the inbox</td></tr><tr><td><strong>Updates that keep your data</strong></td><td>a new version of a Stack replaces its design but keeps the users' Records and local additions – also on Android</td></tr><tr><td><strong>Android integration</strong></td><td>camera, sharing, location and a media store for each Stack</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Later</th><th></th></tr></thead><tbody><tr><td><strong>Multi-user platform</strong></td><td>Rooms join a domain; shared data, channels and mailboxes; publishers and a catalogue of Stacks</td></tr><tr><td><strong>Design and layout</strong></td><td>as described above; a lobby for many Stacks</td></tr><tr><td><strong>Programmer Mode on the tablet</strong></td><td>change applications by touch</td></tr><tr><td><strong>Web and more platforms</strong></td><td>a Room in the browser, macOS and iOS; a flow model for rich text and reports</td></tr></tbody></table></div>
+<p>The order may change with what testers tell us.</p></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
