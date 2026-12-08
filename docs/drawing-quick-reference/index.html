@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLIM drawing quick reference · Liminal Space – apps made from Cards</title>
+<meta name="description" content="Every drawing command on a few pages – lines, shapes, text and the Turtle.">
+<meta property="og:title" content="SLIM drawing quick reference · Liminal Space – apps made from Cards">
+<meta property="og:description" content="Every drawing command on a few pages – lines, shapes, text and the Turtle.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM drawing quick reference</div><h1>SLIM drawing quick reference</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-drawing-quick-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#1-the-drawing-block">1. The drawing block</a><a href="#2-form-of-a-command">2. Form of a command</a><a href="#3-the-commands">3. The commands</a><a href="#4-fine-points">4. Fine points</a><a href="#5-properties-around-the-drawing">5. Properties around the drawing</a><a href="#6-error-messages">6. Error messages</a><a href="#7-a-complete-example">7. A complete example</a></nav><p><em>Liminal Space · © 2026 Patrick Pracht. All rights reserved.</em></p>
+<p>In Liminal Space every Button can carry a drawing. Its Script adds lines, shapes, text and pictures to it, either with absolute coordinates or with a
+Turtle that walks across the Button. The gallery on this site shows what comes out of it: workflows, diagrams, puzzles and fractals – all drawn with
+the commands on these pages.</p>
+<p>This quick reference lists all drawing commands and the properties around them on a few pages. It is meant for people who want to see quickly
+what is there, and for AI assistants: together with a little SLIM, these pages are enough to draw complex structures. For the ideas behind
+drawing, see the Concepts; every command is also in the SLIM reference.</p>
+<h2 id="1-the-drawing-block">1. The drawing block</h2>
+<pre><code>draw on &lt;button&gt;
+  &lt;drawing commands and any SLIM&gt;
+end draw</code></pre>
+<ul><li><code>&lt;button&gt;</code>: <code>button "Graph"</code>, <code>button "Graph" of hyperview "Plotter"</code> or <code>me</code>. Only a Button has a drawing.</li><li>The commands are collected and appended to the drawing at the end of the block – also after an error.</li><li>Commands issued in functions called within the block land in the innermost open block, recursively as well.</li><li>Outside a block a drawing command is an error.</li></ul>
+<h2 id="2-form-of-a-command">2. Form of a command</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>Form</th><th>Example</th></tr></thead><tbody><tr><td>in the Script</td><td>command expression, expression, ...</td><td><code>lineTo x, sin(x)</code></td></tr><tr><td>in the drawing (text)</td><td>command value,value,...</td><td><code>lineTo 0.5,0.4794</code></td></tr></tbody></table></div>
+<ul><li><strong>Values</strong> are SLIM expressions; the list receives only the result, numbers shortened to at most four decimals. The fixed words of textAlign, textStyle, color and fill (<code>center</code>, <code>bold</code>, <code>red</code>, <code>none</code> …) may be written without quotes, unless a variable of that name holds a value; <code>textStyle "bold italic"</code> needs quotes (two words).</li><li><strong>Commas:</strong> a value containing commas counts as several values – <code>rect "10,20", 30, 40</code> is the same as <code>rect 10, 20, 30, 40</code>.</li><li><strong>Case</strong> does not matter when reading; stored uniformly (<code>moveTo</code>).</li><li><strong>No reserved words:</strong> commands are recognised at the beginning of a statement (also before <code>(</code>); a single <code>none</code> is the word itself.</li><li>Empty lines and comments (<code>-- ...</code>) in the list are not commands.</li></ul>
+<h2 id="3-the-commands">3. The commands</h2>
+<h3 id="style">Style</h3>
+<div class="tablewrap"><table><thead><tr><th>Command</th><th>Syntax</th><th>Meaning</th><th>Initial value</th></tr></thead><tbody><tr><td>color</td><td><code>color colour</code></td><td>Stroke and text colour: a name (red, lightGray, …, transparent) or r,g,b</td><td>black</td></tr><tr><td>fill</td><td><code>fill colour</code> / <code>fill none</code></td><td>Fill of the following rect, oval, wedge</td><td>none</td></tr><tr><td>pen</td><td><code>pen width</code></td><td>Stroke width in pixels; <code>pen 0</code> draws no outlines</td><td>1</td></tr><tr><td>dash</td><td><code>dash line, gap</code> / <code>dash none</code></td><td>Dashed (8,4) or dotted (0,6)</td><td>solid</td></tr><tr><td>textSize</td><td><code>textSize size</code></td><td>Font size of the following text</td><td>12</td></tr><tr><td>textAlign</td><td><code>left</code> / <code>center</code> / <code>right</code></td><td>x of text is its left edge, centre, right edge</td><td>left</td></tr><tr><td>textStyle</td><td><code>plain</code> / <code>bold</code> / <code>italic</code> / <code>bold italic</code></td><td>Style of the following text</td><td>plain</td></tr></tbody></table></div>
+<h3 id="absolute">Absolute</h3>
+<p>Coordinates of the Card, or world coordinates after <code>view</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Command</th><th>Syntax</th><th>Meaning</th></tr></thead><tbody><tr><td>line</td><td><code>line x1, y1, x2, y2</code></td><td>A line; the pen position ends at x2, y2</td></tr><tr><td>moveTo</td><td><code>moveTo x, y</code></td><td>Set the pen position without drawing</td></tr><tr><td>lineTo</td><td><code>lineTo x, y</code></td><td>A line from the pen position to x, y</td></tr><tr><td>polyline</td><td><code>polyline x1, y1, x2, y2, ...</code></td><td>Through all points (at least two, an even count of numbers)</td></tr><tr><td>polygon</td><td><code>polygon x1, y1, x2, y2, x3, y3, ...</code></td><td>Closed and filled (at least three points); e.g. solar modules along a sloped roof</td></tr><tr><td>tip</td><td><code>tip "18 h, price 41.2 ct"</code> / <code>tip none</code></td><td>Hover hint for the following shapes; e.g. one transparent rectangle per hour of a chart with all values of that hour</td></tr><tr><td>tag</td><td><code>tag "CNC milling centre"</code> / <code>tag none</code></td><td>Key of the following shapes: <code>the clickTag</code> in mouseUp, <code>drawingTag(button, x, y)</code> – a click on a bar selects its row; <code>drawingShapes(button [, tag [, hyperview]])</code> lists the tagged shapes as CSV – for tests such as “is the path taken drawn blue?”</td></tr><tr><td>rect</td><td><code>rect x, y, width, height</code></td><td>Rectangle: outline with color/pen, filled with fill</td></tr><tr><td>oval</td><td><code>oval x, y, width, height</code></td><td>Ellipse in that rectangle</td></tr><tr><td>wedge</td><td><code>wedge cx, cy, r, start, angle</code></td><td>Pie slice; degrees, 0 = up, clockwise</td></tr><tr><td>arc</td><td><code>arc cx, cy, r, start, angle</code></td><td>Arc of a circle (the line only)</td></tr><tr><td>text</td><td><code>text x, y, text</code></td><td>Text at x, y; the text is the rest of the line and may contain commas</td></tr><tr><td>picture</td><td><code>picture x, y, width, height, "Name"</code></td><td>An image resource of the Stack fitted into the rectangle (aspect ratio kept, centred); the name is the rest of the line; tag and tip apply; a missing image shows a grey placeholder</td></tr><tr><td>view</td><td><code>view xMin, yMin, xMax, yMax</code> / <code>view none</code></td><td>World coordinates (y upwards) for all following absolute commands; <code>none</code> returns to pixels</td></tr></tbody></table></div>
+<h3 id="turtle">Turtle</h3>
+<p>Always in pixels.</p>
+<div class="tablewrap"><table><thead><tr><th>Command</th><th>Syntax</th><th>Meaning</th></tr></thead><tbody><tr><td>forward</td><td><code>forward distance</code></td><td>Forward; draws while the pen is down</td></tr><tr><td>back</td><td><code>back distance</code></td><td>Backwards (draws as well)</td></tr><tr><td>left</td><td><code>left degrees</code></td><td>Turn anticlockwise</td></tr><tr><td>right</td><td><code>right degrees</code></td><td>Turn clockwise</td></tr><tr><td>heading</td><td><code>heading degrees</code></td><td>Set the direction: 0 = up, 90 = right, 180 = down</td></tr><tr><td>penUp / penDown</td><td>–</td><td>Lift / lower the pen</td></tr><tr><td>home</td><td>–</td><td>Back to the centre, facing up (the pen stays as it is)</td></tr></tbody></table></div>
+<p><strong>Initial state:</strong> the pen in the centre of the area, facing up, pen down, no view.</p>
+<h2 id="4-fine-points">4. Fine points</h2>
+<ul><li><strong>One shared pen position:</strong> <code>moveTo</code> also places the Turtle, and <code>forward</code> continues where <code>lineTo</code> ended.</li><li><strong>After <code>view</code></strong> the absolute commands use world coordinates, the Turtle stays in pixels. For rect and oval, x, y is then the <strong>lower left</strong> corner, because y points up; without view it is the upper left.</li><li><strong>Line strings:</strong> consecutive strokes of the same colour, width and dash become one line string when drawn – faster, and without effect on the list.</li></ul>
+<h2 id="5-properties-around-the-drawing">5. Properties around the drawing</h2>
+<div class="tablewrap"><table><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody><tr><td><code>the drawing of button "B"</code></td><td>The list as text (data of the Card)</td></tr><tr><td><code>set the drawing of button "B" to empty</code></td><td>Clear it</td></tr><tr><td><code>set the drawing of button "B" to text</code></td><td>Replace the whole list (the limit is checked)</td></tr><tr><td><code>the drawLimit of button "B"</code> / <code>set ...</code></td><td>Show only the first <em>n</em> commands, 0 = all; belongs to the layout of the Card</td></tr><tr><td><code>repeat with x = a to b step s</code></td><td>Loop with a step, also fractions; s &gt; 0, the end included</td></tr><tr><td><code>export the drawing of button "B" as png ...</code> (or svg)</td><td>To a file, the clipboard or (PNG only) a resource</td></tr><tr><td>Limit per drawing</td><td>Default 10 000 commands, set per Stack in Programmer Mode</td></tr></tbody></table></div>
+<h2 id="6-error-messages">6. Error messages</h2>
+<ul><li><strong>In the Script</strong> (a wrong command) the error names the command, e.g. <code>line needs 4 numbers, got "1,2"</code>, <code>forward: "far" is not a number</code>, <code>penUp needs no values</code>, <code>"circle" is not a drawing command</code>.</li><li><strong>In the list</strong> (edited by hand) the faulty line is skipped and reported in red in Programmer Mode (<code>line 3: unknown drawing command "circle"</code>); the rest is drawn.</li><li><strong>Above the limit:</strong> <code>the drawing of button "Picture" would get more than 10000 commands</code>.</li></ul>
+<h2 id="7-a-complete-example">7. A complete example</h2>
+<p>A tree drawn by a recursive function:</p>
+<pre><code>function tree branch
+  if branch &lt; 10 then return ""
+  forward branch
+  left 30
+  put tree(branch / 2) into x
+  right 60
+  put tree(branch / 2) into x
+  left 30
+  back branch
+  return ""
+end tree
+
+on mouseUp
+  set the drawing of button "Picture" to empty
+  draw on button "Picture"
+    color "0,120,60"
+    pen 2
+    penUp
+    back 80
+    penDown
+    put tree(60) into x
+  end draw
+end mouseUp</code></pre></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="../../faq/index.html">FAQ</a><a href="../../credits/index.html">Picture credits</a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

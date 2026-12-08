@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SLIM reference – Liminal Space Docs</title>
+<title>SLIM reference · Liminal Space – apps made from Cards</title>
 <meta name="description" content="All commands, functions and properties – generated from the tool itself.">
+<meta property="og:title" content="SLIM reference · Liminal Space – apps made from Cards">
+<meta property="og:description" content="All commands, functions and properties – generated from the tool itself.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../img/favicon.png" type="image/png">
 <link rel="stylesheet" href="../../site.css">
@@ -13,8 +15,8 @@
 <body>
 <a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
 <main id="inhalt">
-<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM reference</div><h1>SLIM reference</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-slim-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#k-commands">Commands</a><a href="#k-functions">Functions</a><a href="#k-properties">Properties</a><a href="#k-events">Events</a><a href="#k-words">Words</a><a href="#k-test-commands">Test commands</a><a href="#k-structures">Structures</a></nav><div class="ref"><p>Every entry below is the built-in help of this version – the same text the app shows when you type <code>explain &lt;word&gt;</code> in the Script Console.</p>
-<h2 id="k-commands">Commands</h2><p class="see"><a href="#w-put">put</a> · <a href="#w-set">set</a> · <a href="#w-go">go</a> · <a href="#w-send">send</a> · <a href="#w-dispatch">dispatch</a> · <a href="#w-notify">notify</a> · <a href="#w-answer">answer</a> · <a href="#w-wait">wait</a> · <a href="#w-refresh">refresh</a> · <a href="#w-show">show</a> · <a href="#w-hide">hide</a> · <a href="#w-move">move</a> · <a href="#w-pulse">pulse</a> · <a href="#w-println">println</a> · <a href="#w-beep">beep</a> · <a href="#w-export">export</a> · <a href="#w-export-as-zip">export as zip</a> · <a href="#w-focus">focus</a> · <a href="#w-sql">sql</a> · <a href="#w-new-card">new card</a> · <a href="#w-expand-node">expand node</a> · <a href="#w-explain">explain</a> · <a href="#w-ask">ask</a></p>
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM reference</div><h1>SLIM reference</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-slim-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#k-commands">Commands</a><a href="#k-functions">Functions</a><a href="#k-properties">Properties</a><a href="#k-events">Events</a><a href="#k-words">Words</a><a href="#k-test-commands">Test commands</a><a href="#k-structures">Structures</a><a href="#k-drawing-commands">Drawing commands</a></nav><div class="ref"><p>Every entry below is the built-in help of this version – the same text the app shows when you type <code>explain &lt;word&gt;</code> in the Script Console.</p>
+<h2 id="k-commands">Commands</h2><p class="see"><a href="#w-put">put</a> · <a href="#w-set">set</a> · <a href="#w-go">go</a> · <a href="#w-send">send</a> · <a href="#w-dispatch">dispatch</a> · <a href="#w-notify">notify</a> · <a href="#w-answer">answer</a> · <a href="#w-wait">wait</a> · <a href="#w-refresh">refresh</a> · <a href="#w-show">show</a> · <a href="#w-hide">hide</a> · <a href="#w-move">move</a> · <a href="#w-pulse">pulse</a> · <a href="#w-println">println</a> · <a href="#w-beep">beep</a> · <a href="#w-export">export</a> · <a href="#w-export-as-zip">export as zip</a> · <a href="#w-focus">focus</a> · <a href="#w-sql">sql</a> · <a href="#w-new-card">new card</a> · <a href="#w-expand-node">expand node</a> · <a href="#w-explain">explain</a> · <a href="#w-scroll">scroll</a> · <a href="#w-zoom">zoom</a> · <a href="#w-fly">fly</a> · <a href="#w-lock-screen">lock screen</a> · <a href="#w-import-picture">import picture</a> · <a href="#w-print">print</a> · <a href="#w-ask">ask</a></p>
 <h3 id="w-put">put<small>command</small></h3>
 <pre class="syntax"><code>put &lt;value&gt; into &lt;target&gt;
 put &lt;value&gt; after &lt;target&gt;
@@ -157,6 +159,58 @@ explain &lt;word&gt;</code></pre>
 <p>Explains a command, function, property or event of SLIM - and the functions of the Stack's plugins. Without a word: the list of topics.</p>
 <div class="label">Example</div><pre><code>explain notify</code></pre>
 <p class="see">See also: <a href="#w-println">println</a></p>
+<h3 id="w-scroll">scroll<small>command</small></h3>
+<pre class="syntax"><code>scroll &lt;camera&gt; to "x,y" [in &lt;n&gt; milliseconds [without waiting]]
+scroll &lt;camera&gt; by "dx,dy" [in &lt;n&gt; milliseconds [without waiting]]
+the scroll of &lt;camera&gt; | field &lt;name&gt;
+set the scroll of &lt;camera&gt; | field &lt;name&gt; to "x,y"</code></pre>
+<p>Moves the section a camera shows: this card (the window) or hyperview &lt;name&gt;. to jumps to a point of the sheet (the top left corner of the section), by moves by a distance; with in … milliseconds it is a camera move, and the script waits unless without waiting. A Field scrolls its text (pixels from the top).</p>
+<div class="label">Example</div><pre><code>scroll hyperview "Film" by "150,0" in 1200 milliseconds</code></pre>
+<ul class="notes"><li>Scrolling never changes objects - only the view. A new move replaces a running one; leaving the Card stops it.</li><li>Without a size of its own (the width/height of this card) a Card has nothing to scroll.</li></ul>
+<p class="see">See also: <a href="#w-zoom">zoom</a>, <a href="#w-fly">fly</a>, <a href="#w-scrollable">scrollable</a>, <a href="#w-wrap">wrap</a>, <a href="#w-width">width</a></p>
+<h3 id="w-zoom">zoom<small>command</small></h3>
+<pre class="syntax"><code>zoom &lt;camera&gt; to &lt;n&gt;|"fit" [in &lt;n&gt; milliseconds [without waiting]]
+zoom &lt;camera&gt; to &lt;n&gt; at &lt;point&gt;|&lt;object&gt; [in …]
+zoom &lt;camera&gt; to &lt;n&gt; centered on &lt;point&gt;|&lt;object&gt; [in …]
+the zoom of &lt;camera&gt;
+set the zoom of &lt;camera&gt; to &lt;n&gt;|"fit"</code></pre>
+<p>Zooms a camera (this card or hyperview &lt;name&gt;), from 0.25 to 8, or fit (the whole sheet). Without at it zooms around the centre of the view; with at the point stays where it is on the screen; with centered on the target moves into the centre.</p>
+<div class="label">Example</div><pre><code>zoom this card to 2 at button "Map" in 800 milliseconds</code></pre>
+<ul class="notes"><li>Reading the zoom gives the effective value (a number, also after fit).</li></ul>
+<p class="see">See also: <a href="#w-scroll">scroll</a>, <a href="#w-fly">fly</a>, <a href="#w-pulse">pulse</a>, zoomable</p>
+<h3 id="w-fly">fly<small>command</small></h3>
+<pre class="syntax"><code>fly &lt;camera&gt; to &lt;object&gt;|&lt;point&gt; [zoom &lt;n&gt;|"fit"] [in &lt;n&gt; milliseconds [without waiting]]</code></pre>
+<p>A camera flight: out only as far as needed, across, and in at the target - for guided tours across a large sheet.</p>
+<div class="label">Example</div><pre><code>fly this card to hyperview "I23" zoom "fit" in 2500 milliseconds</code></pre>
+<ul class="notes"><li>The user ends a flight by scrolling or zooming that view; leaving the Card stops it.</li></ul>
+<p class="see">See also: <a href="#w-scroll">scroll</a>, <a href="#w-zoom">zoom</a>, <a href="#w-pulse">pulse</a></p>
+<h3 id="w-lock-screen">lock screen<small>command</small></h3>
+<pre class="syntax"><code>lock screen
+  …
+unlock screen</code></pre>
+<p>Shows many changes at once: between lock screen and unlock screen the screen is not redrawn - against flicker when a script refills a List or many fields.</p>
+<div class="label">Example</div><pre><code>lock screen
+put empty into field "A"
+put empty into field "B"
+unlock screen</code></pre>
+<p class="see">See also: <a href="#w-refresh">refresh</a></p>
+<h3 id="w-import-picture">import picture<small>command</small></h3>
+<pre class="syntax"><code>import picture as &lt;name&gt; [max &lt;pixels&gt;]</code></pre>
+<p>Lets the user choose a picture file (User Mode): it is turned upright, reduced (default at most 1200 pixels) and stored as an image resource of the Stack with that name. the result is the name, or cancel.</p>
+<div class="label">Example</div><pre><code>import picture as "Photo I10" max 600</code></pre>
+<ul class="notes"><li>Not on the tablet and not in a test (no user interface). New building blocks write no Stack resources at run time - prefer pictures that come with the package.</li></ul>
+<p class="see">See also: <a href="#w-picture">picture</a>, <a href="#w-picturesize">pictureSize</a>, <a href="#w-resourcenames">resourceNames</a></p>
+<h3 id="w-print">print<small>command</small></h3>
+<pre class="syntax"><code>open printing [to file &lt;name&gt;]
+print this card
+print hyperview &lt;name&gt;
+close printing</code></pre>
+<p>Prints into one PDF: open printing starts the job, every print adds a page (the Card, or the Card a HyperView shows with that instance's data), close printing opens the save dialog and writes the PDF; the result = file name or cancel.</p>
+<div class="label">Example</div><pre><code>open printing to file "Report.pdf"
+print this card
+close printing</code></pre>
+<ul class="notes"><li>The page is A4, portrait or landscape after the shape of the Card. Not on the tablet.</li></ul>
+<p class="see">See also: <a href="#w-export">export</a></p>
 <h3 id="w-ask">ask<small>command</small></h3>
 <pre class="syntax"><code>(not built yet)</code></pre>
 <p>A dialog with an input line is planned, not built yet.</p>
@@ -181,10 +235,11 @@ explain &lt;word&gt;</code></pre>
 <div class="label">Example</div><pre><code>put substring("Liminal", 1, 3) into s</code></pre>
 <h3 id="w-item">item<small>function</small></h3>
 <pre class="syntax"><code>item(&lt;text&gt;, &lt;delimiter&gt;, &lt;n&gt;)
-item &lt;n&gt; of &lt;text&gt;</code></pre>
+item &lt;n&gt; of &lt;text&gt;
+item &lt;n&gt; to &lt;m&gt; of &lt;text&gt;</code></pre>
 <p>The n-th item (from 1). The function trims and takes any delimiter; the chunk item n of always splits at commas.</p>
 <div class="label">Example</div><pre><code>put item("a; b; c", ";", 2) into x</code></pre>
-<p class="see">See also: <a href="#w-csvitem">csvItem</a></p>
+<p class="see">See also: <a href="#w-csvitem">csvItem</a>, <a href="#w-chunks">chunks</a></p>
 <h3 id="w-csvitem">csvItem<small>function</small></h3>
 <pre class="syntax"><code>csvItem(&lt;line&gt;, &lt;n&gt; [, &lt;delimiter&gt;])</code></pre>
 <p>The n-th field of a CSV line, respecting quotes ("10,5" stays one field).</p>
@@ -403,11 +458,12 @@ errorLog(&lt;since&gt;)</code></pre>
 <p>The names of the resources, one per line: all, or only image, csv or text; of the Stack (default) or of the active Card.</p>
 <div class="label">Example</div><pre><code>put resourceNames("image") into pictures</code></pre>
 <ul class="notes"><li>In a test run the card's test resources come first.</li></ul>
-<h2 id="k-properties">Properties</h2><p class="see"><a href="#w-the-value">the value</a> · <a href="#w-visible">visible</a> · <a href="#w-columns">columns</a> · <a href="#w-script">script</a> · <a href="#w-showntext">shownText</a> · <a href="#w-textfont">textFont</a> · <a href="#w-homecard">homeCard</a> · <a href="#w-about">about</a> · <a href="#w-preview">preview</a> · <a href="#w-alignment">alignment</a> · <a href="#w-fillswindow">fillsWindow</a> · <a href="#w-anchors">anchors</a> · <a href="#w-version">version</a> · <a href="#w-systeminfo">systemInfo</a> · <a href="#w-windowsize">windowSize</a> · <a href="#w-textsize">textSize</a></p>
+<h2 id="k-properties">Properties</h2><p class="see"><a href="#w-the-value">the value</a> · <a href="#w-visible">visible</a> · <a href="#w-columns">columns</a> · <a href="#w-script">script</a> · <a href="#w-showntext">shownText</a> · <a href="#w-textfont">textFont</a> · <a href="#w-homecard">homeCard</a> · <a href="#w-about">about</a> · <a href="#w-preview">preview</a> · <a href="#w-alignment">alignment</a> · <a href="#w-fillswindow">fillsWindow</a> · <a href="#w-anchors">anchors</a> · <a href="#w-version">version</a> · <a href="#w-systeminfo">systemInfo</a> · <a href="#w-windowsize">windowSize</a> · <a href="#w-textsize">textSize</a> · <a href="#w-textalign">textAlign</a> · <a href="#w-textstyle">textStyle</a> · <a href="#w-textcolor">textColor</a> · <a href="#w-picture">picture</a> · <a href="#w-drawing">drawing</a> · <a href="#w-drawlimit">drawLimit</a> · <a href="#w-scrollable">scrollable</a> · <a href="#w-scrollbars">scrollbars</a> · <a href="#w-draggable">draggable</a> · <a href="#w-wrap">wrap</a> · <a href="#w-locator">locator</a> · <a href="#w-width">width</a> · <a href="#w-pinned">pinned</a> · <a href="#w-backgroundcolor">backgroundColor</a> · <a href="#w-shape">shape</a> · <a href="#w-picturefit">pictureFit</a> · <a href="#w-picturescroll">pictureScroll</a> · <a href="#w-labelposition">labelPosition</a></p>
 <h3 id="w-the-value">the value<small>property</small></h3>
 <pre class="syntax"><code>the value of &lt;object&gt;</code></pre>
 <p>The content of a field, the selection of a List (its value column), the path of the selected node of a Tree.</p>
 <div class="label">Example</div><pre><code>put the value of tree "Plant" into p</code></pre>
+<ul class="notes"><li>For a field, field "x" alone in an expression is the same as the value of field "x" (as in HyperTalk): put field "Net" * 1.19 into field "Gross".</li></ul>
 <p class="see">See also: <a href="#w-put">put</a>, <a href="#w-selectionchanged">selectionChanged</a></p>
 <h3 id="w-visible">visible<small>property</small></h3>
 <pre class="syntax"><code>the visible of &lt;object&gt;
@@ -517,9 +573,134 @@ set the windowSize to "&lt;width&gt;,&lt;height&gt;"   (only in a test)</code></
 <ul class="notes"><li>Outside a test it can't be set - it is the size of the window.</li></ul>
 <p class="see">See also: <a href="#w-fillswindow">fillsWindow</a>, <a href="#w-resizecard">resizeCard</a></p>
 <h3 id="w-textsize">textSize<small>property</small></h3>
-<pre class="syntax"><code>set the textSize of &lt;object&gt; to &lt;points&gt;</code></pre>
-<p>Font size of a button, field, List or Tree in points. Default: 13; a List 14 as dropdown, 12 as table.</p>
+<pre class="syntax"><code>set the textSize of &lt;object&gt; to &lt;points&gt;
+textSize &lt;points&gt;   (in a drawing)</code></pre>
+<p>Font size of a button, field, List or Tree in points. Default: 13; a List 14 as dropdown, 12 as table. In a drawing: the size of the following text (default 12).</p>
 <div class="label">Example</div><pre><code>set the textSize of field "Title" to 18</code></pre>
+<p class="see">See also: <a href="#w-textstyle">textStyle</a>, <a href="#w-textalign">textAlign</a>, <a href="#w-text">text</a></p>
+<h3 id="w-textalign">textAlign<small>property</small></h3>
+<pre class="syntax"><code>textAlign left|center|right   (in a drawing)
+set the textAlign of field &lt;name&gt; to left|center|right</code></pre>
+<p>In a drawing: whether x of the following text is its left edge, centre or right edge (initial value left). For a Field: the alignment of its text.</p>
+<div class="label">Example</div><pre><code>draw on me
+  textAlign center
+  text 100, 10, Total
+end draw</code></pre>
+<ul class="notes"><li>The words stand without quotes in a drawing (textAlign center); a Button centres its label by itself.</li></ul>
+<p class="see">See also: <a href="#w-text">text</a>, <a href="#w-textstyle">textStyle</a>, <a href="#w-textsize">textSize</a></p>
+<h3 id="w-textstyle">textStyle<small>property</small></h3>
+<pre class="syntax"><code>textStyle plain|bold|italic|"bold italic"   (in a drawing)
+set the textStyle of &lt;button or field&gt; to plain|bold|italic|bold italic</code></pre>
+<p>Style of the following text in a drawing, or of the text of a Button or Field.</p>
+<div class="label">Example</div><pre><code>draw on me
+  textStyle bold
+  text 10, 10, Heading
+end draw</code></pre>
+<ul class="notes"><li>Two words need quotes: textStyle "bold italic".</li></ul>
+<p class="see">See also: <a href="#w-textsize">textSize</a>, <a href="#w-textalign">textAlign</a>, <a href="#w-textcolor">textColor</a></p>
+<h3 id="w-textcolor">textColor<small>property</small></h3>
+<pre class="syntax"><code>set the textColor of &lt;button or field&gt; to &lt;colour&gt;</code></pre>
+<p>Colour of the text of a Button or Field: a name or "r,g,b[,a]". In a drawing the text takes the colour of color.</p>
+<div class="label">Example</div><pre><code>set the textColor of field "Total" to "red"</code></pre>
+<p class="see">See also: <a href="#w-backgroundcolor">backgroundColor</a>, <a href="#w-textstyle">textStyle</a>, <a href="#w-color">color</a></p>
+<h3 id="w-picture">picture<small>property</small></h3>
+<pre class="syntax"><code>picture &lt;x&gt;, &lt;y&gt;, &lt;width&gt;, &lt;height&gt;, &lt;name&gt;   (in a drawing)
+set the picture of button &lt;name&gt; to &lt;picture name&gt;
+set the picture of this card to &lt;picture name&gt;</code></pre>
+<p>In a drawing: an image resource of the Stack fitted into the rectangle (aspect ratio kept, centred); tag and tip apply; a missing image shows a grey placeholder. As a property: the picture a Button shows (empty = none), or the background of the Card.</p>
+<div class="label">Example</div><pre><code>set the picture of button "Photo" to "Map"</code></pre>
+<ul class="notes"><li>In a drawing the name is the rest of the line; a data:image address also works (see data:image).</li><li>How the picture fills the Button: pictureFit; where the label stands: labelPosition.</li></ul>
+<p class="see">See also: <a href="#w-picturefit">pictureFit</a>, <a href="#w-picturescroll">pictureScroll</a>, <a href="#w-labelposition">labelPosition</a>, <a href="#w-picturesize">pictureSize</a>, <a href="#w-data-image">data:image</a>, <a href="#w-import-picture">import picture</a></p>
+<h3 id="w-drawing">drawing<small>property</small></h3>
+<pre class="syntax"><code>the drawing of button &lt;name&gt;
+set the drawing of button &lt;name&gt; to empty
+set the drawing of button &lt;name&gt; to &lt;text&gt;</code></pre>
+<p>The drawing of a Button as text: one command per line with fixed values (no variables, no loops) - the data of the Card. Setting it replaces the whole list (the limit is checked), empty clears it.</p>
+<div class="label">Example</div><pre><code>set the drawing of button "Picture" to empty</code></pre>
+<ul class="notes"><li>A faulty line set by hand is skipped and shown in red in Programmer Mode; the rest is drawn.</li><li>At most 10 000 commands per drawing by default (set per Stack in Programmer Mode).</li></ul>
+<p class="see">See also: <a href="#w-draw">draw</a>, <a href="#w-drawlimit">drawLimit</a>, <a href="#w-export">export</a></p>
+<h3 id="w-drawlimit">drawLimit<small>property</small></h3>
+<pre class="syntax"><code>the drawLimit of button &lt;name&gt;
+set the drawLimit of button &lt;name&gt; to &lt;n&gt;</code></pre>
+<p>Shows only the first n commands of the drawing, 0 = all - to replay a drawing step by step or to undo. Belongs to the layout of the Card (in a HyperView: the template).</p>
+<div class="label">Example</div><pre><code>repeat with i = 1 to 50
+  set the drawLimit of button "Picture" to i
+  wait 20 milliseconds
+end repeat
+set the drawLimit of button "Picture" to 0</code></pre>
+<p class="see">See also: <a href="#w-drawing">drawing</a>, <a href="#w-draw">draw</a></p>
+<h3 id="w-scrollable">scrollable<small>property</small></h3>
+<pre class="syntax"><code>set the scrollable of &lt;card | hyperview | field&gt; to true|false
+set the zoomable of &lt;card | hyperview&gt; to true|false</code></pre>
+<p>Whether the user may scroll (mouse wheel, scrollbars) or zoom this view. Default false. Scripts can always scroll and zoom.</p>
+<div class="label">Example</div><pre><code>set the scrollable of this card to true</code></pre>
+<p class="see">See also: <a href="#w-scrollbars">scrollbars</a>, <a href="#w-scroll">scroll</a>, <a href="#w-zoom">zoom</a></p>
+<h3 id="w-scrollbars">scrollbars<small>property</small></h3>
+<pre class="syntax"><code>set the scrollbars of &lt;card | hyperview | field&gt; to auto|none</code></pre>
+<p>auto (default): scrollbars appear when there is something to scroll; none: never.</p>
+<div class="label">Example</div><pre><code>set the scrollbars of hyperview "Map" to "none"</code></pre>
+<p class="see">See also: <a href="#w-scrollable">scrollable</a></p>
+<h3 id="w-draggable">draggable<small>property</small></h3>
+<pre class="syntax"><code>set the draggable of hyperview &lt;name&gt; to true|false</code></pre>
+<p>May the user move the HyperView: it becomes a small window with a title bar (≡ and its title, 18 points above the content) and rounded corners. Dragging works in User Mode too; the new place is saved. For toolbars and palettes.</p>
+<div class="label">Example</div><pre><code>set the draggable of hyperview "Tools" to true</code></pre>
+<ul class="notes"><li>On a tablet, nothing that must be tapped exactly should lie under a draggable HyperView.</li></ul>
+<p class="see">See also: <a href="#w-pinned">pinned</a></p>
+<h3 id="w-wrap">wrap<small>property</small></h3>
+<pre class="syntax"><code>set the wrap of hyperview &lt;name&gt; to horizontal|none</code></pre>
+<p>horizontal: behind the right edge of the sheet its beginning follows again - an endless film strip; an object on the seam leaves on the left while it enters on the right.</p>
+<div class="label">Example</div><pre><code>set the wrap of hyperview "Film" to "horizontal"</code></pre>
+<ul class="notes"><li>The sheet must be at least as wide as the view plus its widest object. Vertical wrap is not built.</li></ul>
+<p class="see">See also: <a href="#w-scroll">scroll</a></p>
+<h3 id="w-locator">locator<small>property</small></h3>
+<pre class="syntax"><code>set the locator of hyperview &lt;name&gt; to &lt;hyperview name&gt; | "this card" | none</code></pre>
+<p>Makes the HyperView an overview: it shows the section another view (a HyperView, or the window with this card) currently shows as a red rectangle. A click there moves that view, dragging leads it.</p>
+<div class="label">Example</div><pre><code>set the locator of hyperview "Overview" to "this card"</code></pre>
+<ul class="notes"><li>Usually the overview has zoom fit and is pinned to a corner of the window.</li></ul>
+<p class="see">See also: <a href="#w-zoom">zoom</a>, <a href="#w-pinned">pinned</a></p>
+<h3 id="w-width">width<small>property</small></h3>
+<pre class="syntax"><code>the width | height of &lt;object&gt;
+set the width | height of &lt;object&gt; to &lt;n&gt;
+set the width | height of this card to &lt;n&gt;   (0 = no size of its own)</code></pre>
+<p>Size of an object in points; of this card the size of the sheet - a Card larger than the window is scrolled and zoomed through cameras. 0 = no size of its own (the extent of its objects).</p>
+<div class="label">Example</div><pre><code>set the width of this card to 3750</code></pre>
+<ul class="notes"><li>On a card that fills the window, the width of this card is the shown size, designWidth the stored one (see fillsWindow).</li></ul>
+<p class="see">See also: <a href="#w-fillswindow">fillsWindow</a>, <a href="#w-scroll">scroll</a>, <a href="#w-zoom">zoom</a></p>
+<h3 id="w-pinned">pinned<small>property</small></h3>
+<pre class="syntax"><code>set the pinned of &lt;object&gt; to true|false
+set the pinnedTo of &lt;object&gt; to "top left"|"top right"|"bottom left"|"bottom right"|none</code></pre>
+<p>A pinned object lies on the window instead of the sheet: it neither scrolls nor zooms - toolbars, overviews. pinnedTo names the corner; the position of the object becomes its distance to that corner (pinned alone: top left).</p>
+<div class="label">Example</div><pre><code>set the pinnedTo of button "Tools" to "bottom right"</code></pre>
+<ul class="notes"><li>An overview of the window (locator this card) leaves pinned objects out.</li></ul>
+<p class="see">See also: <a href="#w-locator">locator</a>, <a href="#w-draggable">draggable</a></p>
+<h3 id="w-backgroundcolor">backgroundColor<small>property</small></h3>
+<pre class="syntax"><code>set the backgroundColor of &lt;object&gt; to &lt;colour&gt;
+set the borderColor of &lt;object&gt; to &lt;colour&gt;</code></pre>
+<p>Background and border colour of a Button, Field, List or HyperView: a name (red, lightGray, transparent …) or "r,g,b[,a]".</p>
+<div class="label">Example</div><pre><code>set the backgroundColor of button "Status" to "0,160,80"</code></pre>
+<p class="see">See also: <a href="#w-textcolor">textColor</a>, <a href="#w-shape">shape</a>, <a href="#w-color">color</a></p>
+<h3 id="w-shape">shape<small>property</small></h3>
+<pre class="syntax"><code>set the shape of button &lt;name&gt; to rectangle|oval</code></pre>
+<p>Outline of a Button: rectangle (default, with cornerRadius) or oval.</p>
+<div class="label">Example</div><pre><code>set the shape of button "Dot" to "oval"</code></pre>
+<p class="see">See also: <a href="#w-backgroundcolor">backgroundColor</a>, <a href="#w-oval">oval</a></p>
+<h3 id="w-picturefit">pictureFit<small>property</small></h3>
+<pre class="syntax"><code>set the pictureFit of button &lt;name&gt; to fit|fill|stretch|none</code></pre>
+<p>How the picture fills its Button: fit (whole, aspect kept), fill (covers, may cut), stretch (distorted to the Button), none (original size, section with pictureScroll).</p>
+<div class="label">Example</div><pre><code>set the pictureFit of button "Photo" to "fill"</code></pre>
+<p class="see">See also: <a href="#w-picture">picture</a>, <a href="#w-picturescroll">pictureScroll</a>, <a href="#w-labelposition">labelPosition</a></p>
+<h3 id="w-picturescroll">pictureScroll<small>property</small></h3>
+<pre class="syntax"><code>set the pictureScroll of button &lt;name&gt; to "x,y"
+set the pictureZoom of button &lt;name&gt; to &lt;factor&gt;</code></pre>
+<p>With pictureFit none: the top left corner of the section of the picture (pixels) and its scale - an icon from an icon sheet, frames of an animation.</p>
+<div class="label">Example</div><pre><code>set the pictureScroll of button "Symbol" to "64,32"</code></pre>
+<p class="see">See also: <a href="#w-picturefit">pictureFit</a>, <a href="#w-picture">picture</a></p>
+<h3 id="w-labelposition">labelPosition<small>property</small></h3>
+<pre class="syntax"><code>set the labelPosition of button &lt;name&gt; to none | "&lt;vertical&gt; &lt;horizontal&gt;"</code></pre>
+<p>Where the label of a Button with a picture stands: none (no label), or vertical top/center/bottom and horizontal left/center/right.</p>
+<div class="label">Example</div><pre><code>set the labelPosition of button "Photo" to "bottom center"</code></pre>
+<ul class="notes"><li>Two words in quotes ("top center"), as stored.</li></ul>
+<p class="see">See also: <a href="#w-picture">picture</a>, <a href="#w-picturefit">pictureFit</a></p>
 <h2 id="k-events">Events</h2><p class="see"><a href="#w-mouseup">mouseUp</a> · <a href="#w-mousedown">mouseDown</a> · <a href="#w-mouseenter">mouseEnter</a> · <a href="#w-mousewithin">mouseWithin</a> · <a href="#w-mouseleave">mouseLeave</a> · <a href="#w-openfield">openField</a> · <a href="#w-closefield">closeField</a> · <a href="#w-exitfield">exitField</a> · <a href="#w-focusgained">focusGained</a> · <a href="#w-focuslost">focusLost</a> · <a href="#w-menupick">menuPick</a> · <a href="#w-linkclicked">linkClicked</a> · <a href="#w-selectionchanged">selectionChanged</a> · <a href="#w-nodeexpanded">nodeExpanded</a> · <a href="#w-nodecollapsed">nodeCollapsed</a> · <a href="#w-mousedoubleup">mouseDoubleUp</a> · <a href="#w-opencard">openCard</a> · <a href="#w-closecard">closeCard</a> · <a href="#w-newcard">newCard</a> · <a href="#w-deletecard">deleteCard</a> · <a href="#w-opennotification">openNotification</a> · <a href="#w-backkey">backKey</a> · <a href="#w-resizecard">resizeCard</a> · <a href="#w-cardpicturetaken">cardPictureTaken</a> · <a href="#w-cardpicturecancel">cardPictureCancel</a> · <a href="#w-cardpicturenote">cardPictureNote</a> · <a href="#w-openrecord">openRecord</a> · <a href="#w-closerecord">closeRecord</a> · <a href="#w-newrecord">newRecord</a> · <a href="#w-deleterecord">deleteRecord</a> · <a href="#w-openhyperview">openHyperView</a> · <a href="#w-closehyperview">closeHyperView</a> · <a href="#w-openstack">openStack</a> · <a href="#w-closestack">closeStack</a> · <a href="#w-appmenupick">appMenuPick</a></p>
 <h3 id="w-mouseup">mouseUp<small>event</small></h3>
 <pre class="syntax"><code>on mouseUp
@@ -917,7 +1098,7 @@ choose &lt;path or shown text&gt; in tree &lt;name&gt;</code></pre>
 <div class="label">Example</div><pre><code>expect the value of field "Sum" = 42 else "wrong sum"</code></pre>
 <ul class="notes"><li>Never expect a fixed duration (a test also runs slowly with the ghost mouse) - check the form instead.</li></ul>
 <p class="see">See also: <a href="#w-click">click</a>, <a href="#w-type">type</a></p>
-<h2 id="k-structures">Structures</h2><p class="see"><a href="#w-on">on</a> · <a href="#w-function">function</a> · <a href="#w-command">command</a> · <a href="#w-if">if</a> · <a href="#w-switch">switch</a> · <a href="#w-repeat">repeat</a> · <a href="#w-exit">exit</a> · <a href="#w-next">next</a> · <a href="#w-return">return</a> · <a href="#w-pass">pass</a> · <a href="#w-local">local</a> · <a href="#w-try">try</a> · <a href="#w-console">console</a> · <a href="#w-link">link</a> · <a href="#w-record">record</a> · <a href="#w-formatting">formatting</a></p>
+<h2 id="k-structures">Structures</h2><p class="see"><a href="#w-on">on</a> · <a href="#w-function">function</a> · <a href="#w-command">command</a> · <a href="#w-if">if</a> · <a href="#w-switch">switch</a> · <a href="#w-repeat">repeat</a> · <a href="#w-exit">exit</a> · <a href="#w-next">next</a> · <a href="#w-return">return</a> · <a href="#w-pass">pass</a> · <a href="#w-local">local</a> · <a href="#w-try">try</a> · <a href="#w-console">console</a> · <a href="#w-link">link</a> · <a href="#w-record">record</a> · <a href="#w-formatting">formatting</a> · <a href="#w-draw">draw</a> · <a href="#w-chunks">chunks</a></p>
 <h3 id="w-on">on<small>structure</small></h3>
 <pre class="syntax"><code>on &lt;event&gt; [param, …]
   …
@@ -1085,9 +1266,248 @@ the name|id|about of record &lt;name&gt; of card &lt;name&gt;
 <div class="label">Example</div><pre><code>put "## Getting started" &amp; cr &amp; "Click **Start** or read the *notes*." &amp; cr &amp; "- first point" &amp; cr &amp; "- second point" into field "Help"</code></pre>
 <ul class="notes"><li>What is not recognised stays text: a * or ` without its partner (3 * 4), [1], a table. A * opens only before a letter and closes only after one - 3 * 4 * 5 stays as it is.</li><li>Font size: the field's textSize is the size of the text; headings are derived from it.</li><li>the value of field is the raw text with all marks; the shownText of field is what you see (without marks, only the sections of the current platform).</li><li>Not in this form: tables, colours, pictures, free font sizes, nested lists; not in lists, tooltips or about.</li><li>The Card-Package check reports a code block without its closing line ``` as a hint.</li><li>A backslash shows the next mark as a plain character: \* \` \# \- \[ \\ (the backslash itself disappears). Before other characters it stays (C:\Users). In code it has no effect.</li></ul>
 <p class="see">See also: <a href="#w-link">link</a>, <a href="#w-showntext">shownText</a>, <a href="#w-textfont">textFont</a></p>
+<h3 id="w-draw">draw<small>structure</small></h3>
+<pre class="syntax"><code>draw on &lt;button&gt;
+  &lt;drawing commands and any SLIM&gt;
+end draw</code></pre>
+<p>Adds drawing commands to the drawing of a Button: button "Graph", button "Graph" of hyperview "Plotter" or me. Inside the block the drawing commands (line, rect, forward …) and any other SLIM may stand; the commands are collected and appended at the end of the block - also after an error. Commands in functions called inside the block land in the innermost open block.</p>
+<div class="label">Example</div><pre><code>draw on button "Graph"
+  color red
+  line 0, 0, 100, 50
+end draw</code></pre>
+<ul class="notes"><li>Outside a block a drawing command is an error. Only a Button has a drawing.</li><li>The drawing is a list of commands with fixed values (the drawing of button), not a picture - set the drawing of button "Graph" to empty clears it.</li></ul>
+<p class="see">See also: <a href="#w-drawing">drawing</a>, <a href="#w-drawlimit">drawLimit</a>, <a href="#w-line">line</a>, <a href="#w-forward">forward</a>, <a href="#w-drawingshapes">drawingShapes</a></p>
+<h3 id="w-chunks">chunks<small>structure</small></h3>
+<pre class="syntax"><code>line &lt;n&gt; [to &lt;m&gt;] of &lt;text | field&gt;
+item &lt;n&gt; [to &lt;m&gt;] of &lt;text | field&gt;
+char &lt;n&gt; [to &lt;m&gt;] of &lt;text | field&gt;
+word &lt;n&gt; [to &lt;m&gt;] of &lt;text | field&gt;
+put &lt;value&gt; into|before|after &lt;chunk&gt; of &lt;variable | field&gt;
+delete &lt;chunk&gt; of &lt;variable | field&gt;</code></pre>
+<p>A part of a text, counted from 1: lines (separated by line breaks), items (separated by commas), characters, words (separated by spaces, tabs or line breaks). With to it is a range: line 2 to 4 of t is lines 2, 3 and 4 with the line breaks between them. A chunk can be read, replaced (put into), extended (put before/after) and deleted.</p>
+<div class="label">Example</div><pre><code>put line 1 to 6 of field "Log" into firstLines
+put "X" into word 2 of s
+delete item 3 to 4 of p</code></pre>
+<ul class="notes"><li>Outside the text a chunk is empty when read; writing beyond the end fills up with empty lines or items (a word is appended with a space).</li><li>Only one chunk per target: put x into item 2 of line 3 of t is not possible - take the line into a variable first.</li><li>item(text, delimiter, n) is the function with any delimiter; item n of always splits at commas.</li><li>line n of list &lt;name&gt; is the shown row n of the List.</li></ul>
+<p class="see">See also: <a href="#w-item">item</a>, <a href="#w-put">put</a>, <a href="#w-repeat">repeat</a></p>
+<h2 id="k-drawing-commands">Drawing commands</h2><p class="see"><a href="#w-color">color</a> · <a href="#w-fill">fill</a> · <a href="#w-pen">pen</a> · <a href="#w-dash">dash</a> · <a href="#w-line">line</a> · <a href="#w-moveto">moveTo</a> · <a href="#w-lineto">lineTo</a> · <a href="#w-polyline">polyline</a> · <a href="#w-polygon">polygon</a> · <a href="#w-tip">tip</a> · <a href="#w-tag">tag</a> · <a href="#w-rect">rect</a> · <a href="#w-oval">oval</a> · <a href="#w-wedge">wedge</a> · <a href="#w-arc">arc</a> · <a href="#w-text">text</a> · <a href="#w-view">view</a> · <a href="#w-forward">forward</a> · <a href="#w-back">back</a> · <a href="#w-left">left</a> · <a href="#w-heading">heading</a> · <a href="#w-penup">penUp</a> · <a href="#w-home">home</a></p>
+<h3 id="w-color">color<small>drawing command</small></h3>
+<pre class="syntax"><code>color &lt;colour&gt;</code></pre>
+<p>Colour of the following strokes and texts: a name (red, lightGray, …, transparent) or "r,g,b". Initial value black.</p>
+<div class="label">Example</div><pre><code>draw on me
+  color "0,120,60"
+  line 0, 0, 80, 0
+end draw</code></pre>
+<ul class="notes"><li>The fixed names may stand without quotes (color red) unless a variable of that name holds a value.</li></ul>
+<p class="see">See also: <a href="#w-fill">fill</a>, <a href="#w-pen">pen</a>, <a href="#w-backgroundcolor">backgroundColor</a></p>
+<h3 id="w-fill">fill<small>drawing command</small></h3>
+<pre class="syntax"><code>fill &lt;colour&gt;
+fill none</code></pre>
+<p>Fill colour of the following rect, oval, wedge and polygon; none draws only the outline. Initial value none.</p>
+<div class="label">Example</div><pre><code>draw on me
+  fill lightGray
+  rect 10, 10, 60, 40
+end draw</code></pre>
+<p class="see">See also: <a href="#w-color">color</a>, <a href="#w-rect">rect</a></p>
+<h3 id="w-pen">pen<small>drawing command</small></h3>
+<pre class="syntax"><code>pen &lt;width&gt;</code></pre>
+<p>Stroke width of the following lines and outlines in points; pen 0 draws no outlines (only fills). Initial value 1.</p>
+<div class="label">Example</div><pre><code>draw on me
+  pen 3
+  line 0, 0, 100, 0
+end draw</code></pre>
+<p class="see">See also: <a href="#w-color">color</a>, <a href="#w-dash">dash</a></p>
+<h3 id="w-dash">dash<small>drawing command</small></h3>
+<pre class="syntax"><code>dash &lt;line&gt;, &lt;gap&gt;
+dash none</code></pre>
+<p>Dashed strokes: length of a dash and of a gap in points - dash 8, 4 dashed, dash 0, 6 dotted; dash none solid again (initial value).</p>
+<div class="label">Example</div><pre><code>draw on me
+  dash 8, 4
+  line 0, 20, 200, 20
+  dash none
+end draw</code></pre>
+<p class="see">See also: <a href="#w-pen">pen</a></p>
+<h3 id="w-line">line<small>drawing command</small></h3>
+<pre class="syntax"><code>line &lt;x1&gt;, &lt;y1&gt;, &lt;x2&gt;, &lt;y2&gt;</code></pre>
+<p>A straight line; the pen position ends at x2, y2.</p>
+<div class="label">Example</div><pre><code>draw on me
+  line 0, 0, 100, 50
+end draw</code></pre>
+<ul class="notes"><li>line 2 of &lt;text&gt; outside a drawing is the chunk of a text (see chunks).</li></ul>
+<p class="see">See also: <a href="#w-lineto">lineTo</a>, <a href="#w-polyline">polyline</a>, <a href="#w-chunks">chunks</a></p>
+<h3 id="w-moveto">moveTo<small>drawing command</small></h3>
+<pre class="syntax"><code>moveTo &lt;x&gt;, &lt;y&gt;</code></pre>
+<p>Sets the pen position without drawing - also for the Turtle (one shared pen position).</p>
+<div class="label">Example</div><pre><code>draw on me
+  moveTo 10, 10
+  lineTo 90, 40
+end draw</code></pre>
+<p class="see">See also: <a href="#w-lineto">lineTo</a>, <a href="#w-forward">forward</a></p>
+<h3 id="w-lineto">lineTo<small>drawing command</small></h3>
+<pre class="syntax"><code>lineTo &lt;x&gt;, &lt;y&gt;</code></pre>
+<p>A line from the pen position to x, y; the pen position moves there. Many lineTo of the same style are drawn as one line string.</p>
+<div class="label">Example</div><pre><code>draw on me
+  moveTo 0, 50
+  repeat with x = 0 to 200
+    lineTo x, 50 - 40 * sin(x / 20)
+  end repeat
+end draw</code></pre>
+<p class="see">See also: <a href="#w-moveto">moveTo</a>, <a href="#w-line">line</a>, <a href="#w-view">view</a></p>
+<h3 id="w-polyline">polyline<small>drawing command</small></h3>
+<pre class="syntax"><code>polyline &lt;x1&gt;, &lt;y1&gt;, &lt;x2&gt;, &lt;y2&gt;, …</code></pre>
+<p>A line through all points (at least two, an even count of numbers).</p>
+<div class="label">Example</div><pre><code>draw on me
+  polyline 0, 40, 30, 10, 60, 40, 90, 10
+end draw</code></pre>
+<p class="see">See also: <a href="#w-polygon">polygon</a>, <a href="#w-lineto">lineTo</a></p>
+<h3 id="w-polygon">polygon<small>drawing command</small></h3>
+<pre class="syntax"><code>polygon &lt;x1&gt;, &lt;y1&gt;, &lt;x2&gt;, &lt;y2&gt;, &lt;x3&gt;, &lt;y3&gt;, …</code></pre>
+<p>A closed shape through all points (at least three), filled with fill and outlined with color and pen.</p>
+<div class="label">Example</div><pre><code>draw on me
+  fill "255,200,0"
+  polygon 10, 60, 50, 10, 90, 60
+end draw</code></pre>
+<p class="see">See also: <a href="#w-polyline">polyline</a>, <a href="#w-fill">fill</a></p>
+<h3 id="w-tip">tip<small>drawing command</small></h3>
+<pre class="syntax"><code>tip &lt;text&gt;
+tip none</code></pre>
+<p>Hover hint for the following shapes, until tip none - e.g. one transparent rectangle per hour of a chart with all values of that hour.</p>
+<div class="label">Example</div><pre><code>draw on me
+  tip "18 h, price 41.2 ct"
+  rect 0, 0, 20, 80
+  tip none
+end draw</code></pre>
+<ul class="notes"><li>A tablet has no hover: never put information only in a tip.</li></ul>
+<p class="see">See also: <a href="#w-tag">tag</a></p>
+<h3 id="w-tag">tag<small>drawing command</small></h3>
+<pre class="syntax"><code>tag &lt;text&gt;
+tag none</code></pre>
+<p>Key of the following shapes, until tag none: the clickTag in mouseUp and drawingTag(button, x, y) name the shape that was hit; drawingShapes lists the tagged shapes for tests.</p>
+<div class="label">Example</div><pre><code>draw on me
+  tag "M-01"
+  rect 10, 10, 40, 20
+  tag none
+end draw</code></pre>
+<ul class="notes"><li>Write the key in quotes (tag "k1").</li></ul>
+<p class="see">See also: <a href="#w-the-clicktag">the clickTag</a>, <a href="#w-drawingtag">drawingTag</a>, <a href="#w-drawingshapes">drawingShapes</a>, <a href="#w-tip">tip</a></p>
+<h3 id="w-rect">rect<small>drawing command</small></h3>
+<pre class="syntax"><code>rect &lt;x&gt;, &lt;y&gt;, &lt;width&gt;, &lt;height&gt;</code></pre>
+<p>A rectangle: outline with color and pen, filled with fill. After view, x, y is the lower left corner (y points up).</p>
+<div class="label">Example</div><pre><code>draw on me
+  fill "200,230,255"
+  rect 10, 10, 120, 40
+end draw</code></pre>
+<ul class="notes"><li>the rect of &lt;object&gt; outside a drawing is the place of the object (left, top, right, bottom).</li></ul>
+<p class="see">See also: <a href="#w-oval">oval</a>, <a href="#w-fill">fill</a>, <a href="#w-view">view</a></p>
+<h3 id="w-oval">oval<small>drawing command</small></h3>
+<pre class="syntax"><code>oval &lt;x&gt;, &lt;y&gt;, &lt;width&gt;, &lt;height&gt;</code></pre>
+<p>An ellipse in that rectangle (a circle if width = height), outlined and filled like rect.</p>
+<div class="label">Example</div><pre><code>draw on me
+  fill red
+  oval 40, 40, 20, 20
+end draw</code></pre>
+<p class="see">See also: <a href="#w-rect">rect</a>, <a href="#w-wedge">wedge</a>, <a href="#w-shape">shape</a></p>
+<h3 id="w-wedge">wedge<small>drawing command</small></h3>
+<pre class="syntax"><code>wedge &lt;cx&gt;, &lt;cy&gt;, &lt;r&gt;, &lt;start&gt;, &lt;angle&gt;</code></pre>
+<p>A pie slice around cx, cy with radius r, from start over angle degrees (0 = up, clockwise), filled with fill.</p>
+<div class="label">Example</div><pre><code>draw on me
+  fill "80,160,220"
+  wedge 60, 60, 50, 0, 120
+end draw</code></pre>
+<p class="see">See also: <a href="#w-arc">arc</a>, <a href="#w-fill">fill</a></p>
+<h3 id="w-arc">arc<small>drawing command</small></h3>
+<pre class="syntax"><code>arc &lt;cx&gt;, &lt;cy&gt;, &lt;r&gt;, &lt;start&gt;, &lt;angle&gt;</code></pre>
+<p>An arc of a circle (the line only), like wedge: degrees, 0 = up, clockwise.</p>
+<div class="label">Example</div><pre><code>draw on me
+  pen 4
+  arc 60, 60, 40, 270, 180
+end draw</code></pre>
+<p class="see">See also: <a href="#w-wedge">wedge</a>, arcPath</p>
+<h3 id="w-text">text<small>drawing command</small></h3>
+<pre class="syntax"><code>text &lt;x&gt;, &lt;y&gt;, &lt;text&gt;</code></pre>
+<p>A text at x, y (y is its top edge, x its left edge, centre or right edge after textAlign). The text is the rest of the line and may contain commas.</p>
+<div class="label">Example</div><pre><code>draw on me
+  textSize 14
+  text 10, 10, "Sales, 1st quarter"
+end draw</code></pre>
+<ul class="notes"><li>Colour from color, style from textSize, textStyle, textAlign.</li></ul>
+<p class="see">See also: <a href="#w-textalign">textAlign</a>, <a href="#w-textstyle">textStyle</a>, <a href="#w-textsize">textSize</a></p>
+<h3 id="w-view">view<small>drawing command</small></h3>
+<pre class="syntax"><code>view &lt;xMin&gt;, &lt;yMin&gt;, &lt;xMax&gt;, &lt;yMax&gt;
+view none</code></pre>
+<p>World coordinates (y points up) for all following absolute commands - for function graphs; none returns to points. The Turtle stays in points.</p>
+<div class="label">Example</div><pre><code>draw on me
+  view -4, -1.5, 4, 1.5
+  moveTo -4, sin(-4)
+  repeat with x = -4 to 4 step 0.1
+    lineTo x, sin(x)
+  end repeat
+end draw</code></pre>
+<ul class="notes"><li>After view, x, y of rect and oval is the lower left corner.</li></ul>
+<p class="see">See also: <a href="#w-lineto">lineTo</a>, <a href="#w-rect">rect</a></p>
+<h3 id="w-forward">forward<small>drawing command</small></h3>
+<pre class="syntax"><code>forward &lt;distance&gt;</code></pre>
+<p>Turtle: moves forward in its direction, drawing while the pen is down. The Turtle starts in the centre of the Button, facing up, pen down.</p>
+<div class="label">Example</div><pre><code>draw on me
+  repeat 4 times
+    forward 50
+    right 90
+  end repeat
+end draw</code></pre>
+<ul class="notes"><li>The Turtle always counts in points, also after view. It shares its position with moveTo and lineTo.</li></ul>
+<p class="see">See also: <a href="#w-back">back</a>, <a href="#w-left">left</a>, <a href="#w-heading">heading</a>, <a href="#w-penup">penUp</a>, <a href="#w-home">home</a></p>
+<h3 id="w-back">back<small>drawing command</small></h3>
+<pre class="syntax"><code>back &lt;distance&gt;   (in a drawing)</code></pre>
+<p>Turtle: moves backwards, without turning; draws as well while the pen is down.</p>
+<div class="label">Example</div><pre><code>draw on me
+  forward 40
+  back 80
+end draw</code></pre>
+<ul class="notes"><li>go back returns along the card history (see go); send &lt;object&gt; to back changes the layer order (see send).</li></ul>
+<p class="see">See also: <a href="#w-forward">forward</a>, <a href="#w-go">go</a>, <a href="#w-send">send</a></p>
+<h3 id="w-left">left<small>drawing command</small></h3>
+<pre class="syntax"><code>left &lt;degrees&gt;
+right &lt;degrees&gt;</code></pre>
+<p>Turtle: turns anticlockwise (left) or clockwise (right) by the angle, without moving.</p>
+<div class="label">Example</div><pre><code>draw on me
+  repeat 3 times
+    forward 60
+    left 120
+  end repeat
+end draw</code></pre>
+<ul class="notes"><li>the left / the right of &lt;object&gt; outside a drawing is the position of the object.</li></ul>
+<p class="see">See also: <a href="#w-heading">heading</a>, <a href="#w-forward">forward</a></p>
+<h3 id="w-heading">heading<small>drawing command</small></h3>
+<pre class="syntax"><code>heading &lt;degrees&gt;</code></pre>
+<p>Turtle: sets the direction - 0 = up, 90 = right, 180 = down, 270 = left.</p>
+<div class="label">Example</div><pre><code>draw on me
+  heading 90
+  forward 50
+end draw</code></pre>
+<p class="see">See also: <a href="#w-left">left</a>, <a href="#w-forward">forward</a>, <a href="#w-home">home</a></p>
+<h3 id="w-penup">penUp<small>drawing command</small></h3>
+<pre class="syntax"><code>penUp
+penDown</code></pre>
+<p>Turtle: lifts or lowers the pen - with the pen up, forward and back move without drawing.</p>
+<div class="label">Example</div><pre><code>draw on me
+  penUp
+  back 80
+  penDown
+  forward 160
+end draw</code></pre>
+<p class="see">See also: <a href="#w-forward">forward</a>, <a href="#w-moveto">moveTo</a></p>
+<h3 id="w-home">home<small>drawing command</small></h3>
+<pre class="syntax"><code>home   (in a drawing)</code></pre>
+<p>Turtle: back to the centre of the Button, facing up; the pen stays up or down as it is.</p>
+<div class="label">Example</div><pre><code>draw on me
+  forward 50
+  home
+end draw</code></pre>
+<ul class="notes"><li>go home outside a drawing opens the home card of the stack (see go, homeCard).</li></ul>
+<p class="see">See also: <a href="#w-forward">forward</a>, <a href="#w-heading">heading</a>, <a href="#w-go">go</a>, <a href="#w-homecard">homeCard</a></p>
 </div></article></div></section>
 </main>
-<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="../../faq/index.html">FAQ</a><a href="../../credits/index.html">Picture credits</a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
 <script src="../../site.js" defer></script>
 </body>
 </html>
