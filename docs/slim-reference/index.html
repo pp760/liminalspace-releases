@@ -15,8 +15,8 @@
 <body>
 <a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
 <main id="inhalt">
-<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM reference</div><h1>SLIM reference</h1><div class="meta">Generated from Liminal Space 1.0.361 · 4 Dec 2026 · <a href="liminal-space-slim-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#k-commands">Commands</a><a href="#k-functions">Functions</a><a href="#k-properties">Properties</a><a href="#k-events">Events</a><a href="#k-words">Words</a><a href="#k-test-commands">Test commands</a><a href="#k-structures">Structures</a><a href="#k-drawing-commands">Drawing commands</a></nav><div class="ref"><p>Every entry below is the built-in help of this version – the same text the app shows when you type <code>explain &lt;word&gt;</code> in the Script Console.</p>
-<h2 id="k-commands">Commands</h2><p class="see"><a href="#w-put">put</a> · <a href="#w-set">set</a> · <a href="#w-go">go</a> · <a href="#w-send">send</a> · <a href="#w-dispatch">dispatch</a> · <a href="#w-notify">notify</a> · <a href="#w-answer">answer</a> · <a href="#w-wait">wait</a> · <a href="#w-refresh">refresh</a> · <a href="#w-show">show</a> · <a href="#w-hide">hide</a> · <a href="#w-move">move</a> · <a href="#w-pulse">pulse</a> · <a href="#w-println">println</a> · <a href="#w-beep">beep</a> · <a href="#w-export">export</a> · <a href="#w-export-as-zip">export as zip</a> · <a href="#w-focus">focus</a> · <a href="#w-sql">sql</a> · <a href="#w-new-card">new card</a> · <a href="#w-expand-node">expand node</a> · <a href="#w-explain">explain</a> · <a href="#w-scroll">scroll</a> · <a href="#w-zoom">zoom</a> · <a href="#w-fly">fly</a> · <a href="#w-lock-screen">lock screen</a> · <a href="#w-import-picture">import picture</a> · <a href="#w-print">print</a> · <a href="#w-ask">ask</a></p>
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › SLIM reference</div><h1>SLIM reference</h1><div class="meta">Generated from Liminal Space 1.0.374 · 11 Dec 2026 · <a href="liminal-space-slim-reference.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#k-commands">Commands</a><a href="#k-functions">Functions</a><a href="#k-properties">Properties</a><a href="#k-events">Events</a><a href="#k-words">Words</a><a href="#k-test-commands">Test commands</a><a href="#k-structures">Structures</a><a href="#k-drawing-commands">Drawing commands</a></nav><div class="ref"><p>Every entry below is the built-in help of this version – the same text the app shows when you type <code>explain &lt;word&gt;</code> in the Script Console.</p>
+<h2 id="k-commands">Commands</h2><p class="see"><a href="#w-put">put</a> · <a href="#w-set">set</a> · <a href="#w-go">go</a> · <a href="#w-send">send</a> · <a href="#w-dispatch">dispatch</a> · <a href="#w-notify">notify</a> · <a href="#w-answer">answer</a> · <a href="#w-wait">wait</a> · <a href="#w-refresh">refresh</a> · <a href="#w-show">show</a> · <a href="#w-hide">hide</a> · <a href="#w-move">move</a> · <a href="#w-pulse">pulse</a> · <a href="#w-println">println</a> · <a href="#w-beep">beep</a> · <a href="#w-export">export</a> · <a href="#w-export-as-zip">export as zip</a> · <a href="#w-focus">focus</a> · <a href="#w-sql">sql</a> · <a href="#w-new-card">new card</a> · <a href="#w-expand-node">expand node</a> · <a href="#w-explain">explain</a> · <a href="#w-scroll">scroll</a> · <a href="#w-zoom">zoom</a> · <a href="#w-fly">fly</a> · <a href="#w-lock-screen">lock screen</a> · <a href="#w-import-picture">import picture</a> · <a href="#w-print">print</a> · <a href="#w-open-mail">open mail</a> · <a href="#w-open-card-in-window">open card in window</a> · <a href="#w-open-folder">open folder</a> · <a href="#w-ask">ask</a> · <a href="#w-post">post</a></p>
 <h3 id="w-put">put<small>command</small></h3>
 <pre class="syntax"><code>put &lt;value&gt; into &lt;target&gt;
 put &lt;value&gt; after &lt;target&gt;
@@ -49,7 +49,7 @@ send &lt;message&gt; to &lt;object&gt; in &lt;n&gt; milliseconds
 send &lt;object&gt; to back|backward</code></pre>
 <p>Sends a message to an object: its command or on handler of that name runs; without one the message travels on (HyperView → Card → Stack). With in … milliseconds it is delivered later and the script goes on at once - the way to do something after a delay.</p>
 <div class="label">Example</div><pre><code>send "tick" to this card in 1000 milliseconds</code></pre>
-<ul class="notes"><li>The delay of send counts in milliseconds only (not seconds).</li><li>A message sent with in … milliseconds is a pending message (German interface: geplante Nachricht; the Processes page lists it). It belongs to the Card the script ran on and is dropped quietly when that Card is left - normal, no entry in the log.</li><li>If no script on the way handles the message, that is a runtime error (no handler for …) - for an optional notification use dispatch.</li><li>Your own commands can only be called with send or dispatch; your own functions directly: total().</li></ul>
+<ul class="notes"><li>The delay of send counts in milliseconds only (not seconds).</li><li>A message sent with in … milliseconds is a pending message (German interface: geplante Nachricht; the Processes page lists it). It belongs to the Card the script ran on and is dropped quietly when that Card is left - normal, no entry in the log. A Card in its own window keeps its pending messages while the window is open; they run there.</li><li>If no script on the way handles the message, that is a runtime error (no handler for …) - for an optional notification use dispatch.</li><li>Your own commands can only be called with send or dispatch; your own functions directly: total().</li></ul>
 <p class="see">See also: <a href="#w-dispatch">dispatch</a>, <a href="#w-wait">wait</a>, <a href="#w-command">command</a>, <a href="#w-notify">notify</a></p>
 <h3 id="w-dispatch">dispatch<small>command</small></h3>
 <pre class="syntax"><code>dispatch &lt;message&gt; [with &lt;args&gt;] to &lt;object&gt;</code></pre>
@@ -115,19 +115,19 @@ end mouseEnter</code></pre>
 <p>Plays the system sound.</p>
 <div class="label">Example</div><pre><code>beep</code></pre>
 <h3 id="w-export">export<small>command</small></h3>
-<pre class="syntax"><code>export &lt;text&gt; as text to file [&lt;file name&gt;]
+<pre class="syntax"><code>export &lt;text&gt; as text to file [&lt;file name&gt;] [with mail to &lt;address&gt;[, &lt;subject&gt;[, &lt;text&gt;]]]
 export &lt;text&gt; as text to clipboard
 export the drawing of &lt;button&gt; as png|svg to file|clipboard</code></pre>
 <p>Hands a text the script built (CSV, a report …) to the user: as a file or in the clipboard. On the desktop a save dialog opens in Documents\Liminal Space\Export and then offers to open that folder; on the tablet Android's Share opens (mail, messenger, files). the result is the file name, cancel when the user cancelled the dialog (desktop), empty for the clipboard.</p>
 <div class="label">Example</div><pre><code>export csvText as text to file "Test run " &amp; the isoDate &amp; ".csv"</code></pre>
-<ul class="notes"><li>A .csv file gets UTF-8 with BOM and CRLF line endings, so that Excel shows umlauts; build the fields with csvField (separator ;).</li><li>Without a file name: export.txt; a name without an ending gets .txt.</li><li>Not without a user interface (command line, tests): a runtime error - test the text the script builds, not the export; catch it with try … on error where a button should still work.</li><li>The tablet cannot tell which app the user chose or whether they shared at all.</li></ul>
-<p class="see">See also: <a href="#w-csvfield">csvField</a>, <a href="#w-try">try</a>, <a href="#w-zipentry">zipEntry</a></p>
+<ul class="notes"><li>A .csv file gets UTF-8 with BOM and CRLF line endings, so that Excel shows umlauts; build the fields with csvField (separator ;).</li><li>Without a file name: export.txt; a name without an ending gets .txt.</li><li>Not without a user interface (command line, tests): a runtime error - test the text the script builds, not the export; catch it with try … on error where a button should still work.</li><li>The tablet cannot tell which app the user chose or whether they shared at all.</li><li>the result stays the bare file name (also with (2)); the full path: exportedPath(the result) - for a mail text or open folder.</li><li>… to file [&lt;name&gt;] with mail to &lt;address&gt;[, &lt;subject&gt;[, &lt;text&gt;]] (also as zip): on the tablet Share gets recipient, subject and text, so a mail app opens a ready mail with the file attached (other apps ignore them); on the desktop nothing changes - use open mail … attaching there.</li></ul>
+<p class="see">See also: <a href="#w-csvfield">csvField</a>, <a href="#w-try">try</a>, <a href="#w-zipentry">zipEntry</a>, <a href="#w-exportedpath">exportedPath</a>, <a href="#w-open-mail">open mail</a></p>
 <h3 id="w-export-as-zip">export as zip<small>command</small></h3>
-<pre class="syntax"><code>export &lt;zip&gt; as zip to file [&lt;file name&gt;]</code></pre>
-<p>Hands a ZIP file to the user: &lt;zip&gt; has one line per file, made with zipEntry(name, content). On the desktop the file goes straight into Documents\Liminal Space\Export (an existing name gets (2), (3) …) and a dialog offers to open the folder; on the tablet Android's Share opens. the result is the file name.</p>
+<pre class="syntax"><code>export &lt;zip&gt; as zip to file [&lt;file name&gt;] [with mail to &lt;address&gt;[, &lt;subject&gt;[, &lt;text&gt;]]]</code></pre>
+<p>Hands a ZIP file to the user: &lt;zip&gt; has one line per file, made with zipEntry(name, content). On the desktop the file goes straight into Documents\Liminal Space\Export (an existing name gets (2), (3) …) and a dialog offers to open the folder; on the tablet Android's Share opens. the result is the file name (exportedPath(name) gives the full path).</p>
 <div class="label">Example</div><pre><code>put zipEntry("testrun.csv", csv) &amp; cr &amp; zipEntry("pictures/W-23_1.png", png, "base64") into z
 export z as zip to file "test.zip"</code></pre>
-<ul class="notes"><li>A name without .zip gets .zip. Folders inside the zip with / (pictures/W-23_1.png).</li><li>Not without a user interface (command line, tests): a runtime error - test the zip text with zipNames and zipSize instead.</li></ul>
+<ul class="notes"><li>A name without .zip gets .zip. Folders inside the zip with / (pictures/W-23_1.png).</li><li>Not without a user interface (command line, tests): a runtime error - test the zip text with zipNames and zipSize instead.</li><li>with mail to &lt;address&gt;, &lt;subject&gt;, &lt;text&gt;: on the tablet Share hands them to a mail app, the zip attached (explain export).</li></ul>
 <p class="see">See also: <a href="#w-zipentry">zipEntry</a>, <a href="#w-zipnames">zipNames</a>, <a href="#w-zipsize">zipSize</a>, <a href="#w-export">export</a></p>
 <h3 id="w-focus">focus<small>command</small></h3>
 <pre class="syntax"><code>focus &lt;object&gt;
@@ -211,12 +211,51 @@ print this card
 close printing</code></pre>
 <ul class="notes"><li>The page is A4, portrait or landscape after the shape of the Card. Not on the tablet.</li></ul>
 <p class="see">See also: <a href="#w-export">export</a></p>
+<h3 id="w-open-mail">open mail<small>command</small></h3>
+<pre class="syntax"><code>open mail to &lt;address&gt; [with &lt;subject&gt;[, &lt;text&gt;]]
+open mail to &lt;address&gt; with &lt;subject&gt;, &lt;text&gt; attaching &lt;file name&gt;</code></pre>
+<p>Opens the user's mail program with a new mail to that address, subject and text filled in; the user sends it. Lines in the text stay lines. Desktop: the default mail program; tablet: the mail app. With attaching, the file (the result of export … to file) is attached - on Windows through the mail program's MAPI (classic Outlook, Thunderbird …); the result is attached, or not attached: &lt;reason&gt; (no such mail program, new Outlook, tablet, test run) - then open the mail without the file and say in the text where it is (exportedPath) and open folder of file.</p>
+<div class="label">Example</div><pre><code>open mail to "tester@liminal-space.pro" with "Test result 1.0.366 - T-007", t attaching f
+if the result &lt;&gt; "attached" then
+  open mail to "tester@liminal-space.pro" with "Test result 1.0.366 - T-007", "Please attach " &amp; exportedPath(f)
+  open folder of file f
+end if</code></pre>
+<ul class="notes"><li>Without attaching nothing is attached - say in the text which file to attach and offer open folder of file.</li><li>attaching takes only a file exported in this session (the result of export … to file); any other name is a runtime error.</li><li>Without a user interface (command line, tests) a runtime error - a Button catches it with try … on error. In a test nothing opens; the test log shows the mail; the result is the mailto address, with attaching always not attached: test run (so the test runs the way without attachment).</li><li>In a locked Field the same as a link: [url "mailto:…", "Text"].</li></ul>
+<p class="see">See also: <a href="#w-open-folder">open folder</a>, <a href="#w-export">export</a>, <a href="#w-exportedpath">exportedPath</a>, <a href="#w-link">link</a></p>
+<h3 id="w-open-card-in-window">open card in window<small>command</small></h3>
+<pre class="syntax"><code>open card &lt;name&gt; in window
+open card id &lt;id&gt; in window
+close window of card &lt;name&gt;</code></pre>
+<p>Desktop: shows the Card in its own window beside the main window - small, movable, always User Mode; the same Stack, data and Data Store. The window Card gets openCard when its window opens and closeCard when it closes. A script in the window that goes to another Card (go to card, go home, go back) shows it in the MAIN window; the window stays open.</p>
+<div class="label">Example</div><pre><code>open card "Testplan" in window
+-- in the window: go to card "Labyrinth"  -- the main window shows it</code></pre>
+<ul class="notes"><li>Tablet, the command line and tests have no windows: there it is the same as go to card.</li><li>A Card with ownWindow (Programmer Mode › Card › Ausrichtung › Eigenes Fenster) always opens in its window - from tiles, links, go to card.</li><li>Menu ≡ › Card zum Testlauf (Strg+Umschalt+S, also in the window) takes the picture of the Card in the main window.</li></ul>
+<p class="see">See also: <a href="#w-ownwindow">ownWindow</a>, <a href="#w-go">go</a></p>
+<h3 id="w-open-folder">open folder<small>command</small></h3>
+<pre class="syntax"><code>open folder of file &lt;file name&gt;</code></pre>
+<p>Shows the folder of a file in Explorer or Finder (Windows: the file is selected) - for the file the Stack has just exported (the result of export … to file), so the user finds it to attach or keep.</p>
+<div class="label">Example</div><pre><code>export z as zip to file "result.zip"
+put the result into f
+if f &lt;&gt; "cancel" then open folder of file f</code></pre>
+<ul class="notes"><li>Only for a file exported in this session - any other path is a runtime error. The bare name from the result is enough (also with (2)): the folder is the one the file really went to, e.g. a Documents folder in OneDrive.</li><li>Not on the tablet (export there opens Share) and not without a user interface (command line, tests) - catch it with try … on error.</li></ul>
+<p class="see">See also: <a href="#w-export">export</a>, <a href="#w-open-mail">open mail</a></p>
 <h3 id="w-ask">ask<small>command</small></h3>
-<pre class="syntax"><code>(not built yet)</code></pre>
-<p>A dialog with an input line is planned, not built yet.</p>
-<ul class="notes"><li>For a choice use answer; for input, a field on the Card.</li></ul>
-<p class="see">See also: <a href="#w-answer">answer</a></p>
-<h2 id="k-functions">Functions</h2><p class="see"><a href="#w-length">length</a> · <a href="#w-offset">offset</a> · <a href="#w-replace">replace</a> · <a href="#w-substring">substring</a> · <a href="#w-item">item</a> · <a href="#w-csvitem">csvItem</a> · <a href="#w-round">round</a> · <a href="#w-random">random</a> · <a href="#w-format">format</a> · <a href="#w-value">value</a> · <a href="#w-dateadd">dateAdd</a> · <a href="#w-keydown">keyDown</a> · <a href="#w-jsonget">jsonGet</a> · <a href="#w-jsoncount">jsonCount</a> · <a href="#w-jsonpaths">jsonPaths</a> · <a href="#w-jsonpretty">jsonPretty</a> · <a href="#w-drawingtag">drawingTag</a> · <a href="#w-drawingshapes">drawingShapes</a> · <a href="#w-plugininfo">pluginInfo</a> · <a href="#w-sqltables">sqlTables</a> · <a href="#w-sin">sin</a> · <a href="#w-sindeg">sinDeg</a> · <a href="#w-sqrt">sqrt</a> · <a href="#w-pi">pi</a> · <a href="#w-lower">lower</a> · <a href="#w-chop">chop</a> · <a href="#w-charat">charAt</a> · <a href="#w-itemcount">itemCount</a> · <a href="#w-lineoffset">lineOffset</a> · <a href="#w-csvquote">csvQuote</a> · <a href="#w-textwidth">textWidth</a> · <a href="#w-swingpath">swingPath</a> · <a href="#w-baseconvert">baseConvert</a> · <a href="#w-sqlschema">sqlSchema</a> · <a href="#w-tableabout">tableAbout</a> · <a href="#w-targetof">targetOf</a> · <a href="#w-recordsof">recordsOf</a> · <a href="#w-cardsofgroup">cardsOfGroup</a> · <a href="#w-zipentry">zipEntry</a> · <a href="#w-zipnames">zipNames</a> · <a href="#w-zipsize">zipSize</a> · <a href="#w-errorlog">errorLog</a> · <a href="#w-csvfield">csvField</a> · <a href="#w-picturesize">pictureSize</a> · <a href="#w-resourcenames">resourceNames</a></p>
+<pre class="syntax"><code>ask password &lt;question&gt;</code></pre>
+<p>Asks for a password in a dialog with a hidden input line (as in HyperCard); the script waits. The input is in it, empty when the user cancels (the result is then "cancel").</p>
+<div class="label">Example</div><pre><code>ask password "Admin password of the download service"
+if it = empty then exit mouseUp
+put it into pw</code></pre>
+<ul class="notes"><li>Liminal Space writes the value nowhere: not into the log, the Script Console or an undo history. Keep it in a variable of the handler only as long as you need it (put empty into pw afterwards); never into a field, the Card's data or the data store.</li><li>In a test, reply answers it (reply "" = cancel). On the command line it is empty, the result says why.</li><li>Only ask password exists - for other input use a field on the Card.</li></ul>
+<p class="see">See also: <a href="#w-answer">answer</a>, <a href="#w-post">post</a>, <a href="#w-reply">reply</a></p>
+<h3 id="w-post">post<small>command</small></h3>
+<pre class="syntax"><code>post &lt;data&gt; to url &lt;address&gt;</code></pre>
+<p>Sends data to an https address (as in LiveCode) - the counterpart of url, with the same rules (only https, only hosts the Stack allows). The answer of the server is in it, also when the server reports an error; the result is empty, otherwise "url: the server answered 401" or why nothing came back.</p>
+<div class="label">Example</div><pre><code>post d to url "https://example.org/api"
+put the result into r
+if r &lt;&gt; empty then answer jsonGet(it, "/error")</code></pre>
+<ul class="notes"><li>Data that begins with { or [ goes as JSON, other text as plain text. Read the answer with jsonGet.</li><li>Save the result right after post - the next statement sets it again.</li><li>In a test nothing goes to the network: reply url gives the answer (the Stack's permission is not needed for that).</li></ul>
+<p class="see">See also: <a href="#w-url">url</a>, <a href="#w-jsonget">jsonGet</a>, <a href="#w-ask">ask</a>, <a href="#w-reply-url">reply url</a></p>
+<h2 id="k-functions">Functions</h2><p class="see"><a href="#w-length">length</a> · <a href="#w-offset">offset</a> · <a href="#w-replace">replace</a> · <a href="#w-substring">substring</a> · <a href="#w-item">item</a> · <a href="#w-csvitem">csvItem</a> · <a href="#w-round">round</a> · <a href="#w-random">random</a> · <a href="#w-format">format</a> · <a href="#w-value">value</a> · <a href="#w-dateadd">dateAdd</a> · <a href="#w-keydown">keyDown</a> · <a href="#w-jsonget">jsonGet</a> · <a href="#w-jsoncount">jsonCount</a> · <a href="#w-jsonpaths">jsonPaths</a> · <a href="#w-jsonpretty">jsonPretty</a> · <a href="#w-drawingtag">drawingTag</a> · <a href="#w-drawingshapes">drawingShapes</a> · <a href="#w-plugininfo">pluginInfo</a> · <a href="#w-sqltables">sqlTables</a> · <a href="#w-sin">sin</a> · <a href="#w-sindeg">sinDeg</a> · <a href="#w-sqrt">sqrt</a> · <a href="#w-pi">pi</a> · <a href="#w-lower">lower</a> · <a href="#w-chop">chop</a> · <a href="#w-charat">charAt</a> · <a href="#w-itemcount">itemCount</a> · <a href="#w-lineoffset">lineOffset</a> · <a href="#w-csvquote">csvQuote</a> · <a href="#w-textwidth">textWidth</a> · <a href="#w-swingpath">swingPath</a> · <a href="#w-baseconvert">baseConvert</a> · <a href="#w-sqlschema">sqlSchema</a> · <a href="#w-tableabout">tableAbout</a> · <a href="#w-targetof">targetOf</a> · <a href="#w-recordsof">recordsOf</a> · <a href="#w-cardsofgroup">cardsOfGroup</a> · <a href="#w-zipentry">zipEntry</a> · <a href="#w-zipnames">zipNames</a> · <a href="#w-zipsize">zipSize</a> · <a href="#w-exportedpath">exportedPath</a> · <a href="#w-errorlog">errorLog</a> · <a href="#w-csvfield">csvField</a> · <a href="#w-picturesize">pictureSize</a> · <a href="#w-resourcenames">resourceNames</a> · <a href="#w-url">url</a></p>
 <h3 id="w-length">length<small>function</small></h3>
 <pre class="syntax"><code>length(&lt;text&gt;)</code></pre>
 <p>The number of characters.</p>
@@ -437,6 +476,13 @@ zipEntry(&lt;name&gt;, &lt;base64&gt;, "base64")</code></pre>
 <p>The size of all files in a zip text in bytes, before packing - for a preview (the zip itself is a bit smaller).</p>
 <div class="label">Example</div><pre><code>put round(zipSize(z) / 1024) &amp; " KB" into field "Size"</code></pre>
 <p class="see">See also: <a href="#w-zipentry">zipEntry</a>, <a href="#w-zipnames">zipNames</a></p>
+<h3 id="w-exportedpath">exportedPath<small>function</small></h3>
+<pre class="syntax"><code>exportedPath(&lt;file name&gt;)</code></pre>
+<p>The full path of a file this session exported (the result of export … to file or export … as zip) - for a mail text that says where the file is. Empty for any other name, on the tablet (Share) and in tests (no export there).</p>
+<div class="label">Example</div><pre><code>export z as zip to file "result.zip"
+put the result into f
+put "The file is here: " &amp; exportedPath(f) into field "Status"</code></pre>
+<p class="see">See also: <a href="#w-export">export</a>, <a href="#w-open-folder">open folder</a>, <a href="#w-open-mail">open mail</a></p>
 <h3 id="w-errorlog">errorLog<small>function</small></h3>
 <pre class="syntax"><code>errorLog()
 errorLog(&lt;since&gt;)</code></pre>
@@ -458,7 +504,14 @@ errorLog(&lt;since&gt;)</code></pre>
 <p>The names of the resources, one per line: all, or only image, csv or text; of the Stack (default) or of the active Card.</p>
 <div class="label">Example</div><pre><code>put resourceNames("image") into pictures</code></pre>
 <ul class="notes"><li>In a test run the card's test resources come first.</li></ul>
-<h2 id="k-properties">Properties</h2><p class="see"><a href="#w-the-value">the value</a> · <a href="#w-visible">visible</a> · <a href="#w-columns">columns</a> · <a href="#w-script">script</a> · <a href="#w-showntext">shownText</a> · <a href="#w-textfont">textFont</a> · <a href="#w-homecard">homeCard</a> · <a href="#w-about">about</a> · <a href="#w-preview">preview</a> · <a href="#w-alignment">alignment</a> · <a href="#w-fillswindow">fillsWindow</a> · <a href="#w-anchors">anchors</a> · <a href="#w-version">version</a> · <a href="#w-systeminfo">systemInfo</a> · <a href="#w-windowsize">windowSize</a> · <a href="#w-textsize">textSize</a> · <a href="#w-textalign">textAlign</a> · <a href="#w-textstyle">textStyle</a> · <a href="#w-textcolor">textColor</a> · <a href="#w-picture">picture</a> · <a href="#w-drawing">drawing</a> · <a href="#w-drawlimit">drawLimit</a> · <a href="#w-scrollable">scrollable</a> · <a href="#w-scrollbars">scrollbars</a> · <a href="#w-draggable">draggable</a> · <a href="#w-wrap">wrap</a> · <a href="#w-locator">locator</a> · <a href="#w-width">width</a> · <a href="#w-pinned">pinned</a> · <a href="#w-backgroundcolor">backgroundColor</a> · <a href="#w-shape">shape</a> · <a href="#w-picturefit">pictureFit</a> · <a href="#w-picturescroll">pictureScroll</a> · <a href="#w-labelposition">labelPosition</a></p>
+<h3 id="w-url">url<small>function</small></h3>
+<pre class="syntax"><code>url &lt;address&gt;</code></pre>
+<p>Fetches the text at an https address (as in LiveCode) - only hosts the Stack allows (Programmer Mode › Stack › Netzzugriff › Erlaubte Hosts). When it fails the value is empty and the result says why.</p>
+<div class="label">Example</div><pre><code>put url "https://example.org/data.json" into j
+if the result &lt;&gt; empty then put "offline" into field "Hint"</code></pre>
+<ul class="notes"><li>A host that is not allowed, or an address without https, is a runtime error (a mistake in the script or a missing permission).</li><li>On the command line there is no network: the result begins with "url: no network access here". In a test, reply url gives the answer.</li></ul>
+<p class="see">See also: <a href="#w-post">post</a>, <a href="#w-jsonget">jsonGet</a>, <a href="#w-reply-url">reply url</a></p>
+<h2 id="k-properties">Properties</h2><p class="see"><a href="#w-the-value">the value</a> · <a href="#w-visible">visible</a> · <a href="#w-columns">columns</a> · <a href="#w-script">script</a> · <a href="#w-enabled">enabled</a> · <a href="#w-showntext">shownText</a> · <a href="#w-textfont">textFont</a> · <a href="#w-homecard">homeCard</a> · <a href="#w-about">about</a> · <a href="#w-preview">preview</a> · <a href="#w-alignment">alignment</a> · <a href="#w-fillswindow">fillsWindow</a> · <a href="#w-anchors">anchors</a> · <a href="#w-version">version</a> · <a href="#w-systeminfo">systemInfo</a> · <a href="#w-windowsize">windowSize</a> · <a href="#w-textsize">textSize</a> · <a href="#w-textalign">textAlign</a> · <a href="#w-textstyle">textStyle</a> · <a href="#w-textcolor">textColor</a> · <a href="#w-picture">picture</a> · <a href="#w-drawing">drawing</a> · <a href="#w-drawlimit">drawLimit</a> · <a href="#w-scrollable">scrollable</a> · <a href="#w-scrollbars">scrollbars</a> · <a href="#w-draggable">draggable</a> · <a href="#w-wrap">wrap</a> · <a href="#w-locator">locator</a> · <a href="#w-width">width</a> · <a href="#w-pinned">pinned</a> · <a href="#w-backgroundcolor">backgroundColor</a> · <a href="#w-shape">shape</a> · <a href="#w-picturefit">pictureFit</a> · <a href="#w-picturescroll">pictureScroll</a> · <a href="#w-labelposition">labelPosition</a> · <a href="#w-cantexport">cantExport</a> · <a href="#w-ownwindow">ownWindow</a></p>
 <h3 id="w-the-value">the value<small>property</small></h3>
 <pre class="syntax"><code>the value of &lt;object&gt;</code></pre>
 <p>The content of a field, the selection of a List (its value column), the path of the selected node of a Tree.</p>
@@ -488,6 +541,12 @@ the script of this stack</code></pre>
 end mouseUp</code></pre>
 <ul class="notes"><li>set the script of … is always a runtime error, in every mode (also in Programmer Mode and in a test): the script is read-only.</li><li>the script of the target is empty when the message went to the card itself (no object).</li><li>Later, a protected stack may not allow reading scripts (protection level, not yet built).</li></ul>
 <p class="see">See also: <a href="#w-the-target">the target</a>, <a href="#w-me">me</a></p>
+<h3 id="w-enabled">enabled<small>property</small></h3>
+<pre class="syntax"><code>the enabled of button|field|list &lt;name&gt;
+set the enabled of button|field|list &lt;name&gt; to true|false</code></pre>
+<p>false greys the object out: a button takes no click, a field no input, a list no selection; none of them gets the focus. Scripts can still change it (put, set). For things that need something first - say what in the object or next to it. Field and list since Build 374. In a test, click, type and choose on a disabled object are an error, as for the user.</p>
+<div class="label">Example</div><pre><code>set the enabled of field "Kommentar" to (lauf &lt;&gt; empty)</code></pre>
+<p class="see">See also: <a href="#w-visible">visible</a>, <a href="#w-showntext">shownText</a></p>
 <h3 id="w-showntext">shownText<small>property</small></h3>
 <pre class="syntax"><code>the shownText of field &lt;name&gt;</code></pre>
 <p>The text you see in a field: in a locked field without the formatting marks (## ** * - ` ```), every link only with its shown text, only the sections of the current platform (@desktop/@tablet); otherwise the text itself. Read-only - the value of field stays the raw text. For tests and textWidth.</p>
@@ -701,7 +760,25 @@ set the pictureZoom of button &lt;name&gt; to &lt;factor&gt;</code></pre>
 <div class="label">Example</div><pre><code>set the labelPosition of button "Photo" to "bottom center"</code></pre>
 <ul class="notes"><li>Two words in quotes ("top center"), as stored.</li></ul>
 <p class="see">See also: <a href="#w-picture">picture</a>, <a href="#w-picturefit">pictureFit</a></p>
-<h2 id="k-events">Events</h2><p class="see"><a href="#w-mouseup">mouseUp</a> · <a href="#w-mousedown">mouseDown</a> · <a href="#w-mouseenter">mouseEnter</a> · <a href="#w-mousewithin">mouseWithin</a> · <a href="#w-mouseleave">mouseLeave</a> · <a href="#w-openfield">openField</a> · <a href="#w-closefield">closeField</a> · <a href="#w-exitfield">exitField</a> · <a href="#w-focusgained">focusGained</a> · <a href="#w-focuslost">focusLost</a> · <a href="#w-menupick">menuPick</a> · <a href="#w-linkclicked">linkClicked</a> · <a href="#w-selectionchanged">selectionChanged</a> · <a href="#w-nodeexpanded">nodeExpanded</a> · <a href="#w-nodecollapsed">nodeCollapsed</a> · <a href="#w-mousedoubleup">mouseDoubleUp</a> · <a href="#w-opencard">openCard</a> · <a href="#w-closecard">closeCard</a> · <a href="#w-newcard">newCard</a> · <a href="#w-deletecard">deleteCard</a> · <a href="#w-opennotification">openNotification</a> · <a href="#w-backkey">backKey</a> · <a href="#w-resizecard">resizeCard</a> · <a href="#w-cardpicturetaken">cardPictureTaken</a> · <a href="#w-cardpicturecancel">cardPictureCancel</a> · <a href="#w-cardpicturenote">cardPictureNote</a> · <a href="#w-openrecord">openRecord</a> · <a href="#w-closerecord">closeRecord</a> · <a href="#w-newrecord">newRecord</a> · <a href="#w-deleterecord">deleteRecord</a> · <a href="#w-openhyperview">openHyperView</a> · <a href="#w-closehyperview">closeHyperView</a> · <a href="#w-openstack">openStack</a> · <a href="#w-closestack">closeStack</a> · <a href="#w-appmenupick">appMenuPick</a></p>
+<h3 id="w-cantexport">cantExport<small>property</small></h3>
+<pre class="syntax"><code>the cantExport of this card
+the cantExport of card &lt;name&gt;
+the cantDelete of card &lt;name&gt;</code></pre>
+<p>true when the Card is protected against export (card properties › Can't Export, group Zustand): it never leaves this Stack - no Card-Package (copy card, export on the command line), no Stack built from it on the command line, no preview picture (a tile shows only its name and about), no picture for the test run, no line in errorLog().</p>
+<div class="label">Example</div><pre><code>if the cantExport of card "Testers" then put "stays on this computer" into field "Hint"</code></pre>
+<ul class="notes"><li>Only a person sets or removes it, by hand in Programmer Mode. set the cantExport of … is always a runtime error; a Card-Package never sets or removes it (a replaced Card keeps it).</li><li>Use it for Cards with personal data (names, addresses) - they stay on the computer where they were entered.</li></ul>
+<p class="see">See also: <a href="#w-ownwindow">ownWindow</a>, <a href="#w-errorlog">errorLog</a></p>
+<h3 id="w-ownwindow">ownWindow<small>property</small></h3>
+<pre class="syntax"><code>the ownWindow of this card
+the ownWindow of card &lt;name&gt;
+set the ownWindow of this card to true|false
+set the ownWindow of card &lt;name&gt; to true|false</code></pre>
+<p>true when the Card opens in its own window on the desktop (set in Programmer Mode › Card › Ausrichtung › Eigenes Fenster, "ownWindow": true in the layout of a Card-Package, or with set - also for another Card of the Stack).</p>
+<div class="label">Example</div><pre><code>set the ownWindow of card "Logikrätsel" to false
+if the ownWindow of this card then put "(own window)" into field "Hinweis"</code></pre>
+<ul class="notes"><li>In Programmer Mode ownWindow does not apply: go to card, Stack › Cards, links and Home open every Card in the main window, so it can be edited there (also this property).</li><li>In the window the small button next to the pin (Open in the main window) closes the window and shows the Card in the main window.</li><li>Tablet and command line: the Card is shown like any other.</li></ul>
+<p class="see">See also: <a href="#w-open-card-in-window">open card in window</a></p>
+<h2 id="k-events">Events</h2><p class="see"><a href="#w-mouseup">mouseUp</a> · <a href="#w-mousedown">mouseDown</a> · <a href="#w-mouseenter">mouseEnter</a> · <a href="#w-mousewithin">mouseWithin</a> · <a href="#w-mouseleave">mouseLeave</a> · <a href="#w-openfield">openField</a> · <a href="#w-closefield">closeField</a> · <a href="#w-exitfield">exitField</a> · <a href="#w-focusgained">focusGained</a> · <a href="#w-focuslost">focusLost</a> · <a href="#w-menupick">menuPick</a> · <a href="#w-linkclicked">linkClicked</a> · <a href="#w-selectionchanged">selectionChanged</a> · <a href="#w-nodeexpanded">nodeExpanded</a> · <a href="#w-nodecollapsed">nodeCollapsed</a> · <a href="#w-mousedoubleup">mouseDoubleUp</a> · <a href="#w-opencard">openCard</a> · <a href="#w-closecard">closeCard</a> · <a href="#w-newcard">newCard</a> · <a href="#w-deletecard">deleteCard</a> · <a href="#w-opennotification">openNotification</a> · <a href="#w-backkey">backKey</a> · <a href="#w-resizecard">resizeCard</a> · <a href="#w-mainwindowchanged">mainWindowChanged</a> · <a href="#w-resetstackrequested">resetStackRequested</a> · <a href="#w-cardpicturetaken">cardPictureTaken</a> · <a href="#w-cardpicturecancel">cardPictureCancel</a> · <a href="#w-cardpicturenote">cardPictureNote</a> · <a href="#w-openrecord">openRecord</a> · <a href="#w-closerecord">closeRecord</a> · <a href="#w-newrecord">newRecord</a> · <a href="#w-deleterecord">deleteRecord</a> · <a href="#w-openhyperview">openHyperView</a> · <a href="#w-closehyperview">closeHyperView</a> · <a href="#w-openstack">openStack</a> · <a href="#w-closestack">closeStack</a> · <a href="#w-appmenupick">appMenuPick</a></p>
 <h3 id="w-mouseup">mouseUp<small>event</small></h3>
 <pre class="syntax"><code>on mouseUp
   …
@@ -814,7 +891,7 @@ end linkClicked</code></pre>
 <pre class="syntax"><code>on selectionChanged
   …
 end selectionChanged</code></pre>
-<p>The user changed the selection (not when a script does). For a Tree, the value is the path of the selected node. Sent by: List, Tree.</p>
+<p>The user changed the selection (not when a script does). For a Tree, the value is the path of the selected node. The selection of a List belongs to the record of a Card Index: if selectionChanged goes to another record (go to record id r), the line the user clicked stays selected there; openRecord may set it again (put the recordId into list "x"). Sent by: List, Tree.</p>
 <div class="label">Example</div><pre><code>on selectionChanged
   -- your reaction
 end selectionChanged</code></pre>
@@ -908,6 +985,24 @@ end resizeCard</code></pre>
 <div class="label">Example</div><pre><code>on resizeCard
   -- your reaction
 end resizeCard</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-mainwindowchanged">mainWindowChanged<small>event</small></h3>
+<pre class="syntax"><code>on mainWindowChanged
+  …
+end mainWindowChanged</code></pre>
+<p>(Build 374) Only for a Card in its own window: something ran in the main window (a click, going to a Card, a pending message …). Look whether what the window shows is still current, for example a heading that depends on a choice made on another Card. Only the script of the Card in the window gets it, and only if it has a handler; several runs in a row give one message. Runs in the window itself do not send it. Keep the handler short: it runs after every run of the main window. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on mainWindowChanged
+  -- your reaction
+end mainWindowChanged</code></pre>
+<p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
+<h3 id="w-resetstackrequested">resetStackRequested<small>event</small></h3>
+<pre class="syntax"><code>on resetStackRequested
+  …
+end resetStackRequested</code></pre>
+<p>(Build 373) The user chose menu ≡ › Stack zurücksetzen … (reset Stack), or the way to it in the notice at start, before the app asks its own question. It comes by dispatch (Card → Stack → modules) with no parameters. Ask the user yourself if something would be lost (the Testerfassung module: a test run that has not been sent) and return "cancel" to stop the reset; return nothing to let the app go on. No handler, or a runtime error: the app goes on. Sent by: Card.</p>
+<div class="label">Example</div><pre><code>on resetStackRequested
+  -- your reaction
+end resetStackRequested</code></pre>
 <p class="see">See also: <a href="#w-on">on</a>, <a href="#w-pass">pass</a></p>
 <h3 id="w-cardpicturetaken">cardPictureTaken<small>event</small></h3>
 <pre class="syntax"><code>on cardPictureTaken
@@ -1020,13 +1115,13 @@ end appMenuPick</code></pre>
 <h2 id="k-words">Words</h2><p class="see"><a href="#w-it">it</a> · <a href="#w-the-result">the result</a> · <a href="#w-me">me</a> · <a href="#w-the-target">the target</a> · <a href="#w-the-date">the date</a> · <a href="#w-the-clicktag">the clickTag</a> · <a href="#w-data-image">data:image</a> · <a href="#w-global">global</a></p>
 <h3 id="w-it">it<small>word</small></h3>
 <pre class="syntax"><code>it</code></pre>
-<p>Set by some commands: the label of the button clicked in an answer dialog, the id of the Card made by new card like …, handled/unhandled/passed after dispatch.</p>
+<p>Set by some commands: the label of the button clicked in an answer dialog, the input of ask password, the answer of post, the id of the Card made by new card like …, handled/unhandled/passed after dispatch.</p>
 <div class="label">Example</div><pre><code>answer "Go on?" with "No" or "Yes"
 if it = "Yes" then go to next card</code></pre>
 <p class="see">See also: <a href="#w-answer">answer</a>, <a href="#w-dispatch">dispatch</a>, <a href="#w-new-card">new card</a>, <a href="#w-the-result">the result</a></p>
 <h3 id="w-the-result">the result<small>word</small></h3>
 <pre class="syntax"><code>the result</code></pre>
-<p>The value of the last function or command call, or the reason why the last url request failed.</p>
+<p>The value of the last function or command call, or the reason why the last url or post request failed.</p>
 <div class="label">Example</div><pre><code>println the result</code></pre>
 <p class="see">See also: <a href="#w-return">return</a>, <a href="#w-it">it</a></p>
 <h3 id="w-me">me<small>word</small></h3>
@@ -1072,7 +1167,7 @@ set the drawing of button "Pictures" to d</code></pre>
 <p>SLIM has no global variables on purpose - they hide side effects.</p>
 <ul class="notes"><li>For a value kept between handlers of one script: local. For data shared between objects: a field, the card's data or the data store.</li></ul>
 <p class="see">See also: <a href="#w-local">local</a></p>
-<h2 id="k-test-commands">Test commands</h2><p class="see"><a href="#w-click">click</a> · <a href="#w-type">type</a> · <a href="#w-choose">choose</a> · <a href="#w-expect">expect</a></p>
+<h2 id="k-test-commands">Test commands</h2><p class="see"><a href="#w-click">click</a> · <a href="#w-type">type</a> · <a href="#w-choose">choose</a> · <a href="#w-reply">reply</a> · <a href="#w-reply-url">reply url</a> · <a href="#w-expect">expect</a></p>
 <h3 id="w-click">click<small>test command</small></h3>
 <pre class="syntax"><code>click &lt;object&gt; [at "x,y"]
 doubleclick &lt;object&gt;
@@ -1092,6 +1187,21 @@ choose &lt;path or shown text&gt; in tree &lt;name&gt;</code></pre>
 <p>In a test: selects a line of a List or a node of a Tree like the user (selectionChanged follows). In a Tree only visible nodes can be chosen.</p>
 <div class="label">Example</div><pre><code>choose "Berlin" in list "Cities"</code></pre>
 <p class="see">See also: <a href="#w-expand-node">expand node</a>, <a href="#w-expect">expect</a></p>
+<h3 id="w-reply">reply<small>test command</small></h3>
+<pre class="syntax"><code>reply &lt;text&gt;</code></pre>
+<p>In a test: answers the next answer (the label of a button) or ask password (the input; empty = cancel). Write it before the step that asks.</p>
+<div class="label">Example</div><pre><code>reply "Delete"
+click button "Remove"</code></pre>
+<ul class="notes"><li>An answer without reply makes the test fail.</li></ul>
+<p class="see">See also: <a href="#w-answer">answer</a>, <a href="#w-ask">ask</a>, <a href="#w-reply-url">reply url</a></p>
+<h3 id="w-reply-url">reply url<small>test command</small></h3>
+<pre class="syntax"><code>reply url &lt;beginning of the address&gt; with &lt;answer&gt;
+reply url &lt;beginning of the address&gt; with error &lt;reason&gt;</code></pre>
+<p>In a test: a stand-in for a service. The next post or url to an address that begins like this gets this answer (in it), or fails with this reason (in the result) - nothing goes to the network.</p>
+<div class="label">Example</div><pre><code>reply url "https://tester.liminal-space.pro/admin/api/link" with antwort
+click button "Send"</code></pre>
+<ul class="notes"><li>Each reply url answers once; several are used in order. The Stack's permission for the host is not needed for a stand-in.</li></ul>
+<p class="see">See also: <a href="#w-post">post</a>, <a href="#w-url">url</a>, <a href="#w-reply">reply</a></p>
 <h3 id="w-expect">expect<small>test command</small></h3>
 <pre class="syntax"><code>expect &lt;condition&gt; [else &lt;message&gt;]</code></pre>
 <p>In a test: the test fails if the condition is false.</p>

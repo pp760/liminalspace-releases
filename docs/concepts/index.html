@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts · Liminal Space – apps made from Cards</title>
+<meta name="description" content="Room, Stack, Card, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
+<meta property="og:title" content="Concepts · Liminal Space – apps made from Cards">
+<meta property="og:description" content="Room, Stack, Card, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › Concepts</div><h1>Concepts</h1><div class="meta">Generated from Liminal Space 1.0.374 · 11 Dec 2026 · <a href="liminal-space-concepts.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#r-room">The Room</a><a href="#r-stack">The Stack</a><a href="#r-karte">The Card</a><a href="#r-elemente">UI Elements</a><a href="#r-scripting">Scripting with SLIM</a><a href="#r-modi">Modes</a><a href="#r-testmodus">Test Mode</a><a href="#r-ki">The role of AI</a><a href="#r-plugins">About Plugins</a></nav><h2 id="r-room">The Room</h2><p>The Room is your workplace on this device.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>The Room is your workplace on this device: it holds your <a href="#r-stack">Stacks</a>, knows who is signed in and what this user may do. A Room can hold many Stacks; exactly one is open at a time.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>Through the Room you find your Stacks again, and it protects the tools for building: only someone with the programmer right opens Programmer Mode (see <a href="#r-modi">Modes</a>). Which Stack is open and where it lives is shown by ≡ › Über Liminal Space › ⓘ Details.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>On start Liminal Space opens the Stack you used last. Früheren Stand öffnen … (open an earlier state) in the menu ≡ picks another Stack folder of the Room; Liminal Space then restarts. Anmelden (sign in) in the menu ≡ changes the user (see Using Liminal Space). Signing in decides who may do what inside Liminal Space – it does not protect the files.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="the-level-room">the level Room</h4>
+<p>At the top of Programmer Mode there are four levels: Room, Stack, Card and Children. The level Room shows the groups Room (the folder), Stacks (all Stacks of the Room), Benutzer (who is signed in, with the role), Sitzung (session), Benutzer des Rooms (users of the Room) and Einstellungen (settings).
+For example:</p>
+<pre><code>if the userLevel &gt;= 5 then show button "Bearbeiten"
+put the user into field "Angemeldet"</code></pre>
+<h4 id="users-in-a-script">users in a Script</h4>
+<p>Every user has a role: user or programmer. A Script reads it with the user and the userLevel (2 = user, 5 = programmer); it cannot set it. On signing in and out the Stack receives login or logout. For example: if the userLevel &lt; 5 then hide button "Edit"</p>
+<h4 id="passkey">passkey</h4>
+<p>Under Room › Benutzer a user sets up a passkey with Windows Hello. After that the Room starts as a guest, and signing in asks for fingerprint, face or PIN.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>The Room is the folder Liminal Space in your user folder. room.properties holds the id of the Room, the Stack opened last and the public keys of the passkeys. Under Stacks every Stack has a folder, under Cache lie the preview pictures of the Cards. The program lives elsewhere; if a folder Room lies next to it, that is the Room of this copy (portable).</p>
+<h3 id="planned">Planned</h3>
+<p>Planned are a chooser for Stacks with templates, an inbox of the Room itself and a HomeStack. Later a service platform is to connect the Rooms of a domain – with shared data and messages. Today every Room works on its own.</p>
+<h2 id="r-stack">The Stack</h2><p>A Stack is an application in Liminal Space – a collection of Cards.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>A Stack holds <a href="#r-karte">Cards</a> with their data, resources such as pictures, tables and texts, and a Script that applies to all Cards. It lives in a folder of its own in your <a href="#r-room">Room</a> and has an id and a version.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>A Stack bundles applications that are delivered together – this one for example the calculator, the puzzles and this documentation. Its overview is the Home Card: the Stack starts with it, and it shows every app as a tile.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>You move between its Cards with the tiles of the overview, the menu ≡ › Apps and links like these. The Stack saves what you enter. Name and version are shown by ≡ › Über Liminal Space › ⓘ Details; Kopieren (copy) puts everything for feedback on the clipboard. Stack zurücksetzen … (reset) starts again with the Stack as Liminal Space brings it – in a new folder. Früheren Stand öffnen … (open an earlier state) brings back another state. Nothing is deleted.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="properties">Properties</h4>
+<p>On the level Stack the tab Properties shows the groups Identität (name, id, version, origin), Laufzeit (runtime), Netzzugriff (allowed hosts), Datenverbindungen (data connections) and Anwendung – whether the Stack starts clean, whether it saves automatically, and the Home Card.</p>
+<h4 id="script-and-modules">Script and modules</h4>
+<p>The Stack Script applies to all Cards: messages no Card handles arrive here, for example openStack. Functions such as appMenu (the entries of ≡ › Apps) and stackLanguage (the language of the overview) live here. Central code goes into modules; on the message path they come after the Stack Script.
+For example:</p>
+<pre><code>function appMenu
+  put "Rätsel/Labyrinth" &amp; tab &amp; "Labyrinth" into m
+  put cr &amp; "Dokumentation/Stack" &amp; tab &amp; "record stack of card Dokumentation" after m
+  return m
+end appMenu</code></pre>
+<h4 id="resources-processes-cards">Resources, processes, Cards</h4>
+<p>The tab Ressourcen shows pictures, CSV tables and texts of the Stack and, before deleting, where they are used. Prozesse shows running handlers and pending messages (send … in 500 milliseconds), each one can be stopped. Cards lists all Cards. A module with requires connects a <a href="#r-plugins">plugin</a>.</p>
+<h4 id="building-blocks">building blocks</h4>
+<p>A Stack can be built from Card-Packages: lsc build takes the building blocks of a list in their order and writes a new Stack – this is how the Stacks for the tablet and the demo come about. Deliveries arrive through the <a href="#r-ki">inbox</a> and count only when a person accepts them.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>Everything the Stack is – Cards with their data, resources, Stack Script and modules – lives in one SQLite file, liminalspace.db, in the folder of the Stack. Beside it lie room/ with the data store (tables Scripts create with sql) and the data connections, plugins/ with the plugins and claude/ with the inbox.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned is a protection level: a protected Stack will no longer let you read its Scripts. Also themes that set the look in one place, and messages between Stacks through a service platform.</p>
+<h2 id="r-karte">The Card</h2><p>A Card is one screen of the Stack – with everything you see on it.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>A Card is a screen with <a href="#r-elemente">UI elements</a> – Buttons, Fields, Lists, drawings – and a Script that decides what happens when it opens and on every click. Cards that belong together form a group, such as the puzzles or this documentation.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>Every app of a Stack consists of Cards: the calculator is a Card, so is the labyrinth. A Card can carry many Records – then it is called a Card Index: design and Script exist once, the values per Record, for example per case of the PV registration.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>You open a Card through the overview, the menu ≡ › Apps or a link; ← takes you back to the Card you came from. When you leave a Card, everything stays as you left it – input, selection, Record. In a Card Index you page through the Records without leaving the Card.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="properties">Properties</h4>
+<p>On the level Card, Properties shows the groups Identität (title, group, id), Zustand (Locked, Marked, Can't Delete, Browsable), Hintergrund (colour, picture), Blatt und Scrollen (own size, scroll bars) and Zoom. Below them the meaning (about): "As … I do …, so that …".
+For example:</p>
+<pre><code>on openCard
+  put the name of this card into field "Titel"
+end openCard
+
+on openRecord
+  put the recordNumber &amp; " / " &amp; the number of records into field "Seite"
+end openRecord</code></pre>
+<h4 id="script-and-messages">Script and messages</h4>
+<p>The Card Script receives openCard and closeCard when the Card opens and is left, in a Card Index openRecord and closeRecord, and the clicks of its objects that they do not handle themselves. Principle: openCard shows the state, it does not reset it. For example: go to card "Rechner"</p>
+<h4 id="elements-resources-gherkin-test">Elements, resources, Gherkin, test</h4>
+<p>Elemente lists the objects of the Card, Ressourcen the pictures and files that belong to it alone. Gherkin describes what the Card should do, Test holds the test Script; <a href="#r-testmodus">Test Mode</a> plays it.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>A Card consists of a layout (objects, Script, test Script, Gherkin) and data (values of the Fields, selection of the Lists – in a Card Index per Record). Both live in the file of the Stack. The preview picture the app takes when you leave a Card lives in the cache – not in the Stack.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned are Card layouts per device – one Card arranged differently on the desktop and the tablet – and selecting several objects at once in Programmer Mode.</p>
+<h2 id="r-elemente">UI Elements</h2><p>Every Card is made of a few building blocks – for each, where you can see it.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>UI elements are the objects of a <a href="#r-karte">Card</a>: Button, Field, List, Tree and HyperView, plus drawings on a Button. Each has a name, a meaning, a Script and properties such as position, colour and font.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>You operate every app with them: Buttons trigger, Fields show and take text, Lists offer a choice, HyperViews show parts that appear on many Cards. Every link below leads to a real object and briefly highlights it.</p>
+<h3 id="how-you-work-with-it-button">How you work with it: Button</h3>
+<p>A Button does something when you click or tap it – for example the key C. It can also carry a picture: the tiles of the overview are Buttons.</p>
+<h3 id="how-you-work-with-it-field">How you work with it: Field</h3>
+<p>A Field takes your input – for example the depth of the fractals – or shows text; then it is locked, like the code area of a learning Card or this text.</p>
+<h3 id="how-you-work-with-it-list">How you work with it: List</h3>
+<p>A List offers lines to choose from – as a dropdown like the size of the labyrinth or as a table with columns like the best times.</p>
+<h3 id="how-you-work-with-it-tree">How you work with it: Tree</h3>
+<p>A Tree shows nested data to open and close, like folders and files. On this device there is no Card with a Tree (yet).</p>
+<h3 id="how-you-work-with-it-hyperview">How you work with it: HyperView</h3>
+<p>A HyperView shows another Card in a frame – like a window in the Card. This way a part appears on many Cards, for example the HyperView H1 of a learning Card. A typical part is a toolbar: a bar of Buttons that sits as a HyperView on every Card of an app – change it once, and it changes everywhere.</p>
+<h3 id="how-you-work-with-it-drawing">How you work with it: Drawing</h3>
+<p>A Button can carry a drawing a Script creates: charts, game boards, process pictures – for example the board of the labyrinth. A click on a shape can trigger something itself.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="children">Children</h4>
+<p>On the level Children you select an object, move it and change its size. Properties shows Identität (name, kind) and per kind: Darstellung, Schrift, Bild and Zeichnung for a Button, Eingabe and Verhalten (Lock Text, scrolling) for a Field, Quelle and Regeln for a Tree. Order sets the order.
+For example:</p>
+<pre><code>on mouseUp
+  put the value of field "Eingabe" * 2 into field "Ergebnis"
+end mouseUp</code></pre>
+<h4 id="messages">Messages</h4>
+<p>Objects receive mouseDown, mouseUp and mouseDoubleUp, Fields openField and closeField, Lists and Trees selectionChanged, a Field with a link linkClicked. What an object does not handle travels on along the <a href="#r-scripting">message path</a>: object, HyperView, Card, Stack. For example: on mouseUp</p>
+<h4 id="values-and-properties">Values and properties</h4>
+<p>the value of field and the value of list read, put … into field writes, set the visible, enabled or textSize of … changes properties. A link in the text of a locked Field is written [object reference, "shown text"]; the shownText is what the user sees. For example: put the value of list "Groesse" into g</p>
+<h4 id="hyperview-and-drawing">HyperView and drawing</h4>
+<p>Objects in a HyperView are addressed with … of hyperview "H1". A drawing is made with draw on button "Brett" … end draw; tag makes its shapes clickable, and the clickTag tells in mouseUp which one was hit.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>Properties and Script of an object belong to the layout of the Card, its value – the text of a Field, the selection of a List – to the data of the Card, in a Card Index per Record. With text for all Records (sharedText) the text of a Field belongs to the design.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned are themes that set the look of all objects in one place, a configurable frame for all objects and a visible reaction to mouseDown.</p>
+<h2 id="r-scripting">Scripting with SLIM</h2><p>SLIM is the language in which Cards say what they do. You can read it before you write it.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>SLIM is a scripting language in readable English, close to HyperTalk: put 3 into x, go to card "Summary". A Script belongs to an object, to a <a href="#r-karte">Card</a> or to the <a href="#r-stack">Stack</a> and consists of handlers – one piece of code for each message such as mouseUp or openCard.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>Without a Script a Card only shows something. With a Script it calculates, checks input, goes to other Cards, draws charts and reads data. Because SLIM is short and readable, you can see what a Script does – also one an <a href="#r-ki">AI</a> wrote.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>At the bottom of the window is the Script Console: type a line of SLIM there and see the result at once; println writes here. The built-in help is called explain: explain send explains a command with its form, an example and notes, explain alone lists all topics – the same entries make up the SLIM reference. Errors while a Script runs go to the log: the button „Protokoll“ (log) in the bar at the top then turns into „⚠ 1 Fehler“ (1 error), and a click shows Card, object, handler and line.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="handlers-functions-variables">handlers, functions, variables</h4>
+<p>The tab Script of every level opens the Script Editor. on mouseUp … end mouseUp handles a message; function gross n … return n * 1.19 … end gross computes a value you call with gross(100). Variables come into being with put … into; local at the top of a Script keeps a value across handlers. A Button calculates and moves on:</p>
+<pre><code>on mouseUp
+  put the value of field "Net" into net
+  put net * 1.19 into field "Gross"
+  go to card "Summary"
+end mouseUp</code></pre>
+<h4 id="the-message-path">the message path</h4>
+<p>A message goes first to the object it concerns, then on: object → HyperView → Card → Stack Script → modules. The first matching handler takes it; with pass it hands the message on. send sends a message to a target – if no handler is found, that is an error. dispatch is for extension points nobody has to handle. <a href="#r-plugins">Plugins</a> are not part of the path: they bring functions and events.</p>
+<h4 id="values-and-text">values and text</h4>
+<p>the value of field "Net" reads a Field; field "Net" alone works too. Parts of a text are called chunks: line 2 to 4 of s, item 3 of z, word 1 of t – read, replace and delete them. Which objects there are is explained in <a href="#r-elemente">UI Elements</a>.</p>
+<h4 id="reading-code-not-changing-it">reading code, not changing it</h4>
+<p>the script of button "Calculate" returns the code of an object, in every mode. A Script can never change a Script: set the script of … is always an error. Read yes, change never – so it stays clear who changed what.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>The Script of an object and the Card Script belong to the layout of the Card, the Stack Script and the modules to the Stack – all as text in the file of the Stack. Values of local variables are not stored; what has to stay belongs in Fields, Lists or the data store.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned are Programmer Mode on the tablet, an AI console that writes a Script from your description, and a protection level: a protected Stack will then no longer let you read its Scripts.</p>
+<h2 id="r-modi">Modes</h2><p>Liminal Space knows several ways of working. Who may do what, and why?</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>A mode decides what you can do with a Card: use it (User Mode), design and program it (Programmer Mode) or run its tests (Test Mode). Which modes you may open depends on your role in the <a href="#r-room">Room</a>.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>Users work only in User Mode – so nothing can be rebuilt by accident. Whoever builds Cards switches to Programmer Mode and checks in Test Mode that everything still works.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>Liminal Space starts in User Mode. Clean User Mode (F11 or Ctrl+Shift+U) shows only the Card, without bars and console – for demonstrations. With the programmer right the switch at the top changes to Programmer Mode, Ctrl+Shift+T opens Test Mode.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="levels-and-tabs">levels and tabs</h4>
+<p>Programmer Mode has four levels: <a href="#r-room">Room</a>, <a href="#r-stack">Stack</a>, <a href="#r-karte">Card</a> and <a href="#r-elemente">Children</a>. Each shows the tabs Properties, Data and Script and some of its own. Besides: the <a href="#r-scripting">Script Console</a> with a menu of commands, and the <a href="#r-ki">inbox</a> for deliveries.</p>
+<h4 id="test-mode">Test Mode</h4>
+<p>A Card carries Gherkin (what it should do) and a test Script (how that is checked); Test Mode plays the tests with a ghost mouse. How you write and run tests is explained in the chapter <a href="#r-testmodus">Test Mode</a>.</p>
+<h4 id="role-and-device-in-a-script">role and device in a Script</h4>
+<p>the userLevel (2 = user, 5 = programmer) and the platform (windows, android …) let a Card behave differently per role and device – this documentation shows other sections on the tablet than on the desktop this way. In a test, set the platform to "android" plays the tablet.
+For example:</p>
+<pre><code>on openCard
+  set the visible of button "Bearbeiten" to the userLevel &gt;= 5
+  set the visible of button "Drucken" to the platform &lt;&gt; "android"
+end openCard</code></pre>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>The Stack does not store the mode: Liminal Space starts in User Mode. Whether full screen is on, the device remembers. The results of the Card-Tests live in the data store of the Stack (see <a href="#r-testmodus">Test Mode</a>).</p>
+<h3 id="planned">Planned</h3>
+<p>Planned are Programmer Mode on the tablet and an AI that builds inside Liminal Space itself and corrects itself from parse errors and tests. Today it builds from outside and delivers through the inbox – see <a href="#r-ki">The role of AI</a>.</p>
+<h2 id="r-testmodus">Test Mode</h2><p>A Card can carry its own tests – Test Mode plays them. So you notice at once when a change breaks something else.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>A <a href="#r-karte">Card</a> <strong>can</strong> carry tests – it does not have to. A Card-Test then has two parts: Gherkin scenarios say in plain language what the Card should do ("When I enter 100 and press Calculate, 119 appears"). The test Script says in SLIM how that is checked. Test Mode runs the tests and shows for each one: passed, failed, aborted or skipped.
+In the demo Stack many Cards have tests, but not all. Which ones, you see in Programmer Mode under Stack › „Cards“: every Card with a test Script shows „Tests ✓“.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>A Stack grows, and a change in one place can break another. Tests check everything again after every change – faster and more thoroughly than you could by hand. They are also a description: whoever reads the scenarios knows what a Card must be able to do. When an <a href="#r-ki">AI</a> delivers a Card, its tests come with it.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>≡ › „Testmodus …“ (Test Mode) or Ctrl+Shift+T opens the page Test of the console. There you choose what runs – this Card, its group or the whole Stack – and how: with the ghost mouse „langsam“ (slow) or „schnell“ (fast), which clicks and types where you can watch it, or „ohne Maus“ (without mouse). „▶ Alle ausführen“ (run all) starts, „■ Stopp (Esc)“ stops. A skipped test (grey) reports a missing precondition, not an error. In Programmer Mode you also start the tests where they are: Card › Test › „▶ Tests dieser Card“ (tests of this Card) or Stack › „Cards“ › „▶ Alle Tests des Stacks“ (all tests of the Stack). You can try this with the test cases W-30 to W-32 of the test plan.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="gherkin-and-test-script">Gherkin and test Script</h4>
+<p>On the level Card every Card has the tabs Gherkin and Test – empty until someone writes scenarios and tests. Every handler in the test Script whose name begins with test is a test; a comment with Scenario above it gives it its title. If the Gherkin is newer than the test Script, the tab warns you.
+For example:</p>
+<pre><code>/* Scenario: net becomes gross */
+on testGross
+  type "100" into field "Net"
+  click button "Calculate"
+  expect the value of field "Gross" = "119"
+end testGross</code></pre>
+<h4 id="commands">commands</h4>
+<p>click, type, choose and key take the same way as a user: focus, messages, message path. expect checks and names both sides when it fails; reply answers the next question, skip skips with a reason.</p>
+<h4 id="every-test-starts-the-same">every test starts the same</h4>
+<p>Before every test Liminal Space resets Cards, data and data store to the state before the run. A test sets up its starting state itself – like the <em>Given</em> of a scenario – and leaves nothing behind: it changes no data.</p>
+<h4 id="where-else-tests-run">where else tests run</h4>
+<p>The same tests run without a user interface on the command line (lsc test) and every night in the build pipeline on freshly built Stacks. That is why a change does not break something elsewhere unnoticed.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>Gherkin and test Script belong to the layout of the Card; they travel with it when the Card is copied or delivered as a Card-Package. The results of every run live in the data store of the Stack (tables test_run and test_result) – the page Test shows the latest runs; „JUnit speichern …“ (save JUnit) writes them for other tools.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned is Test Mode on the tablet, together with Programmer Mode there. The AI console is to deliver the matching tests with every change and correct itself against them.</p>
+<h2 id="r-ki">The role of AI</h2><p>An AI helps build – you do not need it to run anything. <strong>AI builds – it does not run.</strong></p>
+<h3 id="what-is-it">What is it?</h3>
+<p>Building and maintaining an application can be done by an AI: it writes <a href="#r-karte">Cards</a>, <a href="#r-scripting">Scripts</a> and tests. Running it needs no AI at all. There are no AI agents at runtime and no subscription; your apps work offline and behave predictably.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>You describe what an app should do and get a finished delivery you can check. SLIM fits this: a Card is a small unit an AI can write reliably and a person can check quickly. You can read what the AI wrote before you rely on it – and the tests of the Card are part of the delivery (<a href="#r-testmodus">Test Mode</a>).</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>Today an AI – Claude Code – works from outside: it reads the Stack, writes Cards, Scripts and tests and delivers a Card-Package into the inbox. A person sees what would change and accepts or rejects it. The last acceptance can be undone once.</p>
+<h3 id="the-inbox">The inbox</h3>
+<p>When a delivery arrives, the bar at the top shows „📥 1 Lieferung(en) von Claude“ (1 delivery from Claude); otherwise ≡ › „Eingang …“ (inbox) opens it (only with the programmer right). For each Card-Package the inbox shows the result of the check and what would change: new and replaced Cards, objects, differences in the Scripts, resources, changed data. „Annehmen“ (accept) first saves the current state, makes a backup and takes over the package as a whole – only if the check found no errors. „Ablehnen“ (reject) changes nothing. „Zurücknehmen“ (undo) brings back the state from before the last acceptance; whatever changed since then is lost.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="knowledge-instead-of-guessing">knowledge instead of guessing</h4>
+<p>The AI does not have to guess the language: explain describes every command, function and event of SLIM, pluginInfo() the functions and events of the <a href="#r-plugins">plugins</a> of a Stack. You have the same knowledge in the Script Console.
+For example:</p>
+<pre><code>explain dispatch
+println pluginInfo()</code></pre>
+<h4 id="lsc-the-tool-of-the-ai">lsc – the tool of the AI</h4>
+<p>lsc is a command-line tool. It reads Stacks, checks Card-Packages (validate), builds Stacks from building blocks (build), runs a Card without a user interface (run) and runs its tests (test). It never changes an existing Stack. The AI works with it, and the build pipeline checks all Stacks with it every night. As a user or tester you do not need it.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>A Card-Package is a file (JSON) with Cards, Scripts, tests and resources. It lies in the inbox folder claude/inbox – „Ordner öffnen“ (open folder) in the inbox shows it; after it is accepted or rejected it moves to claude/done. The backup made before an acceptance lies in claude/backup, and claude/eingang.log records what became of every delivery.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned is an AI console on the desktop: you describe a change in words, and the result arrives as a Card-Package in the inbox. Later the AI is to be a service of the platform – the Room itself stays free of AI, and no key for an AI service is built into the app.</p>
+<h2 id="r-plugins">About Plugins</h2><p>A plugin gives Liminal Space abilities SLIM alone does not have.</p>
+<h3 id="what-is-it">What is it?</h3>
+<p>A plugin is a program part written in Kotlin. It brings functions and events that Scripts use like their own. It belongs to a <a href="#r-stack">Stack</a> and is connected through a module.</p>
+<h3 id="what-do-i-need-it-for">What do I need it for?</h3>
+<p>The workflow plugin runs processes step by step – for example the PV registration: whose turn it is, which deadline runs, what is allowed next. A BPMN file describes the process, the business logic stays in SLIM.</p>
+<h3 id="how-you-work-with-it">How you work with it</h3>
+<p>As a user you do not notice a plugin – the Card uses it. A person puts it as a file into the folder plugins next to the Stack; a Script cannot install a plugin. With the programmer right ≡ › Plugins neu laden (reload plugins) connects a new version without a restart. Only put plugins there from a source you trust.</p>
+<h3 id="in-programmer-mode">In Programmer Mode</h3>
+<h4 id="connecting">connecting</h4>
+<p>A module with requires (contract and major version, for example workflow/1) connects the plugin. pluginInfo() lists all plugins with their functions, parameters and events; explain wfStart explains a function. If the plugin is missing, the module reports Plugin fehlt (plugin missing).
+For example:</p>
+<pre><code>put wfStart("pv-anmeldung", "kwp=9,8") into pid
+put wfState(pid, "name") into field "Zustand"</code></pre>
+<h4 id="functions-and-events">functions and events</h4>
+<p>SLIM calls the functions like any function, for example put wfState(pid) into z. Events such as stateEntered arrive at the Card or the Stack – without a handler, without an error. An error of the plugin is a runtime error with the name of the contract in front.</p>
+<h4 id="data-of-the-plugin">data of the plugin</h4>
+<p>A plugin has tables of its own in the data store, for the workflow for example wf_instanz. Scripts read them with sql but change them only through the functions of the plugin.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>On the desktop the file of the plugin (JAR) lives in the folder plugins next to the Stack; on the tablet the workflow plugin is built into the app. The module that connects it lives in the Stack, its tables in the data store, process descriptions such as pv-anmeldung.bpmn as text resources of the Stack.</p>
+<h3 id="planned">Planned</h3>
+<p>Planned is a service platform with services for several Rooms – messages between Stacks, shared data. A plugin, in contrast, always runs in the Room that opened the Stack.</p><p class="note">Underlined terms lead to the Glossary.</p></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="../../faq/index.html">FAQ</a><a href="../../credits/index.html">Picture credits</a><a href="https://tester.liminal-space.pro/contact">Contact</a><a href="../../imprint/index.html">Imprint</a><a href="../../privacy/index.html">Privacy</a><span>No cookies, no tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>
