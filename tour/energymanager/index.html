@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyManager: Übersicht · Liminal Space – Apps aus Cards</title>
+<meta name="description" content="Was kostet der Strom eines Haushalts, und lohnen sich PV-Anlage, Akku und E-Auto? Du lernst, mit Annahmen zu rechnen und die Ergebnisse zu lesen – und am Desktop, wie Rechnen, Zeichnen und Daten aus dem Internet gebaut sind.">
+<meta property="og:title" content="EnergyManager: Übersicht · Liminal Space – Apps aus Cards">
+<meta property="og:description" content="Was kostet der Strom eines Haushalts, und lohnen sich PV-Anlage, Akku und E-Auto? Du lernst, mit Annahmen zu rechnen und die Ergebnisse zu lesen – und am Desktop, wie Rechnen, Zeichnen und Daten aus dem Internet gebaut sind.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a><header class="hdr"><div class="in"><a class="brand" href="../../de/index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../de/index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../tour/index.html" class="cur">Tutorial</a><span class="lang"><a href="../../index.html" hreflang="en" lang="en">EN</a> · <b>DE</b></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Tester werden</a><button class="theme" type="button" hidden aria-label="Hell und dunkel umschalten" title="Hell und dunkel umschalten"></button></nav><details class="burger"><summary aria-label="Menü">≡</summary><nav><a href="../../de/index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../tour/index.html" class="cur">Tutorial</a><a href="../../join/index.html">Tester werden</a><a href="../../index.html">English</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article tour" lang="de"><p class="tour-zurueck"><a href="../../tour/index.html">← Tutorial: die Apps</a></p><h1>EnergyManager: Übersicht</h1><div class="meta">Erzeugt aus Liminal Space 1.0.389 · <span lang="en">This tutorial is available in German only for now.</span></div><div class="embeds float-right" style="width:30%"><a class="tile" href="#r-energymanager"><img src="../../img/tutorial/tile-haus.png" alt="" loading="lazy"><b>Haus</b></a></div><p>Was kostet der Strom eines Haushalts, und lohnen sich PV-Anlage, Akku und E-Auto? Du lernst, mit Annahmen zu rechnen und die Ergebnisse zu lesen – und am Desktop, wie Rechnen, Zeichnen und Daten aus dem Internet gebaut sind.</p><h2 id="kennenlernen" class="tour-rolle">Kennenlernen</h2><ul><li><a href="#r-energymanager">EnergyManager: Was kostet mein Strom – und was lohnt sich?</a></li><li><a href="#r-energymanager-haushalt">EnergyManager: den eigenen Haushalt einrichten</a></li><li><a href="#r-energymanager-planen">EnergyManager: PV-Anlage, Akku und E-Auto planen</a></li><li><a href="#r-energymanager-begriffe">EnergyManager: Hintergrundwissen kurz erklärt</a></li></ul><h2 id="gebaut" class="tour-rolle">Wie sie gebaut ist</h2><p class="note">Diese Seiten führen in den <strong>Programmer Mode</strong> – dafür brauchst du Liminal Space unter Windows. Wie du die Testfassung bekommst, steht auf der Seite <a href="../../join/index.html">für Tester</a>.</p><ul><li><a href="#r-energymanager-aufbau">EnergyManager für Entwickler: Aufbau auf einen Blick</a></li><li><a href="#r-energymanager-daten">EnergyManager für Entwickler: Wo die Daten liegen</a></li><li><a href="#r-energymanager-rechnen">EnergyManager für Entwickler: Rechnen und Optimieren</a></li><li><a href="#r-energymanager-zeichnen">EnergyManager für Entwickler: Zeitleiste, Treppe und Kacheln zeichnen</a></li><li><a href="#r-energymanager-internet">EnergyManager für Entwickler: Daten aus dem Internet</a></li><li><a href="#r-energymanager-tests">EnergyManager für Entwickler: Tests mit Gherkin</a></li></ul><div style="clear:both"></div><section class="tour-seite"><h3 id="r-energymanager">EnergyManager: Was kostet mein Strom – und was lohnt sich?</h3><div class="embeds float-right" style="width:45%"><a class="tile" href="#r-energymanager"><img src="../../img/tutorial/tile-haus.png" alt="" loading="lazy"><b>Haus</b><span class="tile-about">Als Karte „Haus“ zeige ich einem Haushalt, was sein Strom kostet – je Raum, je Gerät und über den Tag – und was der dynamische Tarif mit verschobenen Startzeiten spart, damit er Optimierungspotenziale erkennt (Szenario 1 des EnergyManagers; Szenario 2 PV-Anlage, Szenario 3 Hausakku; die Wallbox folgt). Preise sind Endpreise brutto in ct/kWh: Sockel + max(Börsenpreis, 0) × 1,19, Börsenpreise = Day-Ahead DE/LU 2025, gemittelt je Jahreszeit und Stunde. Gerechnet wird auf vier Typtagen (Frühling 92, Sommer 92, Herbst 91, Winter 90 Tage); Geld in €, Energie in kWh.</span></a></div>
+<p><strong>Wozu dient diese App?</strong><br>
+Der EnergyManager bildet die Stromverbraucher eines ganzen Haushalts nach, Raum für Raum und Gerät für Gerät, mit realistischen Verbrauchswerten. Auf dieser Grundlage zeigt er, was der Strom kostet, und <strong>rechnet Maßnahmen durch</strong>, die die Gesamtkosten senken: Stromkosten und die Investition in Erzeugung (PV-Anlage) und Speicher (Akku).</p>
+<div class="clear"></div>
+<p><strong>Welche Fragen beantwortet er?</strong></p>
+<ul><li>Wie viel Strom braucht dieser Haushalt an einem durchschnittlichen Tag? Je Jahreszeit gibt es einen <abbr class="tip" tabindex="0" title="Ein durchschnittlicher Tag einer Jahreszeit (Frühling, Sommer, Herbst, Winter) mit 24 Stundenwerten. Die App rechnet mit vier Typtagen statt mit 365 einzelnen Tagen.">Typtag</abbr>.</li><li><strong>Wann</strong> über den Tag wird der Strom gebraucht (Verbrauchsprofil)?</li><li>Welche Geräte kann man zeitlich verschieben, z. B. Waschmaschine, Trockner, Geschirrspüler, Warmwasser?</li><li>Was kostet eine kWh zu einer bestimmten Stunde in einem</li></ul>
+<p><span class="ind"><abbr class="tip" tabindex="0" title="Ein Tarif, dessen Preis sich stündlich nach der Strombörse richtet. Am Vortag weiß man die Preise für die nächsten 24 Stunden.">dynamischen Stromtarif</abbr>?</span></p>
+<ul><li>Lohnt sich ein dynamischer Tarif für mich?</li><li>Lohnt sich eine PV-Anlage, und welche Art: Süd, Ost-West, Solarzaun?</li><li>Lohnt sich ein Akku, und wie groß sollte er sein?</li><li>Was bedeutet ein E-Auto für die Gesamtkosten, und wie lädt man es am günstigsten?</li></ul>
+<p><strong>Was sieht man?</strong></p>
+<ul><li><strong>Das Haus</strong> mit zehn Räumen. Die Farbe eines Raums zeigt seine Stromkosten je Monat: hell günstig, kräftig teuer. In jedem Raum stehen seine Geräte als Symbole; ein blauer Rand heißt: Dieses Gerät ist <strong>verschiebbar</strong>.</li><li><strong>Kacheln</strong> mit dem Ergebnis: Stromkosten je Monat, Ersparnis je Jahr, Gesamtkosten mit Kapitalkosten. Dazu Kacheln zu Verbrauch, Eigenverbrauch, Netzbezug, PV-Anlage, Akku und E-Auto.</li><li><strong>Die Zeitleiste</strong>: für den gewählten Typtag die Last je Stunde, gestapelt nach Grundlast, Wärmepumpe und Geräten, unter der Kurve des Strompreises. So sieht man, ob teure Stunden mit viel Verbrauch zusammenfallen. Mit PV-Anlage steht der PV-Ertrag dahinter (helle Säulen und eine gelbe Linie). Mit Akku zeigt ein hellgrüner Teil oben auf dem Balken, was er aus der PV lädt, ein dunkelgrüner unter der Nulllinie, was er liefert, und ein Band darunter seinen Ladestand. Ein E-Auto lädt violett oben auf der Hauslast. Über jeder Stunde nennt ein Tooltip alle Werte dieser Stunde (am Tablet: langer Druck).</li><li><strong>Die Treppe</strong>: die Stromkosten im Jahr Stufe für Stufe:</li></ul>
+<p><span class="ind">- Ausgangspunkt (statischer Tarif, ohne PV und Akku, Autos laden sofort);</span><br>
+<span class="ind">- dynamischer Tarif mit Optimierung;</span><br>
+<span class="ind">- PV-Anlage;</span><br>
+<span class="ind">- Akku;</span><br>
+<span class="ind">- kluges Laden der Autos.</span></p>
+<p><span class="ind">Jede Stufe zeigt, was sie bringt.</span></p>
+<ul><li><strong>Die Schalterleiste</strong>: Dynamischer Tarif, PV-Anlage, Akku und je Auto ein Schalter mit seinem Namen (im Musterhaus „Pendler“; „Auto 2“ bleibt grau, solange es kein zweites gibt). Jeder Schalter nimmt einen Baustein aus der Rechnung oder wieder hinein, ohne dass man Annahmen ändern muss.</li></ul>
+<div class="embeds"><figure class="pic"><img src="../../img/tutorial/tutorial-em-zeitleiste.png" alt="Die Zeitleiste: Last je Stunde unter der Preiskurve" loading="lazy"><figcaption>Die Zeitleiste: Last je Stunde unter der Preiskurve</figcaption></figure></div>
+<p><strong>Jedes Element erklärt sich selbst.</strong> Klickt man auf ein Gerät, einen Raum, eine Kachel oder einen Schalter, erklärt die Statuszeile unter der Zeitleiste, was man sieht und wie es gerechnet ist. Am Desktop zeigt <strong>Strg + Umschalt</strong> beim Überfahren zusätzlich, wozu ein Element da ist; am Tablet gibt es das nicht, dort erklärt die Statuszeile.</p>
+<p><strong>Wie spart man?</strong> Der EnergyManager rechnet fünf Hebel durch:<br>
+1. <strong>Verschieben:</strong> Planbare Geräte starten in der günstigsten Stunde ihres erlaubten Zeitfensters: Waschen, Trocknen, Spülen, Warmwasser. Das macht der Schalter <strong>Optimierung</strong>. Ein E-Auto im Lademodus „günstig“ lädt in den billigsten Stunden, in denen es zu Hause steht.<br>
+2. <strong>Dynamischer Tarif:</strong> Er macht die günstigen Stunden planbar und ist damit die Grundlage für das Verschieben.<br>
+3. <strong>PV-Anlage:</strong> Eigenen Strom direkt nutzen und Überschüsse gegen eine<br>
+<span class="ind"><abbr class="tip" tabindex="0" title="Was der Netzbetreiber für jede eingespeiste kWh zahlt – meist deutlich weniger, als eine gekaufte kWh kostet.">Einspeisevergütung</abbr> einspeisen.</span><br>
+4. <strong>Akku:</strong> Eigenen PV-Strom vom Mittag für den Abend puffern. Der EnergyManager lädt den Akku nur mit PV-Überschuss, nicht aus dem Netz zu billigen Stunden.<br>
+5. <strong>Vergleich von PV-Varianten:</strong> Größe, Ausrichtung, Bauart, Dach oder Solarzaun. Ost-West und Solarzaun liefern mehr am Morgen und am Abend, wenn Strom teuer ist (Seite A3).</p>
+<p><strong>Woher kommen die Daten?</strong></p>
+<ul><li><strong>Strompreise:</strong> Börsenpreise 2025 (Day-Ahead, Deutschland/Luxemburg, Quelle SMARD), gemittelt je Jahreszeit und Stunde. Der statische Tarif ist ein fester Arbeitspreis plus Grundgebühr, beides in den Annahmen.</li><li><strong>PV-Erträge:</strong> PVGIS, ein Dienst der EU-Kommission, mit echten Stundenwerten des Jahres 2020. Der PV-Konfigurator ruft sie für die eigene Anlage ab (Seite A3).</li><li><strong>Geräte:</strong> ein Katalog mit 345 Beispielgeräten in 23 Kategorien, mit typischen Verbrauchswerten. Die Geräte sind ausgedacht, die Werte realistisch.</li><li><strong>Symbole:</strong> Material Symbols (Lizenz Apache 2.0), eingefärbt.</li></ul>
+<p><strong>Neu im Thema?</strong> <a href="#r-energymanager-begriffe">Die Begriffe erklärt</a> – dynamischer Tarif, Heizwärmebedarf, Einspeisevergütung und mehr, kurz und ohne Vorwissen.</p></section>
+<section class="tour-seite"><h3 id="r-energymanager-haushalt">EnergyManager: den eigenen Haushalt einrichten</h3><p><strong>Musterhaus oder eigener Haushalt?</strong><br>
+Beim ersten Öffnen zeigt der EnergyManager ein <strong>Musterhaus</strong>: zehn Räume, typische Geräte, eine Familie mit drei Personen. In der Toolbar gibt es dazu:</p>
+<ul><li><strong>Musterhaus</strong> stellt dieses Haus jederzeit wieder her. Eigene Änderungen gehen dabei verloren; die App fragt vorher.</li><li><strong>Neuer Haushalt</strong> entfernt alle Geräte. Wärmepumpe, Warmwasser, Grundrauschen und Anwesenheit bleiben, denn sie kommen aus den Annahmen.</li></ul>
+<p><strong>Ich möchte meine eigenen Geräte eintragen</strong><br>
+1. <strong>Neuer Haushalt</strong> in der Toolbar.<br>
+2. Rechtsklick auf einen Raum › <strong>Gerät hinzufügen …</strong>. Am Tablet: langer Druck.<br>
+3. Im Katalog die Kategorie wählen, dann das Gerät, das deinem am nächsten kommt › <strong>Übernehmen</strong>.<br>
+4. Rechtsklick auf ein Gerät:<br>
+<span class="ind">- <strong>Eine Stunde früher/später starten</strong> verschiebt es von Hand;</span><br>
+<span class="ind">- <strong>Verschiebbar ein/aus</strong> sagt, ob es laufen darf, wenn niemand da ist, etwa eine Waschmaschine mit Startzeit;</span><br>
+<span class="ind">- <strong>Entfernen</strong>.</span><br>
+5. Ein Klick auf ein Gerät oder einen Raum zeigt in der Statuszeile, was er kostet.</p>
+<div class="embeds float-right" style="width:50%"><figure class="pic"><img src="../../img/tutorial/tutorial-em-katalog.png" alt="Der Katalog: Gerät nach Kategorie wählen" loading="lazy"><figcaption>Der Katalog: Gerät nach Kategorie wählen</figcaption></figure></div>
+<p><strong>Ich möchte die Annahmen anpassen</strong><br>
+<strong>Annahmen …</strong> in der Toolbar öffnet die Werte, die man nicht messen kann. Wer sie kennt, bekommt eine genauere Rechnung:</p>
+<ul><li><strong>Haushalt:</strong> Personen, Anwesenheit (z. B. 6–8 und 17–23 Uhr), Leistung der aktiven Nutzung;</li><li><strong>Heizung und Warmwasser:</strong></li></ul>
+<p><span class="ind"><abbr class="tip" tabindex="0" title="Wie viel Wärme das Haus je m² Wohnfläche und Jahr braucht. Steht im Energieausweis.">Heizwärmebedarf</abbr>, <abbr class="tip" tabindex="0" title="Jahresarbeitszahl der Wärmepumpe: wie viel kWh Wärme sie aus einer kWh Strom macht, typisch 3 bis 4.">JAZ</abbr>, Warmwasser;</span></p>
+<ul><li><strong>Grundrauschen:</strong> was immer läuft (Router, Standby);</li><li><strong>Tarife:</strong> Arbeitspreis und Grundgebühr des statischen Tarifs, Sockelpreis und Grundgebühr des dynamischen;</li><li><strong>PV-Anlage und Akku:</strong> Leistung, Vergütung, Kosten, Lebensdauer (Seite A3);</li><li><strong>Zins</strong> für die Kapitalkosten.</li></ul>
+<div class="clear"></div>
+<p>Jede Änderung rechnet sofort neu.</p>
+<p><strong>Welche Daten brauche ich?</strong></p>
+<ul><li>Stromrechnung (Verbrauch im Jahr, Arbeitspreis, Grundgebühr);</li><li>Energieausweis (Heizwärmebedarf, Wohnfläche);</li><li>bei einer Wärmepumpe deren Jahresarbeitszahl;</li><li>die großen Geräte des Haushalts.</li></ul>
+<p>Mehr ist für eine erste Rechnung nicht nötig.</p>
+<p><strong>Ich möchte die Jahreszeiten vergleichen</strong><br>
+Die Knöpfe <strong>Frühling, Sommer, Herbst, Winter</strong> in der Toolbar wechseln den Typtag der Zeitleiste. Im Winter dominiert die Wärmepumpe, im Sommer der PV-Ertrag.</p></section>
+<section class="tour-seite"><h3 id="r-energymanager-planen">EnergyManager: PV-Anlage, Akku und E-Auto planen</h3><p><strong>Ich möchte eine PV-Anlage planen – auf dem Dach oder als Solarzaun</strong></p>
+<div class="embeds float-right" style="width:35%"><div class="tile"><img src="../../img/tutorial/tile-pv-konfigurator.png" alt="" loading="lazy"><b>PV-Konfigurator</b><span class="tile-about">Als PV-Konfigurator rufe ich für eine geplante PV-Anlage (Ausrichtung, Neigung, Montage, Leistung, Standort) die echten Stundenerträge eines Jahres bei PVGIS ab, speichere sie in der Datenablage und gebe die Variante als Annahme an das Haus, damit der Haushalt Varianten mit echten Daten vergleichen kann – auch später ohne Netz.</span></div></div>
+<p>1. Klick auf die Kachel <strong>PV-Anlage</strong>, oder <strong>PV-Konfigurator</strong> in der Toolbar.<br>
+2. Ausrichtung wählen: Süd, Südost, Südwest, Ost-West oder Zaun senkrecht Ost-West (bifazial). Dazu Neigung, Montage, Leistung in <abbr class="tip" tabindex="0" title="Kilowatt peak: die Nennleistung einer PV-Anlage unter Normbedingungen. Faustregel: 1 kWp braucht etwa 5 m² Dachfläche.">kWp</abbr> und den Standort.<br>
+3. <strong>Abrufen:</strong> Der Konfigurator holt die Stundenerträge eines ganzen Jahres bei PVGIS und speichert sie als <strong>Variante</strong>. Ohne Internet bleiben gespeicherte Varianten nutzbar.<br>
+4. Varianten vergleichen und eine <strong>übernehmen</strong>. Das Haus rechnet dann mit ihr; die Module erscheinen auf dem Dach.<br>
+5. <strong>Welche Ausrichtung passt zu mir?</strong> Es kommt nicht nur auf den Ertrag im Jahr an, sondern auch darauf, <strong>wann</strong> am Tag der Strom kommt:<br>
+<span class="ind">- <strong>Süd</strong> liefert den meisten Strom, aber vor allem mittags. Mittags ist Strom an der Börse oft am billigsten, und dann ist in vielen Haushalten niemand zu Hause.</span><br>
+<span class="ind">- <strong>Ost-West</strong> liefert im Jahr etwas weniger, verteilt ihn aber über einen längeren Tag: mehr am Morgen und am Abend, wenn der Strom teuer ist und der Haushalt ihn braucht, dafür mittags weniger. <strong>Gut für Pendler</strong> und für den dynamischen Tarif.</span><br>
+<span class="ind">- Ein <strong>Solarzaun</strong> (senkrecht, Ost-West) treibt das noch weiter: Er liefert vor allem morgens und nachmittags und braucht keine Dachfläche. Dafür braucht er <abbr class="tip" tabindex="0" title="Module, die auf Vorder- und Rückseite Strom erzeugen. Senkrecht aufgestellt fängt eine Seite die Morgensonne aus Osten, die andere die Nachmittagssonne aus Westen.">bifaziale Module</abbr>: Nur wenn beide Seiten Strom erzeugen, nutzt ein senkrechter Zaun Morgen- <strong>und</strong> Nachmittagssonne. Mit gewöhnlichen, einseitigen Modulen ginge die Hälfte verloren.</span><br>
+<span class="ind">- Der PV-Konfigurator zeigt das Tagesprofil der gewählten Variante je Jahreszeit, dazu als Linie das der Anlage, mit der das Haus gerade rechnet. Das Haus rechnet dann aus, was die Variante <strong>für diesen Haushalt</strong> spart, und nennt in der Kachel <strong>Ersparnis durch PV</strong> auch den Vergleich mit einer Süd-Anlage gleicher Größe.</span></p>
+<div class="clear"></div>
+<div class="embeds"><figure class="pic"><img src="../../img/tutorial/tutorial-em-pv-profile.png" alt="Tagesprofil im Sommer: Süd, Ost-West und Solarzaun (je 10 kWp)" loading="lazy"><figcaption>Tagesprofil im Sommer: Süd, Ost-West und Solarzaun (je 10 kWp)</figcaption></figure></div>
+<p><span class="ind">Im Sommer liefert Süd je 10 kWp bis 10 Uhr 4,1 kWh, Ost-West 5,0 und der Solarzaun 9,8 kWh; ab 16 Uhr Süd 9,4, Ost-West 10,1, der Zaun 12,5 kWh. Mittags (10 bis 16 Uhr) ist es umgekehrt: Süd 27,2, Ost-West 24,9, der Zaun 17,7 kWh.</span><br>
+6. Die Kachel <strong>PV-Anlage</strong> zeigt:<br>
+<span class="ind">- Ertrag im Jahr;</span><br>
+<span class="ind">- <abbr class="tip" tabindex="0" title="Der Teil des PV-Stroms, den das Haus selbst verbraucht. Er spart den vollen Strompreis, eingespeister Strom nur die Vergütung.">Eigenverbrauch</abbr>;</span><br>
+<span class="ind">- Ersparnis;</span><br>
+<span class="ind">- wann sich die Anlage</span><br>
+<span class="ind"><abbr class="tip" tabindex="0" title="Nach wie vielen Jahren die Ersparnis die Investition (mit Zins und Ersatz des Wechselrichters) wieder eingespielt hat.">amortisiert</abbr>.</span></p>
+<p><strong>Ich möchte wissen, ob sich ein Akku lohnt</strong><br>
+1. Kapazität, Leistung und Ausführung stehen in den <strong>Annahmen</strong>; ein Klick auf das Akku-Symbol im Raum Technik öffnet sie.<br>
+2. Die Kachel <strong>Akku</strong> zeigt:<br>
+<span class="ind">- was er im Jahr spart;</span><br>
+<span class="ind">- wie viele Zyklen er macht;</span><br>
+<span class="ind">- wann er sich amortisiert.</span></p>
+<p><span class="ind">Ein <strong>roter Streifen</strong> heißt: Eine gespeicherte kWh kostet mehr, als sie spart. Dann rechnet sich der Akku nicht.</span><br>
+3. Mit dem Schalter <strong>Akku</strong> siehst du die Rechnung ohne ihn, ohne die Annahmen zu ändern.</p>
+<p><strong>Ich möchte wissen, was ein E-Auto kostet</strong><br>
+1. Klick auf das Auto in der Garage › Einstellungen:<br>
+<span class="ind">- Tagesverbrauch bzw. Kilometer;</span><br>
+<span class="ind">- Zeit unterwegs;</span><br>
+<span class="ind">- Akku und Zielladestand;</span><br>
+<span class="ind">- Wallbox;</span><br>
+<span class="ind">- <strong>Lademodus</strong> (sofort laden oder günstig laden).</span><br>
+2. Die Kachel <strong>E-Auto</strong> zeigt die Stromkosten der Autos im Jahr, den Anteil aus PV und was kluges Laden gegenüber „sofort laden“ spart.<br>
+3. Ein zweites Auto passt auf Stellplatz 2. Anlegen kann man es heute nur im Programmer Mode: als zweite HyperView der Komponente „Auto“ in der Garage. Dann wird auch der Schalter „Auto 2“ aktiv.</p>
+<p><strong>Die Treppe lesen</strong></p>
+<div class="embeds float-right" style="width:50%"><figure class="pic"><img src="../../img/tutorial/tutorial-em-treppe.png" alt="Die Treppe: was jede Ausbaustufe bringt" loading="lazy"><figcaption>Die Treppe: was jede Ausbaustufe bringt</figcaption></figure></div>
+<p>Die Treppe beginnt beim <strong>Ausgangspunkt</strong>: statischer Tarif, ohne PV und Akku, Autos laden sofort. Jede Stufe nimmt einen Baustein dazu und zeigt, was er im Jahr spart; eine Stufe, die nichts bringt, erkennt man sofort. Die Kachel <strong>Gesamtkosten</strong> zeigt dazu die Kosten mit Kapitalkosten: Stromkosten plus die <abbr class="tip" tabindex="0" title="Die Investition in PV und Akku, umgerechnet in einen gleichbleibenden Betrag je Jahr über die Lebensdauer, mit Zins.">Annuität</abbr> von PV und Akku.</p>
+<div class="clear"></div>
+<p><strong>Gleiche App, verschiedene Geräte</strong><br>
+Den EnergyManager gibt es am Desktop und am Tablet, als dieselbe Card. Sie wird auf den Bildschirm eingepasst; mit zwei Fingern (am Desktop Strg + Mausrad) zoomt man hinein. Die Toolbar ist ein kleines Fenster, das man verschieben kann. Am Tablet ersetzt <strong>langer Druck</strong> den Rechtsklick, und der Tooltip der Zeitleiste kommt mit langem Druck. Für das Smartphone ist das Haus zu groß: Es geht, ist aber nicht dafür gebaut.</p>
+<div class="embeds"><figure class="pic"><img src="../../img/tutorial/tutorial-em-desktop.png" alt="Desktop" loading="lazy"><figcaption>Desktop</figcaption></figure><figure class="pic"><img src="../../img/tutorial/tutorial-em-tablet.png" alt="Tablet quer" loading="lazy"><figcaption>Tablet quer</figcaption></figure></div>
+<p><strong>Und für mich?</strong><br>
+<strong>Heute</strong> kannst du mit dem EnergyManager deinen eigenen Haushalt nachbilden: eigene Geräte, eigene Annahmen, eine PV-Anlage für dein Dach an deinem Standort. Die Rechnung zeigt, welche Maßnahmen sich für <strong>dich</strong> lohnen, bevor du etwas kaufst oder einen Tarif wechselst.</p>
+<p><strong>Grenzen:</strong> Gerechnet wird mit den Börsenpreisen von 2025, gemittelt je Jahreszeit, und mit PV-Erträgen des Jahres 2020. Das ist eine Planungshilfe für ein typisches Jahr, keine Steuerung für morgen.</p>
+<p><strong>Wie es weitergehen könnte</strong>, wenn es Interesse und Rückmeldungen gibt:</p>
+<ul><li>tagesaktuelle Strompreise statt Mittelwerten;</li><li>eine Planung für den nächsten Tag mit echtem Preis und Wetter: wann der Geschirrspüler, der Trockner, das Warmwasser, der Akku und das E-Auto am günstigsten laufen.</li></ul>
+<p>→ Wie der EnergyManager gebaut ist: <a href="#r-energymanager-aufbau">Für Entwickler</a></p></section>
+<section class="tour-seite"><h3 id="r-energymanager-begriffe">EnergyManager: Hintergrundwissen kurz erklärt</h3><p><em>Für alle, die mit Strompreisen, Wärmepumpen und PV-Anlagen noch nichts zu tun hatten. Jeder Abschnitt nennt am Ende Suchbegriffe, falls du mehr wissen willst.</em></p>
+<p><strong>Der dynamische Stromtarif</strong></p>
+<ul><li><strong>Was ist das?</strong> Bei einem normalen Tarif kostet jede kWh gleich viel, rund um die Uhr. Bei einem dynamischen Tarif folgt der Preis der <strong>Strombörse</strong> und ändert sich im Lauf des Tages.</li><li><strong>Im Voraus bekannt:</strong> Die Börse legt die Preise für den nächsten Tag am Vortag fest (Day-Ahead-Auktion), veröffentlicht am frühen Nachmittag. Man kann den nächsten Tag also planen: Waschmaschine, Akku, E-Auto in die günstigen Zeiten.</li><li><strong>Wie fein?</strong> Bis September 2025 gab es 24 Preise je Tag, einen je Stunde. <strong>Seit dem 1. Oktober 2025 sind es 96</strong>, einer je Viertelstunde. Der EnergyManager rechnet mit Stundenwerten (Mittel von 2025); für die Planung eines typischen Jahres reicht das.</li><li><strong>Zwei Teile im Preis:</strong></li></ul>
+<p><span class="ind">- der <strong>variable Teil</strong>, der Börsenpreis; er ändert sich je Viertelstunde;</span><br>
+<span class="ind">- der <strong>feste Teil</strong>: Netzentgelte, Stromsteuer, Abgaben, Umlagen, Aufschlag des Anbieters und Mehrwertsteuer. Er fällt in jeder Viertelstunde gleich an, z. B. rund 20 ct/kWh. Im EnergyManager heißt er <strong>Sockel des dynamischen Preises</strong>.</span></p>
+<ul><li><strong>Negative Preise:</strong> Gibt es mehr Strom als Bedarf, etwa an sonnigen, windigen Feiertagen, kann der Börsenpreis <strong>unter null</strong> fallen. Der Endpreis bleibt trotzdem positiv, weil der feste Teil immer dazukommt. Ein Beispiel: Bei −2 ct an der Börse zahlt man noch rund 14 bis 15 ct/kWh. Nach oben fehlt diese Dämpfung: Teure Stunden schlagen voll durch.</li><li><strong>Voraussetzung:</strong> ein Smart Meter (intelligentes Messsystem), damit der Verbrauch je Viertelstunde gemessen wird.</li><li><em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=dynamischer+Stromtarif" target="liminal-suche" title="Suche: dynamischer Stromtarif">🔍 <code>dynamischer Stromtarif</code></a> · <a class="search" href="https://www.google.com/search?q=Day-Ahead-Preis" target="liminal-suche" title="Suche: Day-Ahead-Preis">🔍 <code>Day-Ahead-Preis</code></a> · <a class="search" href="https://www.google.com/search?q=Strompreis+Zusammensetzung" target="liminal-suche" title="Suche: Strompreis Zusammensetzung">🔍 <code>Strompreis Zusammensetzung</code></a> · <a class="search" href="https://www.google.com/search?q=negative+Strompreise" target="liminal-suche" title="Suche: negative Strompreise">🔍 <code>negative Strompreise</code></a></li></ul>
+<p><strong>Was kostet eine kWh, und woraus besteht der Preis?</strong><br>
+Ein Haushalt zahlte 2026 im Mittel rund 37 ct/kWh. Etwa 41 % davon sind Beschaffung und Vertrieb, ein Viertel Netzentgelte, ein gutes Drittel Steuern, Abgaben und Umlagen. Im EnergyManager sind das <strong>Arbeitspreis</strong> und <strong>Grundgebühr</strong> des statischen Tarifs; beides steht auf deiner Stromrechnung.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Strompreis+Zusammensetzung+BDEW" target="liminal-suche" title="Suche: Strompreis Zusammensetzung BDEW">🔍 <code>Strompreis Zusammensetzung BDEW</code></a> · <a class="search" href="https://www.google.com/search?q=Arbeitspreis+Grundpreis" target="liminal-suche" title="Suche: Arbeitspreis Grundpreis">🔍 <code>Arbeitspreis Grundpreis</code></a></p>
+<p><strong>Heizwärmebedarf</strong><br>
+Wie viel Wärme dein Haus je m² Wohnfläche und Jahr braucht. Er steht im <strong>Energieausweis</strong>. Grobe Richtwerte nach Bundesverband Wärmepumpe und Verbraucherzentrale: Neubau oder gut saniert etwa 30–75, teilsaniert 100–160, unsanierter Altbau über 160 kWh je m² und Jahr. Mit einer Wärmepumpe wird daraus Strom: <strong>beheizte Fläche × Heizwärmebedarf ÷ Jahresarbeitszahl</strong>.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Heizw%C3%A4rmebedarf+Energieausweis+Richtwerte" target="liminal-suche" title="Suche: Heizwärmebedarf Energieausweis Richtwerte">🔍 <code>Heizwärmebedarf Energieausweis Richtwerte</code></a></p>
+<p><strong>Jahresarbeitszahl (JAZ)</strong><br>
+Wie viel Wärme eine Wärmepumpe im Jahresmittel aus einer kWh Strom macht. 3,5 heißt: 1 kWh Strom ergibt 3,5 kWh Wärme. Luft-Wasser-Wärmepumpen liegen oft bei 3 bis 4, Erdwärme darüber. Den Wert nennt der Installateur oder ein Wärmemengenzähler.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Jahresarbeitszahl+W%C3%A4rmepumpe" target="liminal-suche" title="Suche: Jahresarbeitszahl Wärmepumpe">🔍 <code>Jahresarbeitszahl Wärmepumpe</code></a></p>
+<p><strong>Warmwasser (Wärme)</strong><br>
+Die Wärme für Duschen, Baden und Spülen, je Person und Jahr; der EnergyManager nimmt 700 kWh an. Den eigenen Wert zeigt ein Wärmemengenzähler am Warmwasser, sonst fragst du den Installateur. Mit Wärmepumpe wird auch das durch die JAZ geteilt.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Warmwasserbedarf+pro+Person+kWh" target="liminal-suche" title="Suche: Warmwasserbedarf pro Person kWh">🔍 <code>Warmwasserbedarf pro Person kWh</code></a></p>
+<p><strong>Grundrauschen</strong><br>
+Was <strong>immer</strong> läuft, Tag und Nacht: Router, Kühlschrank im Mittel, Standby von Fernseher und Geräten, Umwälzpumpe. <strong>So misst du es:</strong> nachts, wenn alles schläft, den Zähler eine Stunde beobachten; die Differenz in kWh mal 1000 ist das Grundrauschen in Watt. Mit Smart Meter siehst du es direkt.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Grundlast+Haushalt+messen+Standby" target="liminal-suche" title="Suche: Grundlast Haushalt messen Standby">🔍 <code>Grundlast Haushalt messen Standby</code></a></p>
+<p><strong>Aktive Nutzung</strong><br>
+Was zusätzlich läuft, wenn jemand wach und zu Hause ist: Licht, Kleingeräte, Laptop. Dazu gehören die <strong>Stunden aktiver Nutzung</strong>, z. B. morgens und abends. Größere Geräte (Waschmaschine, Herd …) trägst du einzeln ein.</p>
+<p><strong>PV-Anlage</strong></p>
+<ul><li><strong>kWp</strong> (Kilowatt peak): die Nennleistung. Faustregel: 1 kWp braucht rund 5 m² Fläche.</li><li><strong>Einspeisevergütung:</strong> Was du für eingespeisten Strom bekommst, festgelegt für 20 Jahre bei Inbetriebnahme. Für kleine Anlagen (bis 10 kWp) sind es rund 7,7 ct/kWh bei Inbetriebnahme ab August 2026; alle sechs Monate sinkt der Satz um 1 %. Das ist viel weniger, als eine gekaufte kWh kostet. Deshalb lohnt der <strong>Eigenverbrauch</strong>.</li><li><strong>Neue Regeln für neue Anlagen:</strong> Die Bundesregierung wollte im Juli 2026 die feste Vergütung für neue Anlagen durch eine befristete Übergangszahlung ersetzen und später ganz abschaffen. Der Bundestag hat im Dezember 2026 anders beschlossen: Kleine neue Dachanlagen (unter 20 kWp) bekommen weiter eine feste Vergütung für 20 Jahre, mit Sätzen, die in Stufen sinken; für größere Anlagen soll sie entfallen. Der Bundesrat muss noch zustimmen (Stand Dezember 2026). Wer ohne Vergütung rechnen will, setzt in den Annahmen die Einspeisevergütung auf 0.</li><li><strong>Einspeisekappung:</strong> Neue Anlagen ohne Smart Meter dürfen seit dem 25.02.2025 höchstens 60 % ihrer Nennleistung einspeisen. Bei negativen Börsenpreisen gibt es für neue Anlagen keine Vergütung; die Zeit wird am Ende angehängt.</li><li><strong>Wechselrichter:</strong> macht aus dem Gleichstrom der Module Wechselstrom fürs Haus. Er hält meist kürzer als die Module und wird einmal ersetzt.</li><li><strong>Investitionskosten:</strong> <strong>€ je kWp</strong> (Module, Wechselrichter, Montage) plus eine <strong>einmalige Pauschale</strong> (Anmeldung, Zähler, Gerüst …). <strong>DIY</strong> heißt selbst gebaut, ohne Fachbetrieb; die App setzt dafür niedrigere Standardwerte.</li><li><em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Einspeiseverg%C3%BCtung+aktuell" target="liminal-suche" title="Suche: Einspeisevergütung aktuell">🔍 <code>Einspeisevergütung aktuell</code></a> · <a class="search" href="https://www.google.com/search?q=Einspeiseverg%C3%BCtung+Abschaffung" target="liminal-suche" title="Suche: Einspeisevergütung Abschaffung">🔍 <code>Einspeisevergütung Abschaffung</code></a> · <a class="search" href="https://www.google.com/search?q=Solarspitzengesetz" target="liminal-suche" title="Suche: Solarspitzengesetz">🔍 <code>Solarspitzengesetz</code></a> · <a class="search" href="https://www.google.com/search?q=PV+Kosten+pro+kWp" target="liminal-suche" title="Suche: PV Kosten pro kWp">🔍 <code>PV Kosten pro kWp</code></a></li></ul>
+<p><strong>Akku</strong></p>
+<ul><li><strong>Nutzbare Kapazität</strong> (kWh): wie viel er speichert. <strong>Leistung</strong> (kW): wie schnell er lädt und entlädt.</li><li><strong>Wirkungsgrad:</strong> Von 1 kWh, die hineingeht, kommen z. B. 0,9 kWh wieder heraus.</li><li><strong>Mindestladestand:</strong> ein Rest, unter den er nicht entlädt; das schont ihn.</li><li><strong>Investition:</strong> ein <strong>Grundbetrag</strong> (Wechselrichter, Einbau) plus <strong>€ je kWh</strong> Kapazität.</li><li><strong>Lebensdauer:</strong> Die Zyklenzahl im Datenblatt nennt, wann der Akku nur noch 70–80 % seiner Kapazität hat – er läuft danach weiter, nur mit weniger Kapazität. Im Haus begrenzt meist das Alter (oft 15–20 Jahre), nicht die Zyklen. Der EnergyManager verteilt die Kosten deshalb auf die Lebensdauer in Jahren und teilt sie durch die kWh, die der Akku im Jahr wirklich abgibt; so entsteht der Preis je gespeicherter kWh (in der Akku-Kachel „je kWh: kostet … · spart …“, rot hinterlegt, wenn sie mehr kostet, als sie spart).</li><li><em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Batteriespeicher+Kosten+pro+kWh" target="liminal-suche" title="Suche: Batteriespeicher Kosten pro kWh">🔍 <code>Batteriespeicher Kosten pro kWh</code></a> · <a class="search" href="https://www.google.com/search?q=Stromspeicher+lohnt+sich" target="liminal-suche" title="Suche: Stromspeicher lohnt sich">🔍 <code>Stromspeicher lohnt sich</code></a></li></ul>
+<p><strong>Annuität und Zins</strong><br>
+Eine Investition von heute, umgerechnet in einen <strong>gleich hohen Betrag je Jahr</strong> über die Lebensdauer, mit Zins. So lassen sich PV und Akku mit den jährlichen Stromkosten vergleichen. Der Zins steht für das Geld, das man sonst anlegen oder leihen würde.<br>
+<em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=Annuit%C3%A4t+einfach+erkl%C3%A4rt" target="liminal-suche" title="Suche: Annuität einfach erklärt">🔍 <code>Annuität einfach erklärt</code></a></p>
+<p><strong>Die Felder der Annahmen auf einen Blick</strong><br>
+Dieselben Sätze zeigt der Dialog Annahmen, wenn die Maus auf einer Beschriftung ruht (am Tablet: lange drücken).</p>
+<ul><li><strong>Personen im Haushalt:</strong> Wie viele Menschen hier wohnen. Davon hängt das Warmwasser ab, es wird je Person gerechnet.</li><li><strong>Heizwärmebedarf:</strong> Wie viel Wärme das Haus je m² beheizter Fläche und Jahr braucht. Der Wert steht im Energieausweis; grob 30 bis 75 bei Neubau oder gut saniert, über 160 bei einem unsanierten Altbau.</li><li><strong>Jahresarbeitszahl Wärmepumpe:</strong> Wie viel Wärme die Wärmepumpe im Jahresmittel aus 1 kWh Strom macht: 3,5 heißt 3,5 kWh Wärme. Den Wert nennt der Installateur oder ein Wärmemengenzähler.</li><li><strong>Warmwasser (Wärme):</strong> Die Wärme für Duschen, Baden und Spülen je Person und Jahr. Mit Wärmepumpe wird sie durch die Jahresarbeitszahl geteilt; den eigenen Wert zeigt ein Wärmemengenzähler am Warmwasser, sonst bleibt es eine Schätzung.</li><li><strong>Grundrauschen:</strong> Was immer läuft, Tag und Nacht: Router, Kühlschrank im Mittel, Standby. Messen: nachts eine Stunde den Zähler beobachten – die Differenz in kWh mal 1000 ist das Grundrauschen in Watt.</li><li><strong>Aktive Nutzung (wach, zu Hause):</strong> Was zusätzlich läuft, wenn jemand wach und zu Hause ist: Licht, Laptop, Kleingeräte. Große Geräte trägst du einzeln in den Räumen ein.</li><li><strong>Stunden aktiver Nutzung:</strong> Die Stunden, in denen jemand wach und zu Hause ist, z. B. 6-8,17-23. Nur in diesen Stunden zählt die aktive Nutzung.</li><li><strong>Sockel des dynamischen Preises:</strong> Der feste Teil des dynamischen Preises: Netzentgelte, Steuern, Abgaben, Umlagen und Aufschlag des Anbieters. Er kommt in jeder Stunde zum Börsenpreis dazu.</li><li><strong>Fixkosten dynamischer Tarif:</strong> Was der dynamische Tarif im Monat kostet, ohne Verbrauch: Grundpreis und Smart Meter.</li><li><strong>Arbeitspreis statischer Tarif:</strong> Der Preis je kWh beim gewöhnlichen Tarif, rund um die Uhr gleich. Er steht auf der Stromrechnung.</li><li><strong>Grundgebühr statischer Tarif:</strong> Was der gewöhnliche Tarif im Monat kostet, ohne Verbrauch. Sie steht auf der Stromrechnung.</li><li><strong>PV-Anlage:</strong> Mit welcher PV-Anlage das Haus rechnet: Süd, Ost-West oder eine Variante aus dem PV-Konfigurator. Süd liefert am meisten, vor allem mittags; Ost-West mehr am Morgen und am Abend.</li><li><strong>Leistung der PV-Anlage:</strong> Die Nennleistung der PV-Anlage in kWp (Kilowatt peak). Faustregel: 1 kWp braucht rund 5 m² Fläche.</li><li><strong>Einspeisevergütung:</strong> Was du für jede eingespeiste kWh bekommst, fest für 20 Jahre ab Inbetriebnahme – viel weniger, als eine gekaufte kWh kostet. Deshalb lohnt der Eigenverbrauch.</li><li><strong>Einspeisekappung:</strong> Wie viel Prozent ihrer Nennleistung die Anlage höchstens einspeisen darf. Neue Anlagen ohne Smart Meter: 60 % (seit 25.02.2025); was darüber liegt, wird nicht vergütet.</li><li><strong>Lebensdauer der PV:</strong> Wie viele Jahre die PV-Anlage Strom liefert. Auf diese Jahre werden ihre Kosten verteilt.</li><li><strong>Wechselrichter-Ersatz:</strong> Der Wechselrichter macht aus dem Gleichstrom der Module Wechselstrom fürs Haus. Er hält meist kürzer als die Module und wird einmal ersetzt; hier steht, was das kostet.</li><li><strong>Wechselrichter: Ersatz nach:</strong> Nach wie vielen Jahren der Wechselrichter ersetzt wird.</li><li><strong>Hausakku: nutzbare Kapazität:</strong> Wie viel Strom der Hausakku speichern kann (nutzbare Kapazität). Er lädt nur mit PV-Überschuss, nicht aus dem Netz.</li><li><strong>Akku-Leistung:</strong> Wie schnell der Akku lädt und entlädt, in kW – mehr gibt er in einer Stunde nicht ab.</li><li><strong>Akku-Wirkungsgrad:</strong> Wie viel von dem Strom, der in den Akku geht, wieder herauskommt: 90 % heißt, aus 1 kWh werden 0,9 kWh.</li><li><strong>Akku-Mindestladestand:</strong> Ein Rest, unter den der Akku nicht entlädt; das schont ihn.</li><li><strong>Ausführung (Akku und PV):</strong> Fachbetrieb oder DIY (selbst gebaut, ohne Fachbetrieb). Danach richten sich die Standardwerte der Investitionskosten darunter.</li><li><strong>Investitionskosten (Annahme):</strong> Was PV-Anlage und Akku einmal kosten. Mit dem Zins wird das auf gleiche Beträge je Jahr verteilt (Annuität).</li><li><strong>PV: Euro je kWp:</strong> Was 1 kWp der PV-Anlage kostet: Module, Wechselrichter, Montage.</li><li><strong>PV: einmalige Pauschale:</strong> Was einmal dazukommt, egal wie groß die Anlage ist: Elektriker, Anmeldung, Zählerschrank, Gerüst.</li><li><strong>Akku: Grundbetrag:</strong> Was ein Akku einmal kostet, egal wie groß: Wechselrichter bzw. Einbindung und Einbau.</li><li><strong>Akku: Euro je kWh:</strong> Was jede kWh Kapazität des Akkus kostet.</li><li><strong>Lebensdauer des Akkus:</strong> Wie viele Jahre der Akku hält. Auf diese Jahre werden seine Kosten verteilt.</li><li><strong>Zins:</strong> Steht für das Geld, das man sonst anlegen oder leihen würde. Mit ihm werden die Investitionen in gleiche Beträge je Jahr umgerechnet (Annuität).</li><li><strong>Akku lädt Auto:</strong> Aus: der Hausakku deckt nur das Haus. An: er lädt auch die E-Autos.</li></ul></section>
+<section class="tour-seite"><h3 id="r-energymanager-aufbau">EnergyManager für Entwickler: Aufbau auf einen Blick</h3><p><strong>Aus welchen Cards besteht die App?</strong> Aus acht:</p>
+<ul><li><strong>Haus:</strong> die ganze App auf einer Card (1500 × 1309): Grundriss, Kacheln, Zeitleiste, Treppe, Schalter. Hier liegt die Rechnung im Card-Script.</li><li><strong>Raum:</strong> Vorlage für jeden der zehn Räume, eine Komponente für die HyperViews R1 bis R10.</li><li><strong>Katalog:</strong> Dialog „Gerät hinzufügen“, gezeigt in einer HyperView über dem Haus.</li><li><strong>Annahmen:</strong> Dialog mit den Werten, die man nicht messen kann, ebenfalls eine HyperView.</li><li><strong>Auto:</strong> Vorlage für ein E-Auto in der Garage.</li><li><strong>Auto-Einstellungen:</strong> Dialog zu einem Auto.</li><li><strong>Werkzeugleiste Haus:</strong> die Toolbar (Typtage, Optimierung, Annahmen, Neuer Haushalt, Musterhaus, PV-Konfigurator).</li><li><strong>PV-Konfigurator:</strong> eine eigene Seite, die Daten aus dem Internet holt.</li></ul>
+<p>Nur zwei davon sieht man als Seite (Haus, PV-Konfigurator). <strong>Sechs sind Bausteine</strong> in HyperViews auf dem Haus.</p>
+<div class="embeds"><a class="tile" href="#r-energymanager"><img src="../../img/tutorial/tile-haus.png" alt="" loading="lazy"><b>Haus</b><span class="tile-about">Als Karte „Haus“ zeige ich einem Haushalt, was sein Strom kostet – je Raum, je Gerät und …</span></a><div class="tile"><img src="../../img/tutorial/tile-raum.png" alt="" loading="lazy"><b>Raum</b><span class="tile-about">Als Komponente „Raum“ stelle ich einen Raum des Hauses dar: Name, Kosten je Monat und …</span></div><div class="tile"><img src="../../img/tutorial/tile-katalog.png" alt="" loading="lazy"><b>Katalog</b><span class="tile-about">Als Dialog „Gerät hinzufügen“ biete ich dem Haushalt den Gerätekatalog nach Kategorie an …</span></div><div class="tile"><img src="../../img/tutorial/tile-annahmen.png" alt="" loading="lazy"><b>Annahmen</b><span class="tile-about">Als Dialog „Annahmen“ halte ich die Werte fest, die man nicht messen kann (Heizbedarf …</span></div><div class="tile"><img src="../../img/tutorial/tile-auto.png" alt="" loading="lazy"><b>Auto</b><span class="tile-about">Als Komponente „Auto“ zeige ich ein E-Auto in der Garage – Name, Tagesverbrauch …</span></div><div class="tile"><img src="../../img/tutorial/tile-auto-einstellungen.png" alt="" loading="lazy"><b>Auto-Einstellungen</b><span class="tile-about">Als Dialog „Auto-Einstellungen“ halte ich fest, wie ein E-Auto genutzt und geladen wird …</span></div></div>
+<div class="embeds"><div class="tile"><img src="../../img/tutorial/tile-werkzeugleiste-haus.png" alt="" loading="lazy"><b>Werkzeugleiste Haus</b><span class="tile-about">Als Werkzeugleiste des EnergyManagers biete ich die Knöpfe der Karte „Haus“ an (Typtage …</span></div><div class="tile"><img src="../../img/tutorial/tile-pv-konfigurator.png" alt="" loading="lazy"><b>PV-Konfigurator</b><span class="tile-about">Als PV-Konfigurator rufe ich für eine geplante PV-Anlage (Ausrichtung, Neigung, Montage …</span></div></div>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Dialoge sind HyperViews.</strong> Katalog, Annahmen und Auto-Einstellungen liegen als HyperViews auf dem Haus und werden mit <code>show hyperview "Annahmen"</code> bzw. <code>hide …</code> geöffnet und geschlossen. Es gibt kein eigenes Fenster und keine eigene Dialog-Technik.</li><li><strong>Ein Knopf im Dialog spricht mit dem Haus.</strong> <code>send "uebernehmen" with z to this card</code> aus dem Katalog landet beim Haus, denn die Card im Fenster ist das Haus.</li><li><strong>Alles hat ein <code>about</code>.</strong> Jeder Raum, jede Kachel, jeder Schalter beschreibt sich selbst, z. B. die Kachel „Eigenverbrauch“: „Als Eigenverbrauch zeige ich, wie viel des eigenen PV-Stroms das Haus im Jahr selbst verbraucht …“. Am Desktop zeigt Strg + Umschalt es beim Überfahren; Sokrates wird es später an jedem Objekt zeigen. Die Sätze der Statuszeile schreibt das Script selbst, mit den Zahlen der letzten Rechnung.</li></ul>
+<p><strong>Was nehme ich mit?</strong></p>
+<ul><li>Eine App kann eine einzige Card sein, wenn Dialoge und wiederkehrende Teile Bausteine sind.</li><li>Ein <code>about</code> an jedem aktiven Element kostet einen Satz und macht die App für Anwender, Entwickler und KI lesbar.</li></ul></section>
+<section class="tour-seite"><h3 id="r-energymanager-daten">EnergyManager für Entwickler: Wo die Daten liegen</h3><p><strong>Was sieht man?</strong> Geräte, Räume, Annahmen, Autos, PV-Varianten – und alles ist nach einem Neustart noch da.</p>
+<p><strong>Wie ist es gebaut?</strong> Vier Arten von Speicher, je nach Zweck:</p>
+<p>1. <strong>Lists als Tabellen:</strong> Die List <strong>Geraete</strong> hält je Zeile ein Gerät in einem Raum mit seinem Nutzungsprofil, die List <strong>Raeume</strong> die Räume mit Fläche. Sie sind unsichtbar; ihre Daten (<code>the data of list "Geraete"</code>) sind CSV. Neuer Haushalt, Katalog und Kontextmenü ändern genau diese Zeilen.<br>
+2. <strong>Daten einer HyperView (Namespace):</strong> Die Werte der <strong>Annahmen</strong> gehören dem Haus, nicht dem Dialog. Das Haus liest sie mit <code>the value of field "Heizbedarf" of hyperview "Annahmen"</code> (in der Funktion <code>zahl</code>). Jedes <strong>Auto</strong> hat seinen eigenen Namespace; derselbe Dialog „Auto-Einstellungen“ zeigt je nach Auto andere Werte.<br>
+3. <strong>Unsichtbare Fields für Ergebnisse:</strong> <code>ErgRaeume</code>, <code>ErgGeraete</code>, <code>ErgLasten</code>, <code>ErgSumme</code>, <code>ErgPV</code>, <code>ErgTreppe</code> … halten das Ergebnis der letzten Rechnung. Kacheln, Räume und Zeitleiste lesen nur von dort.<br>
+4. <strong>Die Datenablage (SQL)</strong> für den PV-Konfigurator:<br>
+<span class="ind">- <code>pv_variante</code>: die Varianten;</span><br>
+<span class="ind">- <code>pv_reihe</code>: alle Stundenwerte des Jahres 2020 je Variante und Teil (8784, denn 2020 war ein Schaltjahr; Ost-West hat zwei Teile);</span><br>
+<span class="ind">- <code>pv_typtag</code>: die vier Typtage;</span><br>
+<span class="ind">- <code>pv_uebergabe</code>: die Übergabe zwischen den Cards.</span></p>
+<p><span class="ind">Jede Tabelle beschreibt sich selbst, mit einem <code>about</code> wie ein Objekt.</span></p>
+<p><strong>Ein Muster zum Merken: Übergabe zwischen zwei Cards.</strong> Eine Card erreicht die Objekte einer anderen nicht. Der PV-Konfigurator legt die gewählte Variante deshalb in die Tabelle <code>pv_uebergabe</code>, und das Haus holt sie beim nächsten <code>openCard</code> ab:</p>
+<pre><code>on openCard
+  put <abbr class="tip" tabindex="0" title="holt eine Variante aus pv_uebergabe, rechnet mit ihr und gibt ihren Namen zurück">pvUebergabeHolen</abbr>() into <abbr class="tip" tabindex="0" title="dieser Name, leer, wenn nichts wartet">v</abbr>
+  <abbr class="tip" tabindex="0" title="füllt Räume, Kacheln, Zeitleiste und Treppe neu">zeigen</abbr>()
+  if <abbr class="tip" tabindex="0" title="dieser Name, leer, wenn nichts wartet">v</abbr> &lt;&gt; empty then <abbr class="tip" tabindex="0" title="schreibt einen Satz in die Statuszeile">statusZeigen</abbr>("PV-Variante „" &amp; <abbr class="tip" tabindex="0" title="dieser Name, leer, wenn nichts wartet">v</abbr> &amp; "“ übernommen – " &amp; neuGerechnet())
+end openCard</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>pvUebergabeHolen</code>: holt eine Variante aus <code>pv_uebergabe</code>, rechnet mit ihr und gibt ihren Namen zurück;</li><li><code>v</code>: dieser Name, leer, wenn nichts wartet;</li><li><code>zeigen</code>: füllt Räume, Kacheln, Zeitleiste und Treppe neu;</li><li><code>statusZeigen</code>: schreibt einen Satz in die Statuszeile.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>on openCard
+  put pvUebergabeHolen() into v
+  zeigen()
+  if v &lt;&gt; empty then statusZeigen("PV-Variante „" &amp; v &amp; "“ übernommen – " &amp; neuGerechnet())
+  -- Tutorial 2 Nachtrag: nach „Was bedeutet das?“ führt Zurück in die Annahmen
+  if annahmenWieder = true then
+    put false into annahmenWieder
+    show hyperview "Annahmen"
+  end if
+end openCard</code></pre></details>
+<p><strong>Mitgeliefert als Ressourcen (CSV):</strong> Börsenpreise je Typtag und Stunde, PV-Profile Süd und Ost-West, Gerätekatalog, Kategorien.</p>
+<p><strong>Was nehme ich mit?</strong></p>
+<ul><li>Lists für Tabellen, die der Anwender bearbeitet.</li><li>Namespaces für Werte, die einer Instanz gehören.</li><li>Fields für Zwischenergebnisse.</li><li>SQL für viele Zahlen und für den Austausch zwischen Cards.</li></ul></section>
+<section class="tour-seite"><h3 id="r-energymanager-rechnen">EnergyManager für Entwickler: Rechnen und Optimieren</h3><p><strong>Was sieht man?</strong> Ein Klick auf „Optimierung“, und im Musterhaus startet die Waschmaschine um 8 Uhr statt um 18 Uhr (im Winter um 9 Uhr); die Kosten sinken.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>24 Werte je Typtag:</strong> Last, Preis und PV-Ertrag sind je eine Liste mit 24 Stundenwerten. Gerechnet wird mit kleinen Funktionen wie <code>addiere</code>, <code>skalar</code> und <code>summe</code>, eine kleine Vektorrechnung in SLIM.</li><li><strong>Die günstigste Startstunde:</strong> Für jedes verschiebbare Gerät probiert <code>besterStart</code> jede erlaubte Startstunde aus. Für jede rechnet es, was das Gerät dann kostet, und behält die billigste:</li></ul>
+<pre><code>function besterStart <abbr class="tip" tabindex="0" title="Energie des Geräts">e</abbr>, <abbr class="tip" tabindex="0" title="Laufzeit in Minuten">dauer</abbr>, <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">von</abbr>, <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">bis</abbr>, <abbr class="tip" tabindex="0" title="Preise der 24 Stunden">pl</abbr>
+  put <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">bis</abbr> - ceil(<abbr class="tip" tabindex="0" title="Laufzeit in Minuten">dauer</abbr> / 60) into letzte
+  if letzte &lt; <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">von</abbr> then put <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">von</abbr> into letzte
+  put <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">von</abbr> into <abbr class="tip" tabindex="0" title="deren Startstunde">best</abbr>
+  put -1 into <abbr class="tip" tabindex="0" title="bisher günstigste Kosten">bk</abbr>
+  repeat with s = <abbr class="tip" tabindex="0" title="erlaubtes Zeitfenster">von</abbr> to letzte
+    put <abbr class="tip" tabindex="0" title="Summe von Verbrauch × Preis">skalar</abbr>(<abbr class="tip" tabindex="0" title="Verbrauch je Stunde bei Start in Stunde s">block</abbr>(<abbr class="tip" tabindex="0" title="Energie des Geräts">e</abbr>, s, <abbr class="tip" tabindex="0" title="Laufzeit in Minuten">dauer</abbr>), <abbr class="tip" tabindex="0" title="Preise der 24 Stunden">pl</abbr>) into k
+    if <abbr class="tip" tabindex="0" title="bisher günstigste Kosten">bk</abbr> &lt; 0 then
+      put s into <abbr class="tip" tabindex="0" title="deren Startstunde">best</abbr>
+      put k into <abbr class="tip" tabindex="0" title="bisher günstigste Kosten">bk</abbr>
+    else if k &lt; <abbr class="tip" tabindex="0" title="bisher günstigste Kosten">bk</abbr> - 0.000000001 then
+      put s into <abbr class="tip" tabindex="0" title="deren Startstunde">best</abbr>
+      put k into <abbr class="tip" tabindex="0" title="bisher günstigste Kosten">bk</abbr>
+    end if
+  end repeat
+  return <abbr class="tip" tabindex="0" title="deren Startstunde">best</abbr>
+end besterStart</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>e</code>: Energie des Geräts;</li><li><code>dauer</code>: Laufzeit in Minuten;</li><li><code>von</code> / <code>bis</code>: erlaubtes Zeitfenster;</li><li><code>pl</code>: Preise der 24 Stunden;</li><li><code>block(e, s, dauer)</code>: Verbrauch je Stunde bei Start in Stunde <code>s</code>;</li><li><code>skalar</code>: Summe von Verbrauch × Preis;</li><li><code>bk</code>: bisher günstigste Kosten;</li><li><code>best</code>: deren Startstunde.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>-- guenstigste Startstunde im Fenster von..bis (der Block endet spaetestens zu bis); gleich teuer: die fruehere
+function besterStart e, dauer, von, bis, pl
+  put bis - ceil(dauer / 60) into letzte
+  if letzte &lt; von then put von into letzte
+  put von into best
+  put -1 into bk
+  repeat with s = von to letzte
+    put skalar(block(e, s, dauer), pl) into k
+    if bk &lt; 0 then
+      put s into best
+      put k into bk
+    else if k &lt; bk - 0.000000001 then
+      put s into best
+      put k into bk
+    end if
+  end repeat
+  return best
+end besterStart</code></pre></details>
+<ul><li><strong>Mit PV</strong> sucht <code>besterStartPV</code> die Stunde, in der möglichst viel PV-Überschuss da ist.</li><li><strong>Der Akku</strong> wird Stunde für Stunde simuliert (<code>akkuTag</code>): laden nur aus PV-Überschuss, nie aus dem Netz; entladen, wenn das Haus mehr braucht, als die PV liefert; mit Wirkungsgrad und Mindestladestand. Gerechnet wird ein eingeschwungener Tag (Ladestand am Abend wie am Morgen).</li><li><strong>Die Treppe</strong> rechnet dieselbe Rechnung mehrmals, jedes Mal mit einem Baustein mehr (<code>treppeRechnen</code>).</li></ul>
+<p><strong>Wo schaue ich nach?</strong> Card-Script „Haus“, Abschnitt „Rechnung“: <code>rechnen</code>, <code>besterStart</code>, <code>besterStartPV</code>, <code>akkuTag</code>, <code>treppeRechnen</code>.</p>
+<p><strong>Was nehme ich mit?</strong> SLIM reicht für echte Fachlogik. Wer sie in kleine Funktionen mit sprechenden Namen zerlegt, kann sie testen (Seite E6) und anderen erklären.</p></section>
+<section class="tour-seite"><h3 id="r-energymanager-zeichnen">EnergyManager für Entwickler: Zeitleiste, Treppe und Kacheln zeichnen</h3><p><strong>Was sieht man?</strong> Die Zeitleiste mit gestapelten Balken und Preiskurve, die Treppe mit farbigen Stufen, Kacheln mit Wert und Erklärung.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Zeitleiste und Treppe sind Buttons als Zeichenfläche</strong>, wie die Linien im Stammbaum. <code>zeitleisteZeichnen</code> und <code>treppeZeichnen</code> malen mit <code>draw on button …</code>: Rechtecke für die Lasten, Linien für den Preis, Text für die Achsen.</li><li><strong>Ein Tooltip je Teil der Zeichnung:</strong> Fährt man über eine Stunde der Zeitleiste, nennt der Tooltip Stunde, Last (Grundlast, Wärmepumpe, Geräte), PV-Ertrag, Akku, Auto, Preis und die Starts dieser Stunde. Dafür legt <code>zeitleisteZeichnen</code> am Ende über jede Stunde ein unsichtbares Rechteck über die volle Höhe und setzt davor <code>tip</code> mit dem Text; <code>tip none</code> beendet es. Das Band des Ladestands hat je Kästchen einen eigenen <code>tip</code>. <code>tag</code> und <code>the clickTag</code> braucht die Zeitleiste nicht, denn ein Klick tut dort nichts; ein Klick auf die Treppe erklärt sie in der Statuszeile.</li><li><strong>Eine Kachel ist ein Button mit drei Fields:</strong> Titel, Wert, Info (z. B. <code>Kachel1</code> mit <code>K1Titel</code>, <code>K1Wert</code>, <code>K1Info</code>). Die Kacheln PV-Anlage und Akku tragen die Farbe ihrer Ausbaustufe, die auch Treppe und Schalter zeigen (<code>stufeFarbe</code>). Ihr Symbol ist ein Button mit einer Bild-Ressource.</li><li><strong>Räume färben sich nach Kosten:</strong> <code>kostenFarbe</code> mischt die Farbe zwischen hell (günstig) und kräftig (teuer), relativ zum teuersten Raum.</li></ul>
+<div class="embeds" style="width:50%"><figure class="pic"><img src="../../img/tutorial/tutorial-em-kacheln.png" alt="Kacheln: Button mit Titel, Wert und Info" loading="lazy"><figcaption>Kacheln: Button mit Titel, Wert und Info</figcaption></figure></div>
+<p><strong>Wo schaue ich nach?</strong> <code>zeitleisteZeichnen</code>, <code>treppeZeichnen</code>, <code>kachelnZeigen</code>, <code>raeumeZeigen</code>, <code>kostenFarbe</code>.</p>
+<p><strong>Was nehme ich mit?</strong> Ein Diagramm in Liminal Space ist eine Zeichnung aus Daten. Es braucht keine Bibliothek, und jede Linie lässt sich erklären.</p></section>
+<section class="tour-seite"><h3 id="r-energymanager-internet">EnergyManager für Entwickler: Daten aus dem Internet</h3><p><strong>Was sieht man?</strong> Der PV-Konfigurator holt die Erträge einer Anlage für einen beliebigen Standort.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Eine Zeile holt die Daten:</strong> <code>put url u into x</code>. <code>u</code> ist die Adresse von PVGIS mit Standort, Leistung, Neigung und Ausrichtung; <code>x</code> ist die Antwort als Text (CSV mit Stundenwerten).</li><li><strong>Der Stack muss es erlauben.</strong> Ein Stack darf nur die Hosts erreichen, die für ihn freigegeben sind, hier <code>re.jrc.ec.europa.eu</code>. Ohne Freigabe gibt es kein Netz, auch nicht für ein Script.</li><li><strong>Ohne Netz geht es weiter.</strong> Kommt keine Antwort, meldet der Konfigurator das, und die gespeicherten Varianten bleiben nutzbar.</li><li><strong>Speichern in SQL:</strong> Die 8760 Stundenwerte gehen in <code>pv_reihe</code>. Die vier Typtage rechnet <strong>eine</strong> SQL-Abfrage daraus (gruppiert nach Jahreszeit und Stunde), nicht eine Schleife in SLIM.</li></ul>
+<pre><code>put <abbr class="tip" tabindex="0" title="baut die Adresse der Abfrage aus Richtung, Leistung und Neigung">pvgisUrl</abbr>(item(<abbr class="tip" tabindex="0" title="ein Teil der Anlage, z. B. „Ost;-90;1;0.5“ (Name, Richtung, Faktor, Anteil der Leistung) – Ost-West hat zwei Teile">z</abbr>, ";", 2), <abbr class="tip" tabindex="0" title="die Leistung der ganzen Anlage">kwp</abbr> * item(<abbr class="tip" tabindex="0" title="ein Teil der Anlage, z. B. „Ost;-90;1;0.5“ (Name, Richtung, Faktor, Anteil der Leistung) – Ost-West hat zwei Teile">z</abbr>, ";", 4), <abbr class="tip" tabindex="0" title="die Neigung in Grad">neig</abbr>) into <abbr class="tip" tabindex="0" title="die Adresse bei PVGIS">u</abbr>
+put url <abbr class="tip" tabindex="0" title="die Adresse bei PVGIS">u</abbr> into <abbr class="tip" tabindex="0" title="die Antwort, CSV mit einer Zeile je Stunde">x</abbr>
+put the result into <abbr class="tip" tabindex="0" title="der Grund, wenn der Abruf scheiterte, sonst leer">r</abbr></code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>z</code>: ein Teil der Anlage, z. B. „Ost;-90;1;0.5“ (Name, Richtung, Faktor, Anteil der Leistung) – Ost-West hat zwei Teile;</li><li><code>pvgisUrl</code>: baut die Adresse der Abfrage aus Richtung, Leistung und Neigung;</li><li><code>kwp</code>: die Leistung der ganzen Anlage;</li><li><code>neig</code>: die Neigung in Grad;</li><li><code>u</code>: die Adresse bei PVGIS;</li><li><code>x</code>: die Antwort, CSV mit einer Zeile je Stunde;</li><li><code>r</code>: der Grund, wenn der Abruf scheiterte, sonst leer.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>/* @about Als Handler abrufen tue ich die Erträge der eingegebenen Variante bei PVGIS abrufen (Ost-West in zwei Hälften,
+   der bifaziale Zaun als Näherung aus Vorder- und Rückseite), die Stundenreihe in der Datenablage speichern und daraus
+   die Typtage und die Jahressumme rechnen, damit der Haushalt echte Erträge seiner Dachfläche oder seines Zauns mit
+   der Annahme im Haus vergleichen kann; ohne Netz bleiben die gespeicherten Varianten nutzbar. */
+command abrufen
+  put eingabeFehler() into f
+  if f &lt;&gt; empty then
+    meldung(f)
+    return empty
+  end if
+  pvTabellen()
+  put the value of field "VName" into vn
+  put sql "select count(*) as n from pv_variante where name = ?" with vn into da
+  if line 2 of da &gt; 0 then
+    answer "Die Variante „" &amp; vn &amp; "“ gibt es schon. Mit den Eingaben links neu abrufen und überschreiben?" with "Abbrechen" or "Überschreiben"
+    if it &lt;&gt; "Überschreiben" then return empty
+  end if
+  put the value of field "Ausrichtung" into ausr
+  put teile(ausr) into tl
+  put zahlAus("KWp") into kwp
+  put zahlAus("Neigung") into neig
+  -- 1. Abruf je Teil (nichts wird geloescht, bevor alle Teile da sind)
+  put the milliseconds into t0
+  put 0 into n
+  repeat for each line z in tl
+    put n + 1 into n
+    put pvgisUrl(item(z, ";", 2), kwp * item(z, ";", 4), neig) into u
+    put url u into x
+    put the result into r
+    if r &lt;&gt; empty or offset("time,P", x) = 0 then
+      if r = empty then put line 1 of x into r
+      put item(r, "https://", 1) into r
+      meldung("PVGIS nicht erreichbar – gespeicherte Daten bleiben nutzbar (Liste unten)." &amp; cr &amp; "Grund: " &amp; r)
+      return empty
+    end if
+    if n = 1 then
+      put x into x1
+    else
+      put x into x2
+    end if
+  end repeat
+  put the milliseconds into t1
+  -- 2. speichern: Stundenreihe je Teil, Typtage und Jahressumme in SQL
+  sql "delete from pv_reihe where variante = ?" with vn
+  sql "delete from pv_typtag where variante = ?" with vn
+  put 0 into zeilen
+  put 0 into n
+  repeat for each line z in tl
+    put n + 1 into n
+    if n = 1 then
+      put reiheSpeichern(vn, item(z, ";", 1), x1, item(z, ";", 3)) into k
+    else
+      put reiheSpeichern(vn, item(z, ";", 1), x2, item(z, ";", 3)) into k
+    end if
+    put zeilen + k into zeilen
+  end repeat
+  sql "insert into pv_typtag (variante, typtag, stunde, kwh) select ?, s.tt, s.h, s.wh / d.n / 1000.0 from (select tt, h, sum(wh) as wh from (select case when m in (3, 4, 5) then 'fruehling' when m in (6, 7, 8) then 'sommer' when m in (9, 10, 11) then 'herbst' else 'winter' end as tt, l % 24 as h, l / 24 as tag, wh from (select l, wh, cast(strftime('%m', '2020-01-01', '+' || (l / 24) || ' days') as integer) as m from (select stunde + 1 + (case when stunde &gt;= 2113 and stunde &lt; 7153 then 1 else 0 end) as l, wh from pv_reihe where variante = ?))) group by tt, h) as s join (select tt, count(distinct tag) as n from (select case when m in (3, 4, 5) then 'fruehling' when m in (6, 7, 8) then 'sommer' when m in (9, 10, 11) then 'herbst' else 'winter' end as tt, l % 24 as h, l / 24 as tag, wh from (select l, wh, cast(strftime('%m', '2020-01-01', '+' || (l / 24) || ' days') as integer) as m from (select stunde + 1 + (case when stunde &gt;= 2113 and stunde &lt; 7153 then 1 else 0 end) as l, wh from pv_reihe where variante = ?))) group by tt) as d on d.tt = s.tt" with vn, vn, vn
+  put sql "select sum(wh) / 1000.0 as kwh from pv_reihe where variante = ?" with vn into j
+  sql "insert or replace into pv_variante (name, ausrichtung, aspect, neigung, kwp, montage, lat, lon, jahr, kwh_jahr, abgerufen) values (?, ?, ?, ?, ?, ?, ?, ?, 2020, ?, datetime('now', 'localtime'))" with vn, ausr, item(line 1 of tl, ";", 2), neig, kwp, the value of field "Montage", zahlAus("Lat"), zahlAus("Lon"), line 2 of j
+  put the milliseconds into t2
+  put vn into field "Aktiv"
+  put empty into field "Veraltet"
+  variantenZeigen()
+  put vn into list "Varianten"
+  varianteZeigen(vn)
+  meldung("„" &amp; vn &amp; "“ abgerufen: " &amp; n &amp; " Abruf(e) in " &amp; format((t1 - t0) / 1000, 1) &amp; " s; " &amp; format(zeilen, 0) &amp; " Stunden gespeichert und Typtage gerechnet in " &amp; format((t2 - t1) / 1000, 1) &amp; " s (" &amp; 144 &amp; " Zeilen je Insert).")
+end abrufen</code></pre></details>
+<p><strong>Wo schaue ich nach?</strong> Card-Script „PV-Konfigurator“: <code>abrufen</code>, <code>pvgisUrl</code>, <code>reiheSpeichern</code>; die Tabellen in der Datenablage.</p>
+<p><strong>Was nehme ich mit?</strong></p>
+<ul><li>Netz ist in SLIM ein Ausdruck, <code>url …</code>, aber immer mit Erlaubnis des Stacks.</li><li>Viele Zahlen gehören in SQL, die Logik bleibt in SLIM.</li></ul></section>
+<section class="tour-seite"><h3 id="r-energymanager-tests">EnergyManager für Entwickler: Tests mit Gherkin</h3><p><strong>Was sieht man?</strong> Nichts – und das ist der Punkt: Die Kacheln stimmen, auch nach jeder Änderung am Script.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li>Die Card „Haus“ hat ein <strong>Test-Script</strong>. Es beginnt mit einer Beschreibung in</li></ul>
+<p><span class="ind"><abbr class="tip" tabindex="0" title="Eine Schreibweise für Testfälle in fast normaler Sprache: Feature, Scenario, Given, When, Then.">Gherkin</abbr>, die jeder lesen kann:</span></p>
+<pre><code>Feature: EnergyManager – was der Haushalt sieht, stimmt und bleibt stimmig
+  Als Haushalt will ich mich auf die Kacheln verlassen können,
+  damit ich Entscheidungen (PV, Akku, Auto, Tarif) danach treffen kann.</code></pre>
+<ul><li>Ein <strong>Test-Haushalt</strong> mit festen Annahmen wird eingetragen wie von einem Anwender. Die Tests prüfen dann Kacheln, Treppe und Ersparnis gegen erwartete Werte.</li><li>Die Card „Haus“ hat 20 Tests. Sie laufen im <strong>Test Mode</strong> der App und in jedem nächtlichen Lauf der Entwicklung. Eine Änderung, die eine Zahl verschiebt, fällt sofort auf.</li></ul>
+<p><strong>Wo schaue ich nach?</strong> Programmer Mode › Card „Haus“ › Test-Script; Dokumentation › Test Mode.</p>
+<p><strong>Was nehme ich mit?</strong> Eine App, die Entscheidungen vorbereitet, braucht Tests, die ihre Zahlen festhalten. In Liminal Space gehören sie zur Card, nicht in ein fremdes Werkzeug.</p></section></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../de/index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="../../faq/index.html">FAQ</a><a href="../../credits/index.html">Bildnachweis</a><a href="https://tester.liminal-space.pro/contact">Kontakt</a><a href="../../impressum/index.html">Impressum</a><a href="../../datenschutz/index.html">Datenschutz</a><span>Keine Cookies, kein Tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

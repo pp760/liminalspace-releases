@@ -240,3 +240,37 @@ figcaption .more{display:block;margin-top:4px;font-size:.86rem}
 .faq .q{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
 .faq h2{margin-top:1.8em}
 .credits li{margin-bottom:8px}
+/* Auftrag Tutorial 1, B: Kacheln und Bilder im Text (lsc html, model/MarkupHtml.kt) – eine Reihe, die umbricht */
+.embeds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:flex-start}
+.tile{display:flex;flex-direction:column;width:204px;text-decoration:none;color:inherit}
+.tile img,.tile .tile-blank{width:204px;height:102px;object-fit:cover;object-position:top left;background:#fff;border:1px solid #AAAAAA;border-radius:8px;display:block}
+.tile b{font-size:.93rem;margin-top:6px}.tile .tile-about{font-size:.8rem;color:var(--muted);line-height:1.35}
+a.tile:hover b{color:var(--link)}
+/* Auftrag Tutorial 3 Nachtrag, B: höchstens natürliche Größe (img ohne width), dünner Rahmen mit Innenabstand, allein in der Mitte */
+.pic{margin:0;flex:1 1 0;min-width:180px;max-width:100%}.pic img{max-width:100%;height:auto;display:block;margin:0 auto;box-sizing:border-box;padding:6px;background:#fff;border:1px solid #AAAAAA;border-radius:4px}
+.pic figcaption{font-size:.85rem;color:var(--muted);font-style:italic;text-align:center;margin-top:6px}
+/* Auftrag Tutorial 1, E: /tour/ – eingerückte Zeilen, hervorgehobene Objekte (in der App ein Link, der aufleuchten lässt), Rollen */
+.ind{display:block;padding-left:1.6em}.ind+br{display:none}
+mark.hl{background:rgba(255,196,60,.35);color:inherit;border-radius:3px;padding:0 3px}
+.tour h2.tour-rolle{margin-top:46px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.tour .tour-seite{margin-top:34px}
+/* Tutorial 3 Nachtrag: Seite „Apps“ (je App Kachel und Satz) und die Übersicht einer App */
+.tour .tour-app{margin-top:28px;overflow:hidden}.tour .tour-app h2{margin-top:0}.tour .tour-zurueck{margin:0 0 8px;font-size:.93rem}
+/* Auftrag Tutorial 1 Nachtrag (Build 382): Größe in Prozent (style="width:…"), Block am Rand mit dem Absatz daneben, ganzes Script aufklappbar */
+.embeds[style]{display:block}.embeds[style] .tile,.embeds[style] .tile img,.embeds[style] .tile .tile-blank{width:100%}
+.embeds[style] .tile img,.embeds[style] .tile .tile-blank{height:auto;aspect-ratio:2/1}.embeds[style] .pic{min-width:0}
+.embeds.float-right{float:right;margin:4px 0 14px 24px}.embeds.float-left{float:left;margin:4px 24px 14px 0}
+.clear{clear:both}
+details.script{margin:4px 0 18px}details.script summary{cursor:pointer;color:var(--link)}details.script pre{margin-top:8px}
+@media (max-width:640px){.embeds.float-right,.embeds.float-left{float:none;width:auto!important;margin:16px 0}}
+/* Auftrag Tutorial 2 (Build 383): Tooltip im Text <abbr class="tip" title="…"> – punktiert unterstrichen; die Maus zeigt den title, ein Tippen
+   (Smartphone; tabindex macht das Wort fokussierbar) bzw. die Tastatur zeigt die Erklärung als Feld darunter */
+abbr.tip{text-decoration:underline dotted #8A7A50;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;position:relative}
+abbr.tip:focus{outline:none;background:#F3EEDC;border-radius:3px}
+abbr.tip:focus::after{content:attr(title);position:absolute;left:0;top:1.6em;z-index:5;width:max-content;max-width:min(320px,80vw);
+  padding:6px 9px;background:#FFFBEA;color:#333;border:1px solid #C9B98A;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.15);
+  font:normal .85rem/1.4 "Space Grotesk",system-ui,sans-serif;white-space:normal;text-align:left}
+pre abbr.tip:focus::after{font-family:"Space Grotesk",system-ui,sans-serif}
+/* Auftrag Tutorial 2 Nachtrag (Build 384): Suchbegriffe [search "…"] – Lupe und Begriffe zum Abschreiben, noch ohne Link */
+a.search{white-space:normal}
+a.search code{user-select:all}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ersatzteillager: Übersicht · Liminal Space – Apps aus Cards</title>
+<meta name="description" content="Ein Lager mit Daten aus einem ERP: Teile nachbestellen, den Verbrauch auswerten, einen Betrieb im Takt beobachten. Du lernst das Muster vieler Apps in Unternehmen – und wie SQL, ein Card Index, verbundene Diagramme und ein Hintergrundprozess es umsetzen.">
+<meta property="og:title" content="Ersatzteillager: Übersicht · Liminal Space – Apps aus Cards">
+<meta property="og:description" content="Ein Lager mit Daten aus einem ERP: Teile nachbestellen, den Verbrauch auswerten, einen Betrieb im Takt beobachten. Du lernst das Muster vieler Apps in Unternehmen – und wie SQL, ein Card Index, verbundene Diagramme und ein Hintergrundprozess es umsetzen.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../../site.css">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a><header class="hdr"><div class="in"><a class="brand" href="../../de/index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../de/index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../tour/index.html" class="cur">Tutorial</a><span class="lang"><a href="../../index.html" hreflang="en" lang="en">EN</a> · <b>DE</b></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Tester werden</a><button class="theme" type="button" hidden aria-label="Hell und dunkel umschalten" title="Hell und dunkel umschalten"></button></nav><details class="burger"><summary aria-label="Menü">≡</summary><nav><a href="../../de/index.html">Home</a><a href="../../docs/index.html">Docs</a><a href="../../tour/index.html" class="cur">Tutorial</a><a href="../../join/index.html">Tester werden</a><a href="../../index.html">English</a></nav></details></div></header>
+<main id="inhalt">
+<section class="block"><div class="wrap"><article class="article tour" lang="de"><p class="tour-zurueck"><a href="../../tour/index.html">← Tutorial: die Apps</a></p><h1>Ersatzteillager: Übersicht</h1><div class="meta">Erzeugt aus Liminal Space 1.0.389 · <span lang="en">This tutorial is available in German only for now.</span></div><div class="embeds float-right" style="width:30%"><a class="tile" href="#r-ersatzteillager"><img src="../../img/tutorial/tile-bestellvorschlag.png" alt="" loading="lazy"><b>Bestellvorschlag</b></a></div><p>Ein Lager mit Daten aus einem ERP: Teile nachbestellen, den Verbrauch auswerten, einen Betrieb im Takt beobachten. Du lernst das Muster vieler Apps in Unternehmen – und wie SQL, ein Card Index, verbundene Diagramme und ein Hintergrundprozess es umsetzen.</p><h2 id="kennenlernen" class="tour-rolle">Kennenlernen</h2><ul><li><a href="#r-ersatzteillager">Ersatzteillager: Was es kann und wie der Ablauf ist</a></li><li><a href="#r-ersatzteillager-bestellen">Ersatzteillager: Bestellen</a></li><li><a href="#r-ersatzteillager-auswerten">Ersatzteillager: Auswerten</a></li><li><a href="#r-ersatzteillager-betrieb">Ersatzteillager: der Betrieb und „Und für mich?“</a></li></ul><h2 id="gebaut" class="tour-rolle">Wie sie gebaut ist</h2><p class="note">Diese Seiten führen in den <strong>Programmer Mode</strong> – dafür brauchst du Liminal Space unter Windows. Wie du die Testfassung bekommst, steht auf der Seite <a href="../../join/index.html">für Tester</a>.</p><ul><li><a href="#r-ersatzteillager-aufbau">Ersatzteillager für Entwickler: Aufbau auf einen Blick</a></li><li><a href="#r-ersatzteillager-erp">Ersatzteillager für Entwickler: Daten aus dem ERP</a></li><li><a href="#r-ersatzteillager-cardindex">Ersatzteillager für Entwickler: Bestellungen als Card Index</a></li><li><a href="#r-ersatzteillager-diagramme">Ersatzteillager für Entwickler: Diagramme und Listen verbinden, ABC in SQL</a></li><li><a href="#r-ersatzteillager-modul">Ersatzteillager für Entwickler: ein Hintergrundprozess im Modul</a></li><li><a href="#r-ersatzteillager-tests">Ersatzteillager für Entwickler: Tests mit Gherkin</a></li></ul><div style="clear:both"></div><section class="tour-seite"><h3 id="r-ersatzteillager">Ersatzteillager: Was es kann und wie der Ablauf ist</h3><div class="embeds float-right" style="width:40%"><a class="tile" href="#r-ersatzteillager"><img src="../../img/tutorial/tile-bestellvorschlag.png" alt="" loading="lazy"><b>Bestellvorschlag</b><span class="tile-about">Als Bestellvorschlag zeige ich dem Lager live aus dem ERP, welche Ersatzteile unter Mindestbestand liegen und noch nicht bestellt sind - filterbar nach Lieferant und ABC-Klasse - und bestelle genau die gewählten Teile (normal, express für A-Teile) oder alle C-Kleinteile automatisch, damit man sich nur noch um die Teile kümmert, die Aufmerksamkeit brauchen.</span></a></div>
+<p><strong>Wozu dient diese App?</strong><br>
+Eine Fabrik hält Ersatzteile für ihre Maschinen auf Lager: Sicherungen, Lager, Sensoren, Motoren. Fehlt ein wichtiges Teil, steht eine Maschine still. Das Ersatzteillager zeigt, <strong>welche Teile nachbestellt werden müssen</strong>, hilft beim Bestellen und zeigt, <strong>wo Material verbraucht wird und Geld im Lager steckt</strong>.</p>
+<div class="clear"></div>
+<p>Die Daten kommen aus einem <abbr class="tip" tabindex="0" title="Die zentrale Software eines Unternehmens für Einkauf, Lager, Produktion und Buchhaltung (Enterprise Resource Planning). Hier ein kleines Demo-ERP mit erfundenen Daten.">ERP-System</abbr>. Das Ersatzteillager liest dort Teile, Bestände und Lieferanten und schreibt fertige Bestellungen zurück.</p>
+<p><strong>Das Muster dahinter</strong> – es passt auf viele Apps in Unternehmen:<br>
+1. <strong>Daten aus einem anderen System lesen</strong>, hier über SQL aus dem ERP.<br>
+2. <strong>Daten bearbeiten, ohne das andere System zu verändern</strong>: Bestellungen entstehen erst als <abbr class="tip" tabindex="0" title="Eine Bestellung, die nur in Liminal Space existiert. Das ERP kennt sie noch nicht; man kann sie ändern oder verwerfen.">Entwurf</abbr> in Liminal Space.<br>
+3. <strong>Auswerten</strong> mit Diagrammen, die man anklicken kann.<br>
+4. <strong>Ergebnis zurückliefern</strong>: Erst „Bestellen“ überträgt eine geprüfte Bestellung ins ERP.</p>
+<p><strong>Der Ablauf im Lager</strong> – ein Kreislauf, der immer wieder läuft:</p>
+<ul><li>Die Maschinen verbrauchen Ersatzteile; jede Entnahme wird im ERP gebucht. In der Demo spielt das die Card <strong>Betrieb</strong> nach (Seite 4).</li><li>Fällt ein Teil unter seinen <abbr class="tip" tabindex="0" title="Die Menge, die immer auf Lager sein soll. Liegt der Bestand darunter, wird das Teil zum Bestellvorschlag.">Mindestbestand</abbr>, erscheint es im <strong>Bestellvorschlag</strong>.</li><li>Du wählst Teile und legst daraus Bestellungen an. Kleinteile der Klasse <abbr class="tip" tabindex="0" title="Billige Teile, deren Fehlen keine Maschine stört. Sie dürfen ohne weitere Prüfung bestellt werden.">C · unkritisch</abbr> legt die App auf Wunsch selbst an.</li><li>Du prüfst jede Bestellung im Entwurf und <strong>bestellst</strong> sie (sie geht ins ERP) oder <strong>verwirfst</strong> sie.</li><li>Am Liefertermin kommt die Ware an; der Bestand steigt wieder.</li></ul>
+<div class="embeds" style="width:100%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-prozess.png" alt="Der Ablauf als Prozessdiagramm (BPMN) – nur zur Erklärung, keine Prozess-Engine" loading="lazy"><figcaption>Der Ablauf als Prozessdiagramm (BPMN) – nur zur Erklärung, keine Prozess-Engine</figcaption></figure></div>
+<p><strong>Die sechs Bildschirme</strong> erreichst du über die Leiste oben: <strong>Bestellvorschlag</strong>, <strong>Bestellungen</strong>, <strong>Bestellen</strong>, <strong>Auswertung</strong>, <strong>ABC-Analyse</strong>, <strong>Betrieb</strong>.</p>
+<p><strong>Jedes Element erklärt sich selbst:</strong> Zeigst du auf einen Knopf oder eine Spaltenüberschrift, erklärt ein Tooltip, was er tut bzw. was die Spalte bedeutet.</p>
+<p>→ Neu bei Lager und Einkauf? Die wichtigsten Begriffe stehen auf den nächsten Seiten jeweils unter <strong>„Was bedeuten die Daten?“</strong>.</p></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-bestellen">Ersatzteillager: Bestellen</h3><h4 id="bestellvorschlag">Bestellvorschlag</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-bestellvorschlag.png" alt="Bestellvorschlag: Teile unter Mindestbestand, live aus dem ERP" loading="lazy"><figcaption>Bestellvorschlag: Teile unter Mindestbestand, live aus dem ERP</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> Du bist der <abbr class="tip" tabindex="0" title="Wer im Lager entscheidet, was wann und wo bestellt wird.">Disponent</abbr>. Du entscheidest, <strong>welche Teile</strong> du <strong>wie</strong> bestellst.</p>
+<div class="clear"></div>
+<p><strong>Was bedeuten die Daten?</strong> Jede Zeile ist ein Teil unter Mindestbestand, das noch auf keiner offenen Bestellung steht. Nichts davon ist im Stack gespeichert; die Zahlen kommen live aus dem ERP.</p>
+<ul><li><strong>Bestand:</strong> Bestand im ERP. <strong>Mindestbestand:</strong> darunter wird bestellt.</li><li><strong>Menge:</strong> vorgeschlagene <abbr class="tip" tabindex="0" title="Die Menge, die man von diesem Teil üblicherweise auf einmal bestellt. Steht im ERP beim Teil.">Bestellmenge</abbr>.</li><li><strong>Klasse:</strong> A, B oder C (ABC-Analyse, Seite 3) – wie viel das Teil zum Verbrauchswert beiträgt.</li><li><strong>Kritikalität:</strong> Stillstand, eingeschränkt oder unkritisch – was passiert, wenn das Teil fehlt: Die Maschine steht, sie läuft schlechter, oder nichts. Steht im ERP beim Teil.</li><li><strong>Reichweite:</strong> Tage bis der Bestand verbraucht ist (Verbrauch der letzten 30 Tage), leer = kein Verbrauch.</li><li><strong>Strategie:</strong> was die App empfiehlt:</li></ul>
+<p><span class="ind">- <strong>Express:</strong> ein A-Teil, das nicht bis zur Lieferung reicht;</span><br>
+<span class="ind">- <strong>Reichweite ok:</strong> ein A-Teil, das bis zur Lieferung reicht;</span><br>
+<span class="ind">- <strong>Vorschlag:</strong> du entscheidest;</span><br>
+<span class="ind">- <strong>automatisch:</strong> C · unkritisch, das legt die Automatik im Takt an.</span></p>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>Lieferant</strong> und <strong>Klasse</strong> filtern die Liste. Mit Strg bzw. Umschalt + Klick wählst du mehrere Teile.</li><li><strong>Bestellung anlegen:</strong> legt aus den gewählten Teilen – ohne Auswahl aus allen Vorschlägen des gewählten Lieferanten – je Lieferant eine Bestellung <strong>im Entwurf</strong> an. Noch geht nichts ins ERP.</li><li><strong>Express bestellen:</strong> nur für A-Teile. Die Rückfrage nennt Zuschlag und beide Liefertermine; nach „Express“ geht die Bestellung <strong>sofort</strong> ins ERP. Express liefert schneller, kostet aber mehr.</li><li><strong>C · unkritisch automatisch bestellen (n):</strong> bestellt nach <strong>einer</strong> Rückfrage alle Vorschläge C · unkritisch und überträgt sie gleich ins ERP, gekennzeichnet „automatisch angelegt“. Entwürfe der Automatik nimmt es mit; Entwürfe, die du von Hand angelegt hast, bleiben unberührt.</li><li>Unten: die <strong>Bestellungen im ERP</strong>, die neuesten zuerst.</li></ul>
+<h4 id="bestellungen">Bestellungen</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-bestellungen.png" alt="Bestellungen: oben die Vorgänge in Liminal Space, unten die Bestellungen im ERP" loading="lazy"><figcaption>Bestellungen: oben die Vorgänge in Liminal Space, unten die Bestellungen im ERP</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> Den Überblick behalten: Was wartet noch auf meine Prüfung, was ist schon bestellt, was geliefert?</p>
+<div class="clear"></div>
+<p><strong>Was bedeuten die Daten?</strong></p>
+<ul><li>Oben eine Zeile je Bestellung <strong>in Liminal Space</strong> mit <abbr class="tip" tabindex="0" title="Entwurf: nur in Liminal Space, noch änderbar. Übertragen: ans ERP übergeben, nur noch lesbar. Nicht mehr im ERP: das ERP kennt die Nummer nicht mehr (z. B. nach „Demo zurücksetzen“).">Status</abbr>. Einen verworfenen Entwurf gibt es nicht mehr: Stornieren löscht ihn.</li><li><strong>Herkunft:</strong> <strong>von Hand</strong> (du hast sie angelegt) oder <strong>automatisch angelegt</strong> (die Automatik der Card Betrieb oder der Knopf „C · unkritisch automatisch bestellen“).</li><li><strong>ERP-Nr:</strong> die Nummer, die das ERP beim Übertragen vergibt.</li><li>Unten die Bestellungen <strong>im ERP</strong> mit ihrem Status dort (bestellt, geliefert) – auch solche, die es nur im ERP gibt.</li></ul>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>Status, Zeitraum, Herkunft</strong> filtern. <strong>Öffnen</strong> oder Doppelklick öffnet die Bestellung; Rechtsklick: Öffnen oder Entwurf stornieren (nach einer Rückfrage gelöscht).</li><li><strong>Demo zurücksetzen:</strong> hält den Betrieb an, setzt das Demo-ERP auf den Ausgangsstand und löscht alle Bestellungen in Liminal Space. Einstellungen (Thema, Grenzen der ABC-Analyse, Takt, Automatik, Zeitraffer) bleiben. Es gibt eine Rückfrage.</li></ul>
+<h4 id="bestellen">Bestellen</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-bestellung.png" alt="Eine Bestellung im Entwurf: prüfen, ändern, übertragen oder verwerfen" loading="lazy"><figcaption>Eine Bestellung im Entwurf: prüfen, ändern, übertragen oder verwerfen</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> Die letzte Prüfung. <strong>Hier</strong> geht eine Bestellung ins ERP – oder wird verworfen.</p>
+<div class="clear"></div>
+<p><strong>Was bedeuten die Daten?</strong> Kopf (Vorgang, Lieferant, Datum, Status, Herkunft, Bemerkung) und Positionen (Teil, Bezeichnung, Menge, Preis, Summe). Bei einem A-Teil, das nicht bis zur Lieferung reicht, nennt ein Hinweis, was Express kosten und bringen würde. Eine Bestellung der Automatik sagt in roter Schrift, wann und warum sie angelegt wurde.</p>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>◀◀ ◀ ▶ ▶▶</strong> blättern durch alle Bestellungen.</li><li><strong>Menge ändern</strong> und <strong>Position entfernen</strong> ändern einen Entwurf.</li><li><strong>Bestellen (ins ERP übertragen):</strong> fragt einmal nach („… übertragen?“) und überträgt dann die ganze Bestellung <strong>in einem Schritt</strong>. Klappt etwas nicht, wird nichts übertragen. Danach ist die Bestellung nur noch lesbar.</li><li><strong>Express bestellen:</strong> wie Bestellen, aber schneller und mit Zuschlag; die Rückfrage nennt beides.</li><li><strong>Entwurf verwerfen:</strong> fragt nach und löscht den Entwurf; im ERP ändert sich nichts.</li></ul></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-auswerten">Ersatzteillager: Auswerten</h3><h4 id="auswertung">Auswertung</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-auswertung.png" alt="Auswertung: Balken und Torte sind mit den Tabellen darunter verbunden" loading="lazy"><figcaption>Auswertung: Balken und Torte sind mit den Tabellen darunter verbunden</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> Verstehen, <strong>wo</strong> Material verbraucht wird und <strong>wo Geld steckt</strong> – etwa um mit der Instandhaltung über eine Maschine zu sprechen, die besonders viele Teile braucht.</p>
+<div class="clear"></div>
+<p><strong>Was bedeuten die Daten?</strong></p>
+<ul><li><strong>Links:</strong> Entnahmen je Maschine in den letzten 30 Tagen, Wert in € (Menge in Klammern). Darunter die letzten Entnahmen der gewählten Maschine.</li><li><strong>Rechts</strong> nach Wahl: der <abbr class="tip" tabindex="0" title="Bestand × Preis: so viel Geld liegt als Ersatzteile im Regal.">Lagerwert</abbr> je Kategorie oder der Bestellwert je Lieferant (30 Tage).</li><li>Oben rechts, was seit dem Ausgangsstand der Demo passiert ist (Entnahmen, Bestellungen).</li></ul>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>Klick auf einen Balken oder ein Tortenstück</strong> wählt die Zeile in der Tabelle – und umgekehrt hebt eine gewählte Zeile ihren Balken bzw. ihr Tortenstück hervor.</li><li><strong>Rechts zeigen:</strong> Lagerwert je Kategorie oder Bestellwert je Lieferant.</li><li><strong>Neu rechnen:</strong> liest die Zahlen frisch aus dem ERP. Läuft der Betrieb, rechnet die Card in jedem Takt selbst neu.</li></ul>
+<h4 id="abc-analyse">ABC-Analyse</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-abc.png" alt="ABC-Analyse: Pareto-Kurve und Matrix aus Klasse und Kritikalität" loading="lazy"><figcaption>ABC-Analyse: Pareto-Kurve und Matrix aus Klasse und Kritikalität</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> Festlegen, worauf du achten musst: Wenige teure Teile machen den Großteil des Verbrauchs aus. Diese Teile verdienen Aufmerksamkeit, die vielen billigen nicht.</p>
+<div class="clear"></div>
+<p><strong>Was bedeuten die Daten?</strong></p>
+<ul><li><abbr class="tip" tabindex="0" title="Ein übliches Verfahren in Lager und Einkauf: Teile nach ihrem Anteil am Verbrauchswert in drei Klassen teilen.">ABC-Analyse</abbr>: Der <strong>Verbrauchswert</strong> eines Teils sind seine Entnahmen der letzten 90 Tage × Preis in €. Die Teile werden nach Verbrauchswert sortiert und aufsummiert:</li></ul>
+<p><span class="ind">- <strong>Klasse A:</strong> die Teile, die zusammen bis zur Grenze A (anfangs 80 %) des Verbrauchswerts ausmachen;</span><br>
+<span class="ind">- <strong>Klasse B:</strong> bis zur Grenze B (anfangs 95 %);</span><br>
+<span class="ind">- <strong>Klasse C:</strong> der Rest.</span></p>
+<ul><li><strong>Die Kurve links</strong> ist die <abbr class="tip" tabindex="0" title="Der aufsummierte Anteil am Verbrauchswert, Teil für Teil. Sie steigt anfangs steil: Wenige Teile machen viel aus.">Pareto-Kurve</abbr>.</li><li><strong>Die Matrix rechts</strong> zählt die Teile je Klasse und Kritikalität. Die Farbe ist die Strategie:</li></ul>
+<p><span class="ind">- <strong>orange:</strong> A-Teile – Reichweite gegen Lieferzeit prüfen, ggf. Express-Bestellung;</span><br>
+<span class="ind">- <strong>blau:</strong> Vorschlag – der Mensch legt an;</span><br>
+<span class="ind">- <strong>grün:</strong> C · unkritisch – automatisch im Entwurf.</span></p>
+<ul><li>Die Klasse wird <strong>nirgends gespeichert</strong>; die App rechnet sie bei jedem Öffnen neu aus den Daten des ERP.</li></ul>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>A bis / B bis:</strong> die beiden Grenzen. Eine Änderung rechnet alles neu, auch die Strategie im Bestellvorschlag.</li><li><strong>Klick auf ein Feld der Matrix</strong> zeigt nur dessen Teile; <strong>Alle Teile</strong> hebt den Filter auf.</li><li><strong>Klick auf die Kurve</strong> wählt das Teil an dieser Stelle; eine gewählte Zeile hebt ihr Feld in der Matrix und ihr Teil in der Kurve hervor.</li></ul>
+<p><em>Suchbegriffe:</em> <a class="search" href="https://www.google.com/search?q=ABC-Analyse+Lager" target="liminal-suche" title="Suche: ABC-Analyse Lager">🔍 <code>ABC-Analyse Lager</code></a> · <a class="search" href="https://www.google.com/search?q=Pareto-Prinzip" target="liminal-suche" title="Suche: Pareto-Prinzip">🔍 <code>Pareto-Prinzip</code></a></p></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-betrieb">Ersatzteillager: der Betrieb und „Und für mich?“</h3><h4 id="betrieb">Betrieb</h4>
+<div class="embeds float-right" style="width:55%"><figure class="pic"><img src="../../img/tutorial/tutorial-etl-betrieb.png" alt="Betrieb: Maschinen verbrauchen im Takt, Bestellungen kommen als Wareneingang an" loading="lazy"><figcaption>Betrieb: Maschinen verbrauchen im Takt, Bestellungen kommen als Wareneingang an</figcaption></figure></div>
+<p><strong>Meine Rolle:</strong> In der Demo bist du hier der Regisseur: Du lässt die Fabrik laufen und siehst, wie sich das Lager leert und wieder füllt. Im echten Leben gibt es diese Card nicht – da verbrauchen echte Maschinen.</p>
+<div class="clear"></div>
+<p><strong>Was passiert?</strong></p>
+<ul><li>In jedem <strong>Takt</strong> verbraucht eine zufällige Maschine ein bis drei passende Ersatzteile – nur, was auf Lager ist. Jede Entnahme wird im ERP gebucht.</li><li>Bestellungen kommen am <strong>Liefertermin</strong> als Wareneingang an. Du bekommst eine <strong>Meldung</strong>; ein Klick darauf zeigt die Bestellung.</li><li>Ist die Hälfte der Teile leer, hält der Betrieb an, damit die Demo das Lager nicht über Nacht leer verbraucht.</li><li>Der Betrieb läuft <strong>im Hintergrund weiter</strong>, auch wenn du zum Bestellvorschlag oder zur Auswertung wechselst.</li></ul>
+<p><strong>Was bewirken die Knöpfe?</strong></p>
+<ul><li><strong>Takt alle … Sekunden</strong>, <strong>Start</strong>, <strong>Stopp</strong>.</li><li><strong>Zeitraffer (1 Takt = 1 Tag):</strong> Bestellungen kommen nach so vielen Takten, wie sie Liefertage haben – man muss nicht tagelang warten.</li><li><strong>Automatik an/aus:</strong> Ist sie an, legt die App in jedem Takt je Lieferant eine Sammelbestellung <strong>C · unkritisch im Entwurf</strong> an (Herkunft „automatisch angelegt“) – solange eine Card des Lagers offen ist. Du prüfst sie unter Bestellungen.</li><li><strong>Automatik jetzt prüfen:</strong> dasselbe sofort, ohne auf den Takt zu warten.</li><li><strong>Offene Lieferungen buchen:</strong> bucht alle offenen Lieferungen sofort als Wareneingang – der Ausweg, wenn der Betrieb angehalten hat.</li><li><strong>Demo zurücksetzen:</strong> wie unter Bestellungen.</li></ul>
+<p><strong>Gleiche App, verschiedene Geräte:</strong> Das Ersatzteillager gibt es nur am Desktop (Windows), weil es eine Datenverbindung zu einem ERP braucht.</p>
+<p><strong>Und für mich?</strong><br>
+<strong>Heute</strong> ist das Ersatzteillager eine Demo mit einem kleinen, erfundenen ERP. Es zeigt ein Muster, das in vielen Unternehmen vorkommt: Daten aus einem vorhandenen System lesen, bearbeiten, auswerten und das Ergebnis zurückgeben – <strong>ohne das vorhandene System umzubauen</strong>. Wer eine Datenbank hat, die man über SQL erreicht, kann nach diesem Muster eine eigene App bauen: Die Daten bleiben, wo sie sind, und die App erklärt sich selbst.</p>
+<p>→ Wie das Ersatzteillager gebaut ist: <a href="#r-ersatzteillager-aufbau">Für Entwickler</a></p></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-aufbau">Ersatzteillager für Entwickler: Aufbau auf einen Blick</h3><p><strong>Aus welchen Cards besteht die App?</strong> Aus acht, dazu einem Modul:</p>
+<ul><li><strong>Bestellvorschlag</strong>, <strong>Bestellungen</strong>, <strong>Auswertung</strong>, <strong>ABC-Analyse</strong>, <strong>Betrieb:</strong> die Fachkarten.</li><li><strong>Bestellung:</strong> ein <strong>Card Index</strong> – eine Card, ein Record je Bestellung (Seite „Bestellungen als Card Index“). In der Leiste heißt sie „Bestellen“.</li><li><strong>Lager-Rahmen:</strong> eine Komponente, die als HyperView hinter jeder Fachkarte liegt: Hintergrund, Leiste, Themenwahl (Platine oder Blaupause) – und <strong>die eine Rechnung der ABC-Analyse</strong> im Button „Logik“. Eine Änderung hier wirkt auf allen Cards.</li><li><strong>Lager-Diagramm:</strong> eine Komponente für Balken und Torten, die man anklicken kann.</li><li><strong>Modul „Ersatzteillager“:</strong> der Code, der über Kartenwechsel hinweg lebt – Takt, Wareneingang, Automatik, Demo zurücksetzen.</li><li>Dazu aus einem eigenen Baustein: die Card <strong>ER-Diagramm</strong>, die das Datenmodell des ERP zeigt.</li></ul>
+<div class="embeds"><a class="tile" href="#r-ersatzteillager"><img src="../../img/tutorial/tile-bestellvorschlag.png" alt="" loading="lazy"><b>Bestellvorschlag</b><span class="tile-about">Als Bestellvorschlag zeige ich dem Lager live aus dem ERP, welche Ersatzteile unter …</span></a><div class="tile"><img src="../../img/tutorial/tile-bestellungen.png" alt="" loading="lazy"><b>Bestellungen</b><span class="tile-about">Als Übersicht der Bestellungen zeige ich alle Datensätze der Kartei „Bestellung“ mit …</span></div><div class="tile"><img src="../../img/tutorial/tile-bestellung.png" alt="" loading="lazy"><b>Bestellung</b><span class="tile-about">Als Kartei „Bestellung“ halte ich jede Bestellung als Datensatz derselben Karte – …</span></div><div class="tile"><img src="../../img/tutorial/tile-auswertung.png" alt="" loading="lazy"><b>Auswertung</b><span class="tile-about">Als Auswertung zeige ich aus dem ERP die Entnahmen je Maschine der letzten 30 Tage und …</span></div><div class="tile"><img src="../../img/tutorial/tile-abc-analyse.png" alt="" loading="lazy"><b>ABC-Analyse</b><span class="tile-about">Als ABC-Analyse zeige ich dem Lager, welche Ersatzteile den Großteil des Verbrauchswerts …</span></div><div class="tile"><img src="../../img/tutorial/tile-betrieb.png" alt="" loading="lazy"><b>Betrieb</b><span class="tile-about">Als Betrieb lasse ich im Takt Maschinen Ersatzteile verbrauchen - nur, was auf Lager ist …</span></div><div class="tile"><img src="../../img/tutorial/tile-lager-rahmen.png" alt="" loading="lazy"><b>Lager-Rahmen</b><span class="tile-about">Als Rahmen des Ersatzteillagers liege ich hinter jeder Fachkarte und gebe ihr …</span></div><div class="tile"><img src="../../img/tutorial/tile-lager-diagramm.png" alt="" loading="lazy"><b>Lager-Diagramm</b><span class="tile-about">Als Komponente Lager-Diagramm zeichne ich Zahlen des Ersatzteillagers als Balken oder …</span></div></div>
+<p><strong>Was ist an diesem Beispiel interessant?</strong></p>
+<ul><li>Daten aus einer <strong>externen SQL-Datenbank</strong> – live, nichts davon im Stack.</li><li><strong>Card Index</strong> als Sammler für Bestellungen, die offline entstehen.</li><li><strong>Diagramme, die mit einer List verbunden sind</strong> – in beide Richtungen.</li><li><strong>Ein Hintergrundprozess</strong> in einem Modul, ganz in SLIM, ohne Plugin.</li><li><strong>Tests mit Gherkin</strong> für jede Fachkarte.</li><li>Wie überall in Liminal Space erklärt sich jedes Objekt selbst (<code>about</code>), bis zu den Spalten einer List.</li></ul></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-erp">Ersatzteillager für Entwickler: Daten aus dem ERP</h3><p><strong>Was sieht man?</strong> Bestände, Lieferanten, Bestellungen – immer aktuell, auch während der Betrieb im Hintergrund bucht.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Eine Datenverbindung</strong> mit Namen „ERP“. Welche Datenbank dahinter steht, trägt der Anwender auf seinem Rechner ein, nicht der Stack. Ohne diese Freigabe gibt es keinen Zugriff.</li><li><strong>Lesen in einer Zeile</strong> (aus „Express bestellen“ im Bestellvorschlag):</li></ul>
+<pre><code>put <abbr class="tip" tabindex="0" title="führt genau eine Anweisung aus; das Ergebnis ist CSV mit Kopfzeile (deshalb line 2)">sql</abbr> "select lieferzeit_tage, express_tage, express_zuschlag from lieferant where nr = ?" <abbr class="tip" tabindex="0" title="der Name der Datenverbindung">using</abbr> "ERP" <abbr class="tip" tabindex="0" title="die Werte für die ? – nie in den Text kleben">with</abbr> item 1 of z into x
+put line 2 of x into l</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>sql</code>: führt genau eine Anweisung aus; das Ergebnis ist CSV mit Kopfzeile (deshalb <code>line 2</code>).</li><li><code>using</code>: der Name der Datenverbindung.</li><li><code>with</code>: die Werte für die <code>?</code> – nie in den Text kleben.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>/* @about Als Funktion expressBestellen bestelle ich gewählte A-Teile express - nach EINER Rückfrage mit Zuschlag und beiden
+   Lieferterminen je Lieferant - und übertrage sie gleich, damit ein teures, knappes Teil ohne Umweg über die Bestellung
+   rechtzeitig kommt und der teure Weg trotzdem eine bewusste Entscheidung bleibt. */
+command expressBestellen
+  put sichtbareAuswahl() into sel
+  if sel = empty then
+    put "Bitte zuerst A-Teile im Vorschlag wählen (Strg/Umschalt + Klick für mehrere)." into field "Meldung"
+    return empty
+  end if
+  repeat for each line t in sel
+    put zeileImVorschlag(t) into i
+    if cell "Klasse" of line i of list "Vorschlag" &lt;&gt; "A" then
+      put "Express nur für A-Teile – " &amp; t &amp; " ist Klasse " &amp; cell "Klasse" of line i of list "Vorschlag" &amp; "." into field "Meldung"
+      return empty
+    end if
+  end repeat
+  put positionenDerAuswahl(sel) into pos
+  put empty into frage
+  put "|" into gesehen
+  put 0 into k
+  repeat for each line z in pos
+    if offset("|" &amp; item 1 of z &amp; "|", gesehen) = 0 then
+      put gesehen &amp; item 1 of z &amp; "|" into gesehen
+      put k + 1 into k
+      put sql "select lieferzeit_tage, express_tage, express_zuschlag from lieferant where nr = ?" using "ERP" with item 1 of z into x
+      put line 2 of x into l
+      put "Express bei " &amp; item 2 of z &amp; ": Zuschlag " &amp; format(item 3 of l, 2) &amp; " €, Lieferung am " &amp; dateAdd(the isoDate, item 2 of l) &amp; " statt am " &amp; dateAdd(the isoDate, item 1 of l) &amp; "." into s
+      if frage = empty then
+        put s into frage
+      else
+        put frage &amp; CR &amp; s into frage
+      end if
+    end if
+  end repeat
+  answer frage &amp; CR &amp; teileText(the number of lines of pos, k) &amp; " express bestellen und gleich übertragen?" with "Abbrechen" or "Express"
+  if it = "Express" then
+    set the value of list "Vorschlag" to empty
+    send "vorgaengeAnlegen" with pos, "express" to this card
+    put the result into erg
+    send "filtern" to this card
+    put "Express: " &amp; uebertragenBericht(erg) into field "Meldung"
+  else
+    put "Abgebrochen – nichts bestellt, die Auswahl bleibt." into field "Meldung"
+  end if
+end expressBestellen</code></pre></details>
+<ul><li><strong>Eine List zeigt eine Abfrage direkt.</strong> Die List „Vorschlag“ hat die Eigenschaften <code>dataSource</code> (QUERY), <code>connection</code> („ERP“), <code>query</code> und <code>queryParams</code>. Ändert sich ein Filter, setzt das Script nur die Parameter neu (<code>filtern</code>); die List liest selbst. Mit <code>columnAbout</code> erklärt jede Spalte ihre Bedeutung als Tooltip.</li><li><strong>Das Datenmodell sieht man in Liminal Space selbst:</strong> Die Card ER-Diagramm liest die Tabellen einer Verbindung mit Spalten, Schlüsseln und Beziehungen. Jede Tabelle beschreibt sich mit einem <code>about</code> (<code>tableMeanings</code>), wie ein Objekt.</li></ul>
+<div class="embeds" style="width:60%"><div class="tile"><img src="../../img/tutorial/tile-er-diagramm.png" alt="" loading="lazy"><b>ER-Diagramm</b><span class="tile-about">Als ER-Diagramm zeige ich das Datenmodell hinter einer Anwendung - die Tabellen einer Datenverbindung oder der Datenablage mit Spalten, Typen, Schlüsseln, den Beziehungen der Fremdschlüssel und der Bedeutung jeder Tabelle -, damit man sieht, mit welchen Daten die Karten arbeiten und wozu, ohne eine Tabelle zu kennen und ohne etwas zu verändern.</span></div></div>
+<p><strong>Wo schaue ich nach?</strong> List „Vorschlag“ der Card Bestellvorschlag (Eigenschaften), Card-Script „Bestellvorschlag“: <code>abfrageSetzen</code>, <code>filtern</code>.</p>
+<p><strong>Was nehme ich mit?</strong></p>
+<ul><li>Liminal Space ersetzt kein vorhandenes System; es setzt sich daneben.</li><li>Eine List mit Abfrage ist die kürzeste Brücke von einer Datenbank auf den Bildschirm.</li></ul></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-cardindex">Ersatzteillager für Entwickler: Bestellungen als Card Index</h3><p><strong>Was sieht man?</strong> Bestellungen, die man in Ruhe prüft und ändert, bevor das ERP etwas davon erfährt.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Ein Card Index:</strong> Die Card „Bestellung“ hat <strong>ein</strong> Layout und <strong>ein</strong> Script; jede Bestellung ist ein Record. <code>recordsOf("Bestellung")</code> liefert alle, <code>recordValue(…)</code> liest einen Wert, <code>go to card "Bestellung" record id …</code> öffnet einen.</li><li><strong>Offline bearbeiten:</strong> Ein Entwurf liegt nur im Stack. Das ERP wird erst beim Bestellen berührt.</li><li><strong>Übertragen in einer Transaktion:</strong> Kopf und Positionen gehen ganz oder gar nicht ins ERP:</li></ul>
+<pre><code><abbr class="tip" tabindex="0" title="alles bis end transaction gilt zusammen – ein Fehler darin nimmt alles zurück">transaction</abbr> using "ERP"
+  put sql "select count(*) as n from lieferant where nr = ?" with lnr into x
+  if line 2 of x = 0 then <abbr class="tip" tabindex="0" title="bricht bewusst ab, mit einem Grund; im ERP bleibt nichts">rollback</abbr> "Lieferant " &amp; lnr &amp; " gibt es im ERP nicht (mehr)"
+  …
+  sql "insert into bestellung (nr, lieferant, datum, status, bemerkung, art, liefertermin) values (?, ?, ?, ?, ?, ?, ?)" with nr, lnr, heute, "bestellt", bem, art, termin
+  repeat for each line z in pos
+    …
+    sql "insert into bestellposition (bestellung, teil, menge, preis) values (?, ?, ?, ?)" with nr, teil, menge, preis
+  end repeat
+  put "ja" into ok
+end <abbr class="tip" tabindex="0" title="alles bis end transaction gilt zusammen – ein Fehler darin nimmt alles zurück">transaction</abbr></code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>transaction</code>: alles bis <code>end transaction</code> gilt zusammen – ein Fehler darin nimmt alles zurück.</li><li><code>rollback</code>: bricht bewusst ab, mit einem Grund; im ERP bleibt nichts.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>/* @about Als Funktion uebertragen schreibe ich die Bestellung in EINER Transaktion ins ERP (Kopf mit Art und Liefertermin,
+   alle Positionen, neue Nummer B-Jahr-nnnn; bei Express den Zuschlag in die Bemerkung), damit dort nie eine halbe
+   Bestellung steht; scheitert es, bleibt die Karte im Entwurf und nennt den Grund. */
+command uebertragen art
+  if art &lt;&gt; "express" then
+    put "normal" into art
+  end if
+  put the value of field "LieferantNr" into lnr
+  put the value of field "Bemerkung" into bem
+  put the data of list "Positionen" into pos
+  put substring(the isoDate, 1, 4) into jahr
+  put the isoDate into heute
+  put empty into nr
+  put empty into termin
+  put empty into zuschlag
+  put empty into grund
+  put "nein" into ok
+  try
+    transaction using "ERP"
+      put sql "select count(*) as n from lieferant where nr = ?" with lnr into x
+      if line 2 of x = 0 then rollback "Lieferant " &amp; lnr &amp; " gibt es im ERP nicht (mehr)"
+      put sql "select lieferzeit_tage, express_tage, express_zuschlag from lieferant where nr = ?" with lnr into x
+      put line 2 of x into l
+      if art = "express" then
+        put item 2 of l into tage
+        put "Express-Zuschlag " &amp; format(item 3 of l, 2) &amp; " €" into zuschlag
+        if bem = empty then
+          put zuschlag into bem
+        else
+          put bem &amp; " · " &amp; zuschlag into bem
+        end if
+      else
+        put item 1 of l into tage
+      end if
+      if tage = empty then
+        put 0 into tage
+      end if
+      put dateAdd(heute, tage) into termin
+      put sql "select max(nr) as nr from bestellung where nr like ?" with "B-" &amp; jahr &amp; "-%" into x
+      put line 2 of x into hoechste
+      if hoechste = empty then
+        put 1 into lfd
+      else
+        put substring(hoechste, 8) + 1 into lfd
+      end if
+      put "000" &amp; lfd into s
+      put "B-" &amp; jahr &amp; "-" &amp; substring(s, length(s) - 3) into nr
+      sql "insert into bestellung (nr, lieferant, datum, status, bemerkung, art, liefertermin) values (?, ?, ?, ?, ?, ?, ?)" with nr, lnr, heute, "bestellt", bem, art, termin
+      repeat for each line z in pos
+        put item 1 of z into teil
+        put item 3 of z into menge
+        put item 4 of z into preis
+        put sql "select count(*) as n from teil where nr = ?" with teil into x
+        if line 2 of x = 0 then rollback "Teil " &amp; teil &amp; " gibt es im ERP nicht (mehr)"
+        sql "insert into bestellposition (bestellung, teil, menge, preis) values (?, ?, ?, ?)" with nr, teil, menge, preis
+      end repeat
+      put "ja" into ok
+    end transaction
+    put the result into grund
+  on error
+    put the error into grund
+  end try
+  if ok = "ja" then
+    put "übertragen" into field "Status"
+    put nr into field "ERP-Nr"
+    put art into field "Art"
+    put termin into field "Liefertermin"
+    put bem into field "Bemerkung"
+    if the number of lines of pos = 1 then
+      put "Bestellung " &amp; nr &amp; " mit 1 Position ins ERP übertragen" into m
+    else
+      put "Bestellung " &amp; nr &amp; " mit " &amp; the number of lines of pos &amp; " Positionen ins ERP übertragen" into m
+    end if
+    if art = "express" then
+      put m &amp; " – Express, Lieferung am " &amp; termin &amp; " (" &amp; zuschlag &amp; " als Bemerkung)." into field "Meldung"
+    else
+      put m &amp; ", Lieferung am " &amp; termin &amp; "." into field "Meldung"
+    end if
+  else
+    put "Nicht übertragen – im ERP wurde nichts geändert, die Bestellung bleibt im Entwurf. Grund: " &amp; grund into field "Meldung"
+  end if
+  send "zustand" to this card
+end uebertragen</code></pre></details>
+<ul><li><strong>Danach nur lesbar:</strong> Eine übertragene Bestellung sperrt ihre Fields (<code>sperren</code>). Nichts wird nachträglich unbemerkt geändert.</li></ul>
+<p><strong>Was nehme ich mit?</strong> Ein Card Index ist der natürliche Ort für Vorgänge: eine Card, viele Records, ein Script.</p></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-diagramme">Ersatzteillager für Entwickler: Diagramme und Listen verbinden, ABC in SQL</h3><p><strong>Was sieht man?</strong> Ein Klick auf einen Balken wählt die Zeile – und eine gewählte Zeile hebt ihren Balken hervor.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Die Komponente Lager-Diagramm</strong> zeichnet mit <code>draw on button "Graph"</code> Balken, Säulen, Linie, Torte oder Streuung. Jeder Balken und jedes Tortenstück trägt den Schlüssel seiner Tabellenzeile als <strong>tag</strong>.</li><li><strong>Klick ins Diagramm:</strong> <code>the clickTag</code> liefert den Schlüssel; das Script der HyperView auf der Card Auswertung schickt ihn an die Card, die damit die Zeile wählt.</li></ul>
+<pre><code>on mouseUp
+  put the <abbr class="tip" tabindex="0" title="the clickTag ist der tag der Form, auf die geklickt wurde; leer daneben">clickTag</abbr> into k
+  if k &lt;&gt; empty then
+    send "waehlen" with "Entnahmen", k to this card
+  end if
+end mouseUp</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>clickTag</code>: <code>the clickTag</code> ist der tag der Form, auf die geklickt wurde; leer daneben.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>-- Klick in das Balkendiagramm: der tag des Balkens (bzw. seiner Beschriftung) ist die Nr der Maschine; daneben
+-- geklickt (kein tag) ändert nichts
+on mouseUp
+  put the clickTag into k
+  if k &lt;&gt; empty then
+    send "waehlen" with "Entnahmen", k to this card
+  end if
+end mouseUp</code></pre></details>
+<ul><li><strong>Zeile gewählt:</strong> <code>selectionChanged</code> der List zeichnet neu und gibt den Schlüssel als „markiert“ mit.</li><li><strong>Die ABC-Analyse ist eine einzige SQL-Abfrage</strong> im Button „Logik“ des Lager-Rahmens (abcAbfrage). Sie summiert mit einer <abbr class="tip" tabindex="0" title="SQL-Funktion, die über geordnete Zeilen rechnet, z. B. eine laufende Summe: sum(…) over (order by …).">Fensterfunktion</abbr> den Verbrauchswert auf und leitet daraus Klasse, Reichweite und Strategie ab. Bestellvorschlag, Bestellung, ABC-Analyse und Automatik holen sie <strong>an dieser einen Stelle</strong> – deshalb zeigen alle dasselbe:</li></ul>
+<pre><code>send "abcAbfrage" to button "Logik" of hyperview "Rahmen"
+put "select l.name as Lieferant, t.nr as Teil, t.bezeichnung as Bezeichnung, t.bestand as Bestand, t.mindestbestand as Mindestbestand, t.bestellmenge as Menge, t.preis as Preis, a.klasse as Klasse, a.kritikalitaet as [Kritikalität], a.reichweite as Reichweite, a.strategie as Strategie, t.lieferant as LieferantNr from teil t join lieferant l on l.nr = t.lieferant join (" &amp; the <abbr class="tip" tabindex="0" title="the result ist die Abfrage des Rahmens, hier als Unterabfrage „a“ eingesetzt">result</abbr> &amp; ") a on a.nr = t.nr where t.bestand &lt; t.mindestbestand and t.nr not in (select p.teil from bestellposition p join bestellung b on b.nr = p.bestellung where b.status = 'bestellt') and (? = 'alle' or t.lieferant = ?) and (? = 'alle' or a.klasse = ?) order by l.name, t.nr" into q</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>result</code>: <code>the result</code> ist die Abfrage des Rahmens, hier als Unterabfrage „a“ eingesetzt.</li></ul>
+<details class="script"><summary>Handler ansehen</summary><pre><code>-- Vorschlag = Teile unter Mindestbestand ohne offene Bestellung, dazu Klasse, Kritikalität, Reichweite und Strategie aus
+-- dem Abfrage-Baustein des Lager-Rahmens - dieselbe Rechnung wie auf der Karte ABC-Analyse (Grenzen dort)
+command abfrageSetzen
+  send "abcAbfrage" to button "Logik" of hyperview "Rahmen"
+  put "select l.name as Lieferant, t.nr as Teil, t.bezeichnung as Bezeichnung, t.bestand as Bestand, t.mindestbestand as Mindestbestand, t.bestellmenge as Menge, t.preis as Preis, a.klasse as Klasse, a.kritikalitaet as [Kritikalität], a.reichweite as Reichweite, a.strategie as Strategie, t.lieferant as LieferantNr from teil t join lieferant l on l.nr = t.lieferant join (" &amp; the result &amp; ") a on a.nr = t.nr where t.bestand &lt; t.mindestbestand and t.nr not in (select p.teil from bestellposition p join bestellung b on b.nr = p.bestellung where b.status = 'bestellt') and (? = 'alle' or t.lieferant = ?) and (? = 'alle' or a.klasse = ?) order by l.name, t.nr" into q
+  if the query of list "Vorschlag" &lt;&gt; q then
+    set the query of list "Vorschlag" to q
+  end if
+end abfrageSetzen</code></pre></details>
+<ul><li><strong>Pareto-Kurve und Matrix</strong> sind Zeichnungen mit tags wie die Balken: Ein Klick auf ein Feld liefert z. B. „A · Stillstand“.</li></ul>
+<p><strong>Was nehme ich mit?</strong></p>
+<ul><li><code>tag</code> und <code>the clickTag</code> machen aus jeder Zeichnung eine Bedienoberfläche.</li><li>Eine Rechnung, die mehrere Cards brauchen, gehört an genau eine Stelle.</li></ul></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-modul">Ersatzteillager für Entwickler: ein Hintergrundprozess im Modul</h3><p><strong>Was sieht man?</strong> Der Betrieb läuft weiter, während man zum Bestellvorschlag wechselt; ein Wareneingang meldet sich auf jeder Card.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li><strong>Ein Modul des Stacks</strong>, ganz in SLIM, ohne Plugin. Es kommt mit dem Card-Package. Nachrichtenweg: Objekt → Card → Stack-Script → Modul.</li><li><strong>Die Card startet nur:</strong> Start auf der Card Betrieb schickt die Taktzeit ans Modul; ohne Modul sagt die Card, was fehlt (<code>dispatch</code> ist kein Fehler).</li></ul>
+<pre><code>dispatch "lagerBetriebStart" with s * 1000 to this stack</code></pre>
+<details class="script"><summary>Handler ansehen</summary><pre><code>command starten
+  put the value of field "Taktzeit" into s
+  if s = empty then
+    put 0 into s
+  end if
+  if s &lt; 1 or s &gt; 60 then
+    put "Bitte eine Taktzeit von 1 bis 60 Sekunden eingeben." into field "Meldung"
+  else
+    dispatch "lagerBetriebStart" with s * 1000 to this stack
+    put the result into grund
+    put it into wie
+    if wie = "unhandled" then
+      put "Der Takt fehlt – das Modul „Ersatzteillager“ fehlt im Stack (Stack › Skript › Modul; es kommt mit dem Kartenpaket des Lagers)." into field "Meldung"
+    else if grund &lt;&gt; empty then
+      put grund &amp; " " &amp; auswegText() into field "Meldung"
+    else
+      put "Betrieb gestartet – der erste Takt kommt in " &amp; s &amp; " s." into field "Meldung"
+    end if
+  end if
+  send "anzeigen" to this card
+end starten</code></pre></details>
+<ul><li><strong>Der Takt bestellt sich selbst:</strong> Jeder Takt schickt den nächsten mit <code>send … in … milliseconds</code> – eine <strong>geplante Nachricht</strong>. Eine <strong>Laufnummer</strong> sorgt dafür, dass nie zwei Ketten nebeneinander laufen: Ein Takt einer alten Kette tut nichts. Aus dem Modul:</li></ul>
+<pre><code>command lagerBetriebBestellen <abbr class="tip" tabindex="0" title="die Laufnummer der Kette; lagerBetriebTakt tut nur etwas, wenn sie noch die aktuelle ist">lauf</abbr>
+  put <abbr class="tip" tabindex="0" title="liest den Zustand aus der Datenablage">lagerWert</abbr>("betrieb_takt") into ms
+  if ms = empty then
+    put 3000 into ms
+  end if
+  send "lagerBetriebTakt" with <abbr class="tip" tabindex="0" title="die Laufnummer der Kette; lagerBetriebTakt tut nur etwas, wenn sie noch die aktuelle ist">lauf</abbr> to this stack in ms milliseconds
+  <abbr class="tip" tabindex="0" title="schreibt ihn dorthin">lagerSetzen</abbr>("betrieb_bestellt", the result)
+end lagerBetriebBestellen</code></pre>
+<p><em>Legende:</em></p>
+<ul><li><code>lauf</code>: die Laufnummer der Kette; <code>lagerBetriebTakt</code> tut nur etwas, wenn sie noch die aktuelle ist.</li><li><code>lagerWert</code>: liest den Zustand aus der Datenablage.</li><li><code>lagerSetzen</code>: schreibt ihn dorthin.</li></ul>
+<p>Und sonst im Modul:</p>
+<ul><li><strong>Der Zustand liegt in der Datenablage</strong> (Tabelle <code>lager_einstellung</code>), nicht in Variablen – so lesen ihn auch die Cards.</li><li><strong>Jede Entnahme ist eine Transaktion</strong> im ERP (Bewegung und Bestand zusammen).</li><li><strong>Die aktive Card erfährt jeden Takt:</strong> <code>dispatch "lagerGetaktet" to this card</code>. Die Auswertung rechnet dann neu, der Betrieb zeigt das Protokoll.</li><li><strong>Meldung mit Ziel:</strong> <code>notify … to card "Bestellungen" with nr</code> – ein Klick auf die Meldung öffnet genau diese Bestellung (<code>openNotification</code>).</li></ul>
+<p><strong>Was nehme ich mit?</strong> Ein Hintergrundprozess braucht in Liminal Space keine Threads: Nachrichten mit Verzögerung, ein Zustand in der Datenablage und eine Laufnummer genügen.</p></section>
+<section class="tour-seite"><h3 id="r-ersatzteillager-tests">Ersatzteillager für Entwickler: Tests mit Gherkin</h3><p><strong>Was sieht man?</strong> Nichts – die Zahlen stimmen auch nach jeder Änderung.</p>
+<p><strong>Wie ist es gebaut?</strong></p>
+<ul><li>Jede Fachkarte hat eine Beschreibung in <abbr class="tip" tabindex="0" title="Eine Schreibweise für Testfälle in fast normaler Sprache: Feature, Scenario, Given, When, Then.">Gherkin</abbr> und ein Test-Script, z. B. der Bestellvorschlag:</li></ul>
+<pre><code>Feature: Bestellvorschlag aus dem ERP
+  Scenario: Vorschlag zeigt genau die Teile unter Mindestbestand ohne offene Bestellung
+    Given das ERP mit seinen Teilen und Bestellungen
+    When ich die Karte "Bestellvorschlag" öffne und "(alle Lieferanten)" gewählt ist
+    Then zeigt die Liste "Vorschlag" genau die Teile mit Bestand unter Mindestbestand,
+      die auf keiner Bestellung mit Status "bestellt" stehen</code></pre>
+<ul><li>Die Tests laufen gegen das Demo-ERP im Ausgangsstand, im <strong>Test Mode</strong> der App und in jedem nächtlichen Lauf der Entwicklung: Bestellvorschlag 22, Bestellung 19, Bestellungen 20, Auswertung 18, ABC-Analyse 10, Betrieb 21 und Lager-Rahmen 8 – zusammen 118.</li></ul>
+<p><strong>Wo schaue ich nach?</strong> Programmer Mode › Card „Bestellvorschlag“ › Test-Script; Dokumentation › Test Mode.</p>
+<p><strong>Was nehme ich mit?</strong> Auch eine App mit externer Datenbank lässt sich vollständig testen, wenn ihre Daten einen festen Ausgangsstand haben.</p></section></article></div></section>
+</main>
+<footer class="ftr"><div class="in"><a class="brand" href="../../de/index.html"><span class="word"><b>Liminal</b> <span>Space</span></span></a><a href="../../faq/index.html">FAQ</a><a href="../../credits/index.html">Bildnachweis</a><a href="https://tester.liminal-space.pro/contact">Kontakt</a><a href="../../impressum/index.html">Impressum</a><a href="../../datenschutz/index.html">Datenschutz</a><span>Keine Cookies, kein Tracking.</span><span class="right">© 2026 Patrick Pracht</span></div></footer>
+<script src="../../site.js" defer></script>
+</body>
+</html>

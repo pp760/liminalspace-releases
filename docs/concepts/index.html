@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concepts · Liminal Space – apps made from Cards</title>
-<meta name="description" content="Room, Stack, Card, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
+<meta name="description" content="Room, Stack, Card, formatting text, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
 <meta property="og:title" content="Concepts · Liminal Space – apps made from Cards">
-<meta property="og:description" content="Room, Stack, Card, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
+<meta property="og:description" content="Room, Stack, Card, formatting text, Scripting, Programmer Mode, User Mode, Test Mode, the role of AI.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../img/favicon.png" type="image/png">
 <link rel="stylesheet" href="../../site.css">
 
 </head>
 <body>
-<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
+<a class="skip" href="#inhalt">Skip to content</a><header class="hdr"><div class="in"><a class="brand" href="../../index.html"><img src="../../img/door-icon.jpg" alt="" width="34" height="34"><span class="word"><b>Liminal</b> <span>Space</span></span></a><nav class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../tour/index.html">Tutorial</a><a href="../../testing/index.html">Testing</a><span class="lang"><b>EN</b> · <a href="../../de/index.html" hreflang="de" lang="de">DE</a></span><a class="btn btn-sun btn-sm" href="../../join/index.html">Become a tester</a><button class="theme" type="button" hidden aria-label="Switch light and dark" title="Switch light and dark"></button></nav><details class="burger"><summary aria-label="Menu">≡</summary><nav><a href="../../index.html">Home</a><a href="../../docs/index.html" class="cur">Docs</a><a href="../../tour/index.html">Tutorial</a><a href="../../testing/index.html">Testing</a><a href="../../join/index.html">Become a tester</a><a href="../../de/index.html">Deutsch</a></nav></details></div></header>
 <main id="inhalt">
-<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › Concepts</div><h1>Concepts</h1><div class="meta">Generated from Liminal Space 1.0.379 · 13 Dec 2026 · <a href="liminal-space-concepts.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#r-room">The Room</a><a href="#r-stack">The Stack</a><a href="#r-karte">The Card</a><a href="#r-elemente">UI Elements</a><a href="#r-scripting">Scripting with SLIM</a><a href="#r-modi">Modes</a><a href="#r-testmodus">Test Mode</a><a href="#r-ki">The role of AI</a><a href="#r-plugins">About Plugins</a></nav><h2 id="r-room">The Room</h2><p>The Room is your workplace on this device.</p>
+<section class="block"><div class="wrap"><article class="article"><div class="crumb"><a href="../../docs/index.html">Docs</a> › Concepts</div><h1>Concepts</h1><div class="meta">Generated from Liminal Space 1.0.389 · 18 Dec 2026 · <a href="liminal-space-concepts.pdf" class="noprint-link">PDF</a></div><nav class="toc" aria-label="Contents"><a href="#r-room">The Room</a><a href="#r-stack">The Stack</a><a href="#r-karte">The Card</a><a href="#r-elemente">UI Elements</a><a href="#r-markup">Formatting Text</a><a href="#r-scripting">Scripting with SLIM</a><a href="#r-modi">Modes</a><a href="#r-testmodus">Test Mode</a><a href="#r-ki">The role of AI</a><a href="#r-plugins">About Plugins</a></nav><h2 id="r-room">The Room</h2><p>The Room is your workplace on this device.</p>
 <h3 id="what-is-it">What is it?</h3>
 <p>The Room is your workplace on this device: it holds your <a href="#r-stack">Stacks</a>, knows who is signed in and what this user may do. A Room can hold many Stacks; exactly one is open at a time.</p>
 <h3 id="what-do-i-need-it-for">What do I need it for?</h3>
@@ -115,13 +115,127 @@ end mouseUp</code></pre>
 <h4 id="messages">Messages</h4>
 <p>Objects receive mouseDown, mouseUp and mouseDoubleUp, Fields openField and closeField, Lists and Trees selectionChanged, a Field with a link linkClicked. What an object does not handle travels on along the <a href="#r-scripting">message path</a>: object, HyperView, Card, Stack. For example: on mouseUp</p>
 <h4 id="values-and-properties">Values and properties</h4>
-<p>the value of field and the value of list read, put … into field writes, set the visible, enabled or textSize of … changes properties. A link in the text of a locked Field is written [object reference, "shown text"]; the shownText is what the user sees. For example: put the value of list "Groesse" into g</p>
+<p>the value of field and the value of list read, put … into field writes, set the visible, enabled or textSize of … changes properties. A link in the text of a locked Field is written [object reference, "shown text"]; the shownText is what the user sees. A line that holds only <code>[tile card "Name"]</code> or <code>[picture "Resource", "Caption"]</code> shows a tile as on the overview or a picture with its caption (explain formatting). <code>[tip "Word", "Explanation"]</code> shows the word with a dotted underline; the explanation appears when the mouse rests on it on the desktop, on a long press on the tablet. Under a code block a legend (<code>*Legend:*</code>, then one point `<code> - </code>name<code>: explanation </code>` each) explains the names of the code; in the code they carry the same explanation as a tooltip. For example: put the value of list "Groesse" into g</p>
 <h4 id="hyperview-and-drawing">HyperView and drawing</h4>
 <p>Objects in a HyperView are addressed with … of hyperview "H1". A drawing is made with draw on button "Brett" … end draw; tag makes its shapes clickable, and the clickTag tells in mouseUp which one was hit.</p>
 <h3 id="how-it-is-stored">How it is stored</h3>
 <p>Properties and Script of an object belong to the layout of the Card, its value – the text of a Field, the selection of a List – to the data of the Card, in a Card Index per Record. With text for all Records (sharedText) the text of a Field belongs to the design.</p>
 <h3 id="planned">Planned</h3>
 <p>Planned are themes that set the look of all objects in one place, a configurable frame for all objects and a visible reaction to mouseDown.</p>
+<h2 id="r-markup">Formatting Text</h2><p>How a locked Field shows structured text – headings, links, tiles, pictures and explanations.</p>
+<h3 id="the-principle">The principle</h3>
+<p>A <strong>locked</strong> Field – one that is there for reading only – shows its text formatted; a Field for writing shows the same text raw. The text stays plain text: <code>the value of field</code> is the text with all markup characters, <code>the shownText of field</code> is what you see. This page is written the same way.</p>
+<p>For each kind of markup you first find how to <strong>write</strong> it – what you type –, then <em>How it looks:</em> with the same example as it appears. What exists on the desktop only is marked in the heading.</p>
+<h3 id="headings">Headings</h3>
+<p>A line that starts with <code>##</code> and a space is a heading; with <code>###</code> a subheading, a little smaller. The headings of this page are of the first kind.</p>
+<pre><code>### A subheading
+The paragraph below it.</code></pre>
+<p><em>How it looks:</em></p>
+<h4 id="a-subheading">A subheading</h4>
+<p>The paragraph below it.</p>
+<h3 id="bold-italic-and-code-in-the-text">Bold, italic and code in the text</h3>
+<p>Two asterisks around a piece make it bold, one asterisk italic, a backtick before and after it code in a monospaced font. Bold and italic can be nested, also around a link.</p>
+<pre><code>This is **bold**, this is *italic*, this is **bold with *italic* inside**, and `put` is code.
+As in Markdown, 3 * 4 * 5 stays text: an asterisk followed by a space opens nothing.</code></pre>
+<p><em>How it looks:</em>
+This is <strong>bold</strong>, this is <em>italic</em>, this is <strong>bold with <em>italic</em> inside</strong>, and <code>put</code> is code.
+As in Markdown, 3 * 4 * 5 stays text: an asterisk followed by a space opens nothing.</p>
+<h3 id="paragraphs-and-lists">Paragraphs and lists</h3>
+<p>Every line break starts a new line, an empty line a paragraph. A line that starts with <code>-</code> and a space is an item of a list; when it wraps, the next line is indented under the text.</p>
+<pre><code>What a Stack brings along:
+- Cards with their objects
+- Scripts, modules and resources</code></pre>
+<p><em>How it looks:</em>
+What a Stack brings along:</p>
+<ul><li>Cards with their objects</li><li>Scripts, modules and resources</li></ul>
+<h3 id="code-block">Code block</h3>
+<p>A line of just three backticks starts a code block, a second one ends it. Everything in between stays unchanged in a monospaced font – indentation is kept, no markup works, not even a link. When a line wraps, the rest is indented under its indentation. A block without an end is an error that <code>lsc validate</code> reports.</p>
+<p>How to write it (the backticks masked with \ here, otherwise it would be a block itself):
+```
+on mouseUp
+put the value of field "Menge" into m
+end mouseUp
+```
+<em>How it looks:</em></p>
+<pre><code>on mouseUp
+  put the value of field "Menge" into m
+end mouseUp</code></pre>
+<h3 id="legend-in-a-code-block">Legend in a code block</h3>
+<p>If a code block is followed by a paragraph of just <code>*Legend:*</code> and then items made of the name in backticks, a colon and the explanation, every such name in the code gets an explanation: on the desktop when the mouse rests on it, on the tablet with a long press. The legend itself stays as a list.</p>
+<pre><code>*Legend:*
+- `put`: stores a value – in a variable or a Field
+- `m`: the variable that receives the value</code></pre>
+<p><em>How it looks</em> (right under a code block – move over <code>put</code> and <code>m</code>):</p>
+<pre><code><abbr class="tip" tabindex="0" title="stores a value – in a variable or a Field">put</abbr> the value of field "Menge" into <abbr class="tip" tabindex="0" title="the variable that receives the value">m</abbr></code></pre>
+<p><em>Legend:</em></p>
+<ul><li><code>put</code>: stores a value – in a variable or a Field</li><li><code>m</code>: the variable that receives the value</li></ul>
+<h3 id="links">Links</h3>
+<p>A link is a square bracket with an <strong>object reference</strong> of SLIM, a comma and the text you see. A click sends <code>linkClicked</code> to the Field; without a handler for it, it goes to the target and briefly highlights an object, ← goes back. The reference can be:</p>
+<ul><li><code>card "Name"</code> or <code>card id card-…</code> – a Card</li><li><code>record "Name" of card "X"</code> – a Record of a Card Index</li><li><code>button</code>, <code>field</code>, <code>list</code>, <code>tree</code> or <code>hyperview "Name"</code> – an object, also <code>of hyperview "H"</code> and <code>of card "X"</code></li><li><code>url "mailto:…"</code> – a mail address (no other addresses)</li></ul>
+<p>Without <code>of card</code>, a link means the Card the Field is on. A link also works in bold, in lists and in headings, not in code. A link that leads nowhere is an error that <code>lsc validate</code> and <code>lsc build</code> report.</p>
+<pre><code>To the [card "Rechner", "calculator"], [button "C" of card "Rechner", "its key C"], [field "Tiefe" of card "Fraktale", "the depth of the fractals"],
+[list "Groesse" of card "Labyrinth", "the size of the maze"], [hyperview "H1" of card "SLIM: send", "the HyperView H1"],
+**[record "glossar" of card "Dokumentation", "the Glossary"]** and [url "mailto:info@liminal-space.pro", "info@liminal-space.pro"].</code></pre>
+<p><em>How it looks:</em>
+To the calculator, its key C, the depth of the fractals,
+the size of the maze, the HyperView H1,
+<a class="term" href="../../docs/glossary/index.html"><strong>the Glossary</strong></a> and <a href="mailto:info@liminal-space.pro">info@liminal-space.pro</a>.</p>
+<h3 id="script-links-desktop-only">Script links (desktop only)</h3>
+<p><code>script of</code> before the reference shows the Script of the target – a Card or an object – in the Script Editor, with <code>at "handler"</code> at that handler. The Card stays where it is. The tablet has no Script Editor: there a Script link is not shown, not even its text.</p>
+<pre><code>Here is [script of card "Dokumentation" at "zeigeSeite", "the Script that shows this page"].</code></pre>
+<p><em>How it looks:</em>
+Here is the Script that shows this page.</p>
+<h3 id="sections-for-desktop-or-tablet">Sections for desktop or tablet</h3>
+<p>A line of just <code>@desktop</code> or <code>@tablet</code> starts a section that you see on that platform only; it lasts until the next heading (a heading right after the line still belongs to it). The line itself is never shown. This way one text describes clicking on the desktop and tapping on the tablet.</p>
+<pre><code>@desktop
+You see this sentence on the desktop.
+@tablet
+You see this sentence on the tablet.</code></pre>
+<p><em>How it looks:</em>
+You see this sentence on the desktop.</p>
+<h3 id="tiles">Tiles</h3>
+<p>A tile shows a Card or a Record as on Home: preview, title and the beginning of the about; a click goes there. It stands in square brackets with <code>tile</code> before the reference, optionally followed by a <strong>size</strong> in percent of the width. A tile alone on its line takes 40 % without a size and shows the whole about; several on one line form a row that wraps with the width and stay compact – as does every tile below 25 %.</p>
+<pre><code>[tile card "Rechner", 30%]
+[tile record "menue" of card "Dokumentation", 20%] [tile record "glossar" of card "Dokumentation", 20%]</code></pre>
+<p><em>How it looks:</em></p>
+<div class="embeds" style="width:30%"><div class="tile"><img src="../../img/dokumentation/tile-rechner.png" alt="" loading="lazy"><b>Rechner</b><span class="tile-about">Als wissenschaftlicher Taschenrechner rechne ich Ausdrücke so, wie man sie aufschreibt (Punkt vor Strich, ^ vor Punkt, Klammern, Funktionen in Grad, eigene Funktionen f, g, h) und zeichne f, g und h als Kurven, damit man sich auf das Ergebnis verlassen kann - und damit man am Testskript sieht, wie aus Gherkin-Szenarien Tests werden.</span></div></div>
+<div class="embeds"><div class="tile"><img src="../../img/dokumentation/tile-the-menu.png" alt="" loading="lazy"><b>The Menu ≡</b><span class="tile-about">Oben links öffnet ≡ das Menü – das steht darin.</span></div><a class="tile" href="../../docs/glossary/index.html"><img src="../../img/dokumentation/tile-glossary.png" alt="" loading="lazy"><b>Glossary</b><span class="tile-about">Die Begriffe von Liminal Space – je ein Satz, der Begriff führt zum Kapitel, das ihn …</span></a></div>
+<h3 id="pictures">Pictures</h3>
+<p>A picture stands in square brackets with <code>picture</code>, the name of a <strong>picture resource</strong> and a caption; optionally followed by a size in percent. It is shown in a thin frame, the caption below it is also the text for screen readers. Alone in its paragraph it is centred.</p>
+<pre><code>[picture "Doku_Markup_Card", "A Card with a Button, a Field and a List", 40%]</code></pre>
+<p><em>How it looks:</em></p>
+<div class="embeds" style="width:40%"><figure class="pic"><img src="../../img/dokumentation/doku-markup-card.png" alt="A Card with a Button, a Field and a List" loading="lazy"><figcaption>A Card with a Button, a Field and a List</figcaption></figure></div>
+<h3 id="picture-or-tile-at-the-edge-text-beside-it">Picture or tile at the edge, text beside it</h3>
+<p><code>right</code> or <code>left</code> after a picture or tile puts the block at the right or left edge; the <strong>following paragraph</strong> stands beside it (at most one empty line in between). The text takes only as much width as it needs beside the block; if there is not enough room, the block stands below the text.</p>
+<pre><code>[picture "Doku_Markup_Stack", "A Stack with three Cards", 20%, right]
+A Stack is a sequence of Cards. This paragraph stands to the left of the picture because the picture stands at the right edge with right.</code></pre>
+<p><em>How it looks:</em></p>
+<div class="embeds float-right" style="width:20%"><figure class="pic"><img src="../../img/dokumentation/doku-markup-stack.png" alt="A Stack with three Cards" loading="lazy"><figcaption>A Stack with three Cards</figcaption></figure></div>
+<p>A Stack is a sequence of Cards. This paragraph stands to the left of the picture because the picture stands at the right edge with right.</p>
+<div class="clear"></div>
+<pre><code>[tile card "Rechner", 25%, left]
+With left the tile stands on the left, and the paragraph stands to its right.</code></pre>
+<p><em>How it looks:</em></p>
+<div class="embeds float-left" style="width:25%"><div class="tile"><img src="../../img/dokumentation/tile-rechner.png" alt="" loading="lazy"><b>Rechner</b><span class="tile-about">Als wissenschaftlicher Taschenrechner rechne ich Ausdrücke so, wie man sie aufschreibt (Punkt vor Strich, ^ vor Punkt, Klammern, Funktionen in Grad, eigene Funktionen f, g, h) und zeichne f, g und h als Kurven, damit man sich auf das Ergebnis verlassen kann - und damit man am Testskript sieht, wie aus Gherkin-Szenarien Tests werden.</span></div></div>
+<p>With left the tile stands on the left, and the paragraph stands to its right.</p>
+<div class="clear"></div>
+<h3 id="terms-with-an-explanation">Terms with an explanation</h3>
+<p><code>tip</code> turns a word into a term with an explanation: you see the word with a dashed underline; the explanation appears on the desktop when the mouse rests on it, on the tablet with a long press. Without an explanation, <code>lsc validate</code> reports it.</p>
+<pre><code>Every [tip "Card", "a page of a Stack with objects, data and a Script"] belongs to a Stack.</code></pre>
+<p><em>How it looks:</em>
+Every <abbr class="tip" tabindex="0" title="a page of a Stack with objects, data and a Script">Card</abbr> belongs to a Stack.</p>
+<h3 id="search-terms">Search terms</h3>
+<p><code>search</code> shows a magnifying glass and terms in a monospaced font that you can copy; a click opens a search for them.</p>
+<pre><code>Read on: [search "HyperCard stack"]</code></pre>
+<p><em>How it looks:</em>
+Read on: <a class="search" href="https://www.google.com/search?q=HyperCard+stack" target="liminal-suche" title="Suche: HyperCard stack">🔍 <code>HyperCard stack</code></a></p>
+<h3 id="masking-characters">Masking characters</h3>
+<p>A backslash before one of the characters * ` # - [ or before a second backslash shows the character itself; the backslash is then not shown. Before other characters it stays (C:\Users), in code it has no effect.</p>
+<pre><code>\*not italic\* and \[card "Rechner", "not a link"]</code></pre>
+<p><em>How it looks:</em>
+*not italic* and [card "Rechner", "not a link"]</p>
+<h3 id="rules-worth-knowing">Rules worth knowing</h3>
+<ul><li><strong>Only locked Fields</strong> are formatted. What a Script writes into a Field is read the same way.</li><li><strong>A picture or a tile stands alone on its line</strong> – several together too, separated only by spaces. If there is other text on the line, the bracket stays text.</li><li><strong>Text and picture:</strong> <code>right</code> or <code>left</code> applies only to a block alone on its line; the following paragraph stands beside it.</li><li><strong>Percent is an upper limit:</strong> a picture is never shown larger than its original, even if the percentage would allow more.</li><li><strong>Pictures are resources</strong> of the Stack or of this Card – they travel with the Stack. <code>lsc validate</code> and <code>lsc build</code> report a missing picture.</li><li><strong>What is not recognised stays text</strong> – such as [1] or an asterisk followed by a space. In code nothing works except the names of a legend.</li><li>The website reads the same text and shows it the same way: headings, links, tiles, pictures and explanations.</li></ul>
 <h2 id="r-scripting">Scripting with SLIM</h2><p>SLIM is the language in which Cards say what they do. You can read it before you write it.</p>
 <h3 id="what-is-it">What is it?</h3>
 <p>SLIM is a scripting language in readable English, close to HyperTalk: put 3 into x, go to card "Summary". A Script belongs to an object, to a <a href="#r-karte">Card</a> or to the <a href="#r-stack">Stack</a> and consists of handlers – one piece of code for each message such as mouseUp or openCard.</p>
